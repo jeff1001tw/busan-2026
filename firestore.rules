@@ -1,0 +1,168 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collaborative 2-person travel itinerary checklist backed by
+// Cloud Firestore Standard Edition `(default)` + Firebase Anonymous Auth.
+// Access control relies on:
+//   1. Firebase Authentication (`request.auth != null`, including Anonymous Auth)
+//   2. Knowledge of an unguessable 128-bit lowercase UUID room ID shared privately
+//      via URL hash (`#room=<uuid>`), never committed to version control.
+//
+// Collection: trips
+// Document ID: {roomId} — strict lowercase UUID (`^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`)
+// Access: ALL reads and writes DENIED to prevent room enumeration and root doc writes.
+//
+// Subcollection: trips/{roomId}/checks
+// Document ID: {checkId} — `^[a-zA-Z0-9_-]{1,64}$`
+// Fields (strictly required, no extraneous fields):
+//   - done: bool (required) — whether the checklist item is completed
+//   - updatedAt: timestamp (required, must equal request.time via serverTimestamp())
+//
+// Subcollection: trips/{roomId}/customItems
+// Document ID: {itemId} — `^[a-zA-Z0-9_-]{1,64}$`
+// Fields (strictly required, no extraneous fields):
+//   - title: string (required, 1..100 chars) — custom checklist item label
+//   - owner: string (required, enum: 'both' | 'me' | 'partner') — item assignee
+//   - done: bool (required) — completion state
+//   - createdAt: timestamp (required, == request.time on create, immutable on update)
+//   - updatedAt: timestamp (required, == request.time on create and update)
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Require an authenticated Firebase user (supports Anonymous Auth)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Enforce strict lowercase UUID format (36 chars) for unguessable room IDs
+    function isValidRoomId(roomId) {
+      return roomId is string &&
+             roomId.matches('^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$');
+    }
+
+    // Enforce safe, bounded document IDs for subcollection documents
+    function isValidDocId(docId) {
+      return docId is string &&
+             docId.matches('^[a-zA-Z0-9_-]{1,64}$');
+    }
+
+    // Enforce exact field set (prevents both extraneous fields and missing required fields)
+    function hasExactFields(data, fields) {
+      return data.keys().hasOnly(fields) &&
+             data.keys().hasAll(fields);
+    }
+
+    // Validate string type and character length bounds
+    function validStringLength(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Ensure specified fields cannot be modified, added, or removed on update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // ===============================================================
+    // Domain Validators (invoked on BOTH create and update)
+    // ===============================================================
+
+    function isValidCheck(data) {
+      return hasExactFields(data, ['done', 'updatedAt']) &&
+             data.done is bool &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    function isValidCustomItem(data) {
+      return hasExactFields(data, ['title', 'owner', 'done', 'createdAt', 'updatedAt']) &&
+             validStringLength(data.title, 1, 100) &&
+             data.owner is string &&
+             data.owner in ['both', 'me', 'partner'] &&
+             data.done is bool &&
+             data.createdAt is timestamp &&
+             data.updatedAt is timestamp &&
+             data.updatedAt == request.time;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    match /trips/{roomId} {
+      // Deny all reads/writes on trip root documents to prevent room listing/enumeration
+      allow read, write: if false;
+
+      match /checks/{checkId} {
+        // Single-document read validates both roomId and checkId
+        allow get: if isAuthenticated() &&
+                      isValidRoomId(roomId) &&
+                      isValidDocId(checkId);
+
+        // Collection list (for onSnapshot within a known roomId) validates roomId only,
+        // because checkId is unbound during collection-level queries
+        allow list: if isAuthenticated() &&
+                       isValidRoomId(roomId);
+
+        allow create: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(checkId) &&
+                         isValidCheck(request.resource.data);
+
+        allow update: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(checkId) &&
+                         isValidCheck(request.resource.data);
+
+        allow delete: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(checkId);
+      }
+
+      match /customItems/{itemId} {
+        // Single-document read validates both roomId and itemId
+        allow get: if isAuthenticated() &&
+                      isValidRoomId(roomId) &&
+                      isValidDocId(itemId);
+
+        // Collection list (for onSnapshot within a known roomId) validates roomId only,
+        // because itemId is unbound during collection-level queries
+        allow list: if isAuthenticated() &&
+                       isValidRoomId(roomId);
+
+        allow create: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(itemId) &&
+                         isValidCustomItem(request.resource.data) &&
+                         request.resource.data.createdAt == request.time;
+
+        allow update: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(itemId) &&
+                         isValidCustomItem(request.resource.data) &&
+                         areImmutableFieldsUnchanged(['createdAt']) &&
+                         request.resource.data.createdAt == resource.data.createdAt;
+
+        allow delete: if isAuthenticated() &&
+                         isValidRoomId(roomId) &&
+                         isValidDocId(itemId);
+      }
+    }
+
+    // Explicit catch-all default deny for all other paths and subcollections
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
