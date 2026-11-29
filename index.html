@@ -673,6 +673,200 @@
         opacity: 0.65;
       }
 
+      .chk-body {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .chk-title {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .chk-sub {
+        display: block;
+        margin-top: 3px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+
+      .checklist li.checked .chk-title {
+        text-decoration: line-through;
+        opacity: 0.6;
+      }
+
+      .checklist li.checked .chk-sub {
+        opacity: 0.55;
+      }
+
+      .chk-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+
+      .mini-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 32px;
+        padding: 4px 10px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.76rem;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .mini-btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--brand-contrast);
+      }
+
+      .mini-btn.danger {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: transparent;
+      }
+
+      .prep-summary-text {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .prep-group-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+
+      .prep-timing {
+        font-size: 0.72rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .prep-count {
+        font-size: 0.75rem;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        color: var(--text-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .prep-count.all-done {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .weather-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+
+      .weather-card h2 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+      }
+
+      .weather-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .weather-stat {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--surface-muted);
+      }
+
+      .weather-stat-label {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+
+      .weather-stat-val {
+        margin-top: 2px;
+        font-size: 0.92rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .weather-tips {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.84rem;
+        color: var(--text-muted);
+      }
+
+      .weather-tips li + li {
+        margin-top: 4px;
+      }
+
+      .prep-alert {
+        margin-top: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--accent-soft);
+        color: var(--accent);
+        font-size: 0.84rem;
+        font-weight: 700;
+      }
+
+      .prep-toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin: 12px 0;
+      }
+
+      .custom-add-form {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .custom-del-btn {
+        flex-shrink: 0;
+        min-width: 32px;
+        min-height: 32px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .prep-overview-link {
+        margin-top: 12px;
+        width: 100%;
+      }
+
       /* Accordion (per modern-web-guidance: native details/summary, no heading inside summary) */
       .accordion {
         display: grid;
@@ -1021,6 +1215,9 @@
           <button type="button" class="hero-chip" data-nav-place="airport">
             ✈️ 金海機場
           </button>
+          <button type="button" class="hero-chip" data-jump-tab="prep">
+            ✅ 行前清單
+          </button>
           <button type="button" class="hero-chip" data-jump-tab="directory">
             📍 28 處快速導航
           </button>
@@ -1040,7 +1237,19 @@
           data-tab="overview"
         >
           <span>總覽</span>
-          <span class="tab-sub">行前＆Pass</span>
+          <span class="tab-sub">航班＆車資</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-prep"
+          aria-controls="panel-prep"
+          aria-selected="false"
+          data-tab="prep"
+        >
+          <span>行前</span>
+          <span class="tab-sub">12月檢核</span>
         </button>
         <button
           type="button"
@@ -1123,6 +1332,13 @@
         class="view-panel"
         role="tabpanel"
         aria-labelledby="tab-overview"
+        hidden
+      ></section>
+      <section
+        id="panel-prep"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-prep"
         hidden
       ></section>
       <section
@@ -1876,35 +2092,241 @@
         },
       };
 
-      const CHECKLIST_ITEMS = [
+      const PREP_GROUPS = [
         {
-          id: "chk-capsule",
-          text: "【務必提前 2–4 週搶票】Day 3 11:00 海雲台天空膠囊列車（青沙浦 ➔ 尾浦，Blueline Park 官網）",
+          id: "prep-entry",
+          title: "🛂 入境申請與證件",
+          timing: "出發前 72hr 黃金期",
+          defaultOpen: true,
+          items: [
+            {
+              id: "chk-earrival",
+              priority: true,
+              title: "填寫韓國電子入境卡（Korea e-Arrival Card）",
+              sub: "紙本入境卡已全面取消！須於抵達前 72 小時內（以韓國時間 KST 計）至官網免費填寫，提交後有效 72 小時。本行程 12/2 20:00 抵達，建議 11/30–12/1 填妥最穩（官方免費，慎防付費代辦網站）。",
+              actions: [
+                {
+                  type: "link",
+                  label: "官網免費填寫 ↗",
+                  href: "https://www.e-arrivalcard.go.kr",
+                  primary: true,
+                },
+                {
+                  type: "copy",
+                  label: "📋 複製飯店地址",
+                  value: "19 Hwangnyeong-daero, Busanjin District, Busan",
+                  toast: "已複製飯店英文地址，可直接貼入電子入境卡！",
+                },
+                {
+                  type: "copy",
+                  label: "📋 複製班號 IT606",
+                  value: "IT606",
+                  toast: "已複製去程班號 IT606！",
+                },
+              ],
+            },
+            {
+              id: "chk-keta",
+              title: "確認 K-ETA 免申請資格（台灣護照免申請至 2027/12/31）",
+              sub: "持台灣護照短期觀光（90 天內）免申請、免付費；只需完成上方免費電子入境卡即可通關。",
+            },
+            {
+              id: "chk-passport",
+              priority: true,
+              title: "護照正本（效期須滿 6 個月以上）＋ 護照頁拍照備份",
+              sub: "逛樂天超市光復店與 Olive Young 可現場即時退稅，在釜山逛街務必隨身攜帶護照正本。",
+            },
+            {
+              id: "chk-insurance",
+              title: "投保旅遊平安險 ＋ 旅遊不便險",
+              sub: "涵蓋海外突發疾病醫療與冬季航班延誤／行李遺失，保單電子檔存手機離線備查。",
+            },
+            {
+              id: "chk-tigerair",
+              priority: true,
+              title: "台灣虎航 IT606／IT607 行李額度與報到確認",
+              sub: "確認去回程託運公斤數（回程買完樂天超市建議預留空間）與手提行李限 2 件合計 10kg；建議起飛前 2.5–3 小時抵機場。",
+            },
+          ],
         },
         {
-          id: "chk-pass-buy",
-          text: "購買 Visit Busan Pass BIG 3（2 人各 1 張：1 紫＋2 藍）",
+          id: "prep-booking",
+          title: "🎟️ 門票預訂 ＆ Visit Busan Pass",
+          timing: "出發前 2–4 週",
+          defaultOpen: true,
+          items: [
+            {
+              id: "chk-capsule",
+              priority: true,
+              title: "預訂 Day 3 11:00 海雲台天空膠囊列車（青沙浦 ➔ 尾浦）",
+              sub: "不包含在 Pass 內！務必提前 2–4 週至 Blueline Park 官網搶票，並把 QR Code 截圖存手機相簿。",
+              actions: [
+                {
+                  type: "link",
+                  label: "Blueline Park 官網 ↗",
+                  href: "https://www.bluelinepark.com/eng/",
+                  primary: true,
+                },
+              ],
+            },
+            {
+              id: "chk-pass-buy",
+              priority: true,
+              title: "購買 Visit Busan Pass BIG 3（2 人各 1 張：1 紫＋2 藍）",
+              sub: "若為電子版，出發前先於 App 綁定確認 QR Code 與開通流程。",
+            },
+            {
+              id: "chk-pass-purple",
+              title: "BIG 3 紫色 1 格確認：Day 2 Skyline Luge 斜坡滑車（2 次券）",
+              sub: "12/3 週四平日前往幾乎免排隊，營業時間 10:00–18:00。",
+            },
+            {
+              id: "chk-pass-blue1",
+              title: "BIG 3 藍色第 1 格確認：Day 4 松島海上纜車",
+              sub: "抵達松島灣站先至 1F 售票處出示 Pass 兌換實體來回票。",
+            },
+            {
+              id: "chk-pass-blue2",
+              title: "BIG 3 藍色第 2 格確認：Day 4 松島龍宮空中步道",
+              sub: "直接刷 Pass 入場（最晚 17:30 關閉，行程排在中午剛好）。",
+            },
+            {
+              id: "chk-vouchers",
+              title: "機票、Cozy Tree Hotel 訂房憑證離線截圖",
+              sub: "機場入境或飯店入住網路不穩時直接開相簿出示最保險。",
+            },
+          ],
         },
         {
-          id: "chk-pass-purple",
-          text: "BIG 3 紫色 1 格：Day 2 Skyline Luge Busan 斜坡滑車（2 次券）",
+          id: "prep-battery",
+          title: "🔋 飛韓國行動電源＆航空新規（必看）",
+          timing: "2026 嚴查規定",
+          defaultOpen: true,
+          items: [
+            {
+              id: "chk-pb-carry",
+              priority: true,
+              title: "行動電源／備用鋰電池只能隨身手提，嚴禁託運、禁放頭頂行李櫃",
+              sub: "須隨身攜帶、放座位前方椅背袋或前座下方包包內，方便隨時目視監控。",
+            },
+            {
+              id: "chk-pb-bag",
+              priority: true,
+              title: "防短路包裝：每顆獨立裝透明夾鏈袋／保護套，或接孔貼絕緣膠帶",
+              sub: "韓國機場安檢與飛韓航班嚴查，出發前先把夾鏈袋準備好最省事。",
+            },
+            {
+              id: "chk-pb-spec",
+              priority: true,
+              title: "確認行動電源外殼有清晰 Wh / mAh 標示（≤100Wh，建議每人 ≤2 顆）",
+              sub: "標示磨損模糊或無標示會直接遭安檢沒收；機上全程禁止用行動電源充手機，也禁止充行動電源。",
+            },
+            {
+              id: "chk-liquids-meat",
+              title: "隨身液體 ≤100ml 裝 1L 透明夾鏈袋 ＋ 嚴禁攜帶肉類製品",
+              sub: "台灣與韓國均嚴格檢疫肉製品；回台採購泡麵／魚板／零嘴務必確認不含豬肉或肉塊調理包。",
+            },
+          ],
         },
         {
-          id: "chk-pass-blue1",
-          text: "BIG 3 藍色第 1 格：Day 4 松島海上纜車（松島灣站 1F 兌換實體票）",
+          id: "prep-digital",
+          title: "📱 網路、支付與韓國必裝 App",
+          timing: "出發前 3–7 天",
+          defaultOpen: false,
+          items: [
+            {
+              id: "chk-esim",
+              priority: true,
+              title: "韓國 eSIM / SIM 卡（或漫遊開通）",
+              sub: "eSIM 建議出發前在台灣有 Wi-Fi 時先掃描安裝，落地金海機場直接切換啟用。",
+            },
+            {
+              id: "chk-cards",
+              priority: true,
+              title: "準備 2 張以上高海外回饋信用卡 ＋ 開啟 App 推播 OTP",
+              sub: "韓國刷卡極普及，建議 Visa／Mastercard 各備一張；改用銀行 App 推播收驗證碼，避免換 eSIM 收不到簡訊。",
+            },
+            {
+              id: "chk-cash",
+              title: "韓幣現金（市場小吃用）＋ WOWPASS 或 T-money 交通卡",
+              sub: "海雲台市場、富平罐頭市場、BIFF 糖餅多收現金；可帶台幣至西面民間換錢所換匯，並備一張交通卡搭地鐵／超商用。",
+            },
+            {
+              id: "chk-apps",
+              priority: true,
+              title: "手機裝齊 App：Uber、Naver Map、Papago、CatchTable",
+              sub: "Uber 務必先在台灣綁好信用卡驗證；Naver Map 查韓國步行公車；Papago 拍照翻譯韓文菜單；CatchTable Global 供 Day 5 倫敦貝果線上取號。",
+            },
+          ],
         },
         {
-          id: "chk-pass-blue2",
-          text: "BIG 3 藍色第 2 格：Day 4 松島龍宮空中步道（刷 Pass 入場）",
+          id: "prep-winter",
+          title: "🧥 12 月釜山冬季穿搭與保暖（2°C–11°C）",
+          timing: "防海風＋室內暖氣",
+          defaultOpen: false,
+          items: [
+            {
+              id: "chk-coat",
+              priority: true,
+              title: "防風羽絨衣或厚防風大衣（抗海邊強風關鍵）",
+              sub: "Day 2 海東龍宮寺、Day 3 青沙浦／廣安里、Day 4 松島空中步道都在海邊，風吹體感接近 0°C，外層防風比穿厚毛衣更有效。",
+            },
+            {
+              id: "chk-onion",
+              title: "洋蔥式好穿脫內搭（發熱衣 ＋ 針織／薄毛衣）",
+              sub: "韓國地鐵、西面地下街、樂天 Outlet 與餐廳室內暖氣極強（22–25°C），內搭別穿太悶熱以免流汗吹風感冒。",
+            },
+            {
+              id: "chk-warm-acc",
+              title: "防風保暖小物：圍巾、毛帽／耳罩、保暖手套",
+              sub: "12 月初早晚與海邊拍照手耳極易凍僵，搭斜坡滑車與走天空步道特別有感。",
+            },
+            {
+              id: "chk-shoes",
+              title: "防滑好走運動鞋／短靴 ＋ 保暖厚襪",
+              sub: "海東龍宮寺石階多、西面與南浦洞日行萬步以上，切忌穿底平易滑或咬腳新鞋。",
+            },
+            {
+              id: "chk-moist",
+              title: "暖暖包 ＋ 高保濕護唇膏、護手霜、乳液／面膜",
+              sub: "12 月釜山乾燥度比台灣高很多，嘴唇與雙手容易乾裂；暖暖包在海邊排隊看日落超救命。",
+            },
+          ],
         },
         {
-          id: "chk-apps",
-          text: "手機備妥 App：Uber（綁好海外信用卡）、Naver Map、CatchTable（Day 5 倫敦貝果線上取號）",
+          id: "prep-pack",
+          title: "🔌 電器轉接頭、常備藥與打包小物",
+          timing: "出發前 1 晚",
+          defaultOpen: false,
+          items: [
+            {
+              id: "chk-adapter",
+              priority: true,
+              title: "韓國雙圓孔轉接頭（4.8mm Type C/F 粗圓腳）＋ 多孔快充頭",
+              sub: "韓國電壓 220V／60Hz。4.8mm 粗腳才不會鬆動掉落；手機／相機充電器支援 100–240V 免變壓，自帶吹風機或離子夾務必確認支援 220V。",
+            },
+            {
+              id: "chk-meds",
+              title: "個人常備藥（感冒藥、腸胃藥、止痛藥、暈車藥、OK 繃）",
+              sub: "吃海鮮／辣炒章魚備腸胃藥，搭松島纜車與長途車備暈車藥；處方藥保留原包裝。",
+            },
+            {
+              id: "chk-bag-scale",
+              title: "摺疊購物袋 ＋ 攜帶式行李秤",
+              sub: "Day 4 樂天超市光復店與 Day 5 商圈補貨必備，回程打包前先秤重避免虎航超重加價。",
+            },
+            {
+              id: "chk-zip-receipt",
+              title: "退稅收據專用夾鏈袋 ＋ 筆",
+              sub: "集中收納所有 Tax Refund 單據，Day 5 18:05 到金海機場辦理退稅蓋章不手忙腳亂。",
+            },
+          ],
         },
       ];
 
       const STORAGE_DONE_KEY = "busan2026_done_v1";
       const STORAGE_TAB_KEY = "busan2026_tab_v1";
+      const STORAGE_CUSTOM_PREP_KEY = "busan2026_custom_prep_v1";
 
       function loadDoneMap() {
         try {
@@ -1922,7 +2344,31 @@
         }
       }
 
+      function loadCustomPrep() {
+        try {
+          const parsed = JSON.parse(
+            localStorage.getItem(STORAGE_CUSTOM_PREP_KEY) || "[]",
+          );
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveCustomPrep(list) {
+        try {
+          localStorage.setItem(STORAGE_CUSTOM_PREP_KEY, JSON.stringify(list));
+        } catch {
+          // ignore
+        }
+      }
+
       let doneMap = loadDoneMap();
+      let customPrepItems = loadCustomPrep();
+      let prepFilterMode = "all"; // all | todo | priority
+      const prepOpenGroups = new Set(
+        PREP_GROUPS.filter((g) => g.defaultOpen).map((g) => g.id),
+      );
       let currentDirFilter = "全部";
       let currentDirQuery = "";
 
@@ -2052,10 +2498,306 @@
         `;
       }
 
+      function getPrepStats() {
+        const allItems = [
+          ...PREP_GROUPS.flatMap((g) => g.items),
+          ...customPrepItems,
+        ];
+        const total = allItems.length;
+        const done = allItems.filter((item) => doneMap[item.id]).length;
+        return { total, done, pct: total ? Math.round((done / total) * 100) : 0 };
+      }
+
+      function getCountdownInfo() {
+        const now = new Date();
+        const todayMidnight = new Date(
+          now.getFullYear(),
+          now.getMonth(),
+          now.getDate(),
+        );
+        const departDate = new Date(2026, 11, 2); // 2026-12-02
+        const returnDate = new Date(2026, 11, 6); // 2026-12-06
+        const diffDays = Math.round(
+          (departDate - todayMidnight) / (1000 * 60 * 60 * 24),
+        );
+
+        if (diffDays > 0) {
+          const isEArrivalWindow = diffDays <= 3;
+          return {
+            label: `距離 12/2 出發還有 ${diffDays} 天`,
+            alert: isEArrivalWindow
+              ? "🔔 進入抵達前 72 小時黃金期！現在（11/29 晚間～12/1）可至官網免費填寫韓國電子入境卡（e-Arrival Card）。"
+              : "",
+          };
+        }
+        if (todayMidnight <= returnDate) {
+          return {
+            label: "✈️ 釜山旅程進行中（12/2–12/6）",
+            alert: "",
+          };
+        }
+        return {
+          label: "2026/12/2–12/6 韓國釜山行前清單",
+          alert: "",
+        };
+      }
+
+      function renderPrep() {
+        const panel = document.getElementById("panel-prep");
+        const stats = getPrepStats();
+        const countdown = getCountdownInfo();
+
+        const groupsHtml = PREP_GROUPS.map((group) => {
+          const groupTotal = group.items.length;
+          const groupDone = group.items.filter((i) => doneMap[i.id]).length;
+          const filtered = group.items.filter((item) => {
+            if (prepFilterMode === "todo") return !doneMap[item.id];
+            if (prepFilterMode === "priority") return Boolean(item.priority);
+            return true;
+          });
+          if (filtered.length === 0) return "";
+          const isOpen =
+            prepFilterMode !== "all" || prepOpenGroups.has(group.id);
+          const allDone = groupDone === groupTotal;
+
+          return `
+            <details data-prep-group="${group.id}" ${isOpen ? "open" : ""}>
+              <summary>
+                <span class="prep-summary-text">${escapeHtml(group.title)}</span>
+                <span class="prep-group-meta">
+                  <span class="prep-timing">${escapeHtml(group.timing)}</span>
+                  <span class="prep-count ${allDone ? "all-done" : ""}">${allDone ? "✓ 完成" : `${groupDone}/${groupTotal}`}</span>
+                </span>
+              </summary>
+              <div class="accordion-body">
+                <ul class="checklist">
+                  ${filtered
+                    .map((item) => {
+                      const checked = Boolean(doneMap[item.id]);
+                      return `
+                        <li class="${checked ? "checked" : ""}">
+                          <input
+                            type="checkbox"
+                            id="prep-${item.id}"
+                            data-done-id="${item.id}"
+                            data-prep-item="1"
+                            ${checked ? "checked" : ""}
+                          />
+                          <div class="chk-body">
+                            <label class="chk-title" for="prep-${item.id}">
+                              ${item.priority ? "★ " : ""}${escapeHtml(item.title)}
+                            </label>
+                            ${item.sub ? `<span class="chk-sub">${escapeHtml(item.sub)}</span>` : ""}
+                            ${
+                              item.actions?.length
+                                ? `<div class="chk-actions">
+                                    ${item.actions
+                                      .map((act) =>
+                                        act.type === "link"
+                                          ? `<a class="mini-btn ${act.primary ? "primary" : ""}" href="${act.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(act.label)}</a>`
+                                          : `<button type="button" class="mini-btn" data-copy-text="${escapeHtml(act.value)}" data-copy-toast="${escapeHtml(act.toast || "已複製！")}">${escapeHtml(act.label)}</button>`,
+                                      )
+                                      .join("")}
+                                  </div>`
+                                : ""
+                            }
+                          </div>
+                        </li>
+                      `;
+                    })
+                    .join("")}
+                </ul>
+              </div>
+            </details>
+          `;
+        }).join("");
+
+        const visibleCustom = customPrepItems.filter((item) => {
+          if (prepFilterMode === "todo") return !doneMap[item.id];
+          if (prepFilterMode === "priority") return false;
+          return true;
+        });
+
+        panel.innerHTML = `
+          <div class="day-header">
+            <div class="day-kicker">
+              <span>${escapeHtml(countdown.label)}</span>
+              <span>${stats.done} / ${stats.total} 完成（${stats.pct}%）</span>
+            </div>
+            <h2 class="day-title">台灣 ➔ 釜山 12 月完整行前準備檢核</h2>
+            <div class="day-meta-row">
+              <span>✈️ 台灣虎航 IT606／IT607</span>
+              <span>📅 2026/12/2–12/6</span>
+              <span>★ 為必辦／嚴查重點</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${stats.pct}%"></div>
+              </div>
+            </div>
+            ${countdown.alert ? `<div class="prep-alert">${escapeHtml(countdown.alert)}</div>` : ""}
+          </div>
+
+          <article class="weather-card">
+            <h2>🌡️ 12 月初釜山天氣 ＆ 穿搭快看</h2>
+            <div class="weather-grid">
+              <div class="weather-stat">
+                <div class="weather-stat-label">平均氣溫</div>
+                <div class="weather-stat-val">2°C ～ 11°C</div>
+              </div>
+              <div class="weather-stat">
+                <div class="weather-stat-label">海邊體感（風大）</div>
+                <div class="weather-stat-val">約 0°C 左右</div>
+              </div>
+              <div class="weather-stat">
+                <div class="weather-stat-label">地鐵／室內暖氣</div>
+                <div class="weather-stat-val">極強（22–25°C）</div>
+              </div>
+              <div class="weather-stat">
+                <div class="weather-stat-label">空氣濕度</div>
+                <div class="weather-stat-val">乾冷需保濕</div>
+              </div>
+            </div>
+            <ul class="weather-tips">
+              <li><strong>最強海風點</strong>：Day 2 海東龍宮寺、Day 3 青沙浦＆廣安里、Day 4 松島空中步道，防風外套＋圍巾必帶。</li>
+              <li><strong>洋蔥式穿搭</strong>：發熱衣＋好穿脫毛衣／衛衣＋防風羽絨衣，進西面地下街與餐廳才不會熱到流汗。</li>
+              <li><strong>日落時間</strong>：12 月釜山約 <strong>17:10–17:15</strong> 日落，Day 3 17:00 進 Millac The Market 看點燈剛剛好。</li>
+            </ul>
+            <div class="chk-actions" style="margin-top: 10px">
+              <a
+                class="mini-btn"
+                href="https://www.accuweather.com/zh/kr/busan/222888/weather-forecast/222888"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                🌤️ 查釜山即時天氣預報 ↗
+              </a>
+            </div>
+          </article>
+
+          <div class="prep-toolbar">
+            <div class="filter-chips" role="group" aria-label="篩選檢核項目">
+              <button
+                type="button"
+                class="filter-chip"
+                data-prep-filter="all"
+                aria-pressed="${prepFilterMode === "all"}"
+              >
+                全部（${stats.total}）
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-prep-filter="todo"
+                aria-pressed="${prepFilterMode === "todo"}"
+              >
+                未完成（${stats.total - stats.done}）
+              </button>
+              <button
+                type="button"
+                class="filter-chip"
+                data-prep-filter="priority"
+                aria-pressed="${prepFilterMode === "priority"}"
+              >
+                ★ 必辦／嚴查
+              </button>
+            </div>
+          </div>
+
+          <section class="accordion" aria-label="行前準備分類清單">
+            ${
+              groupsHtml ||
+              `<div class="empty-state">🎉 這個篩選條件下的項目都已經完成！</div>`
+            }
+          </section>
+
+          <article class="card" style="margin-top: 12px">
+            <h2>📝 個人自訂補充清單</h2>
+            <p class="stop-desc" style="margin-bottom: 10px">
+              可自由加入隱形眼鏡、特定藥品、想買的伴手禮等，會自動儲存在手機裡。
+            </p>
+            ${
+              visibleCustom.length > 0
+                ? `<ul class="checklist" style="margin-bottom: 10px">
+                    ${visibleCustom
+                      .map((item) => {
+                        const checked = Boolean(doneMap[item.id]);
+                        return `
+                          <li class="${checked ? "checked" : ""}">
+                            <input
+                              type="checkbox"
+                              id="prep-${item.id}"
+                              data-done-id="${item.id}"
+                              data-prep-item="1"
+                              ${checked ? "checked" : ""}
+                            />
+                            <div class="chk-body">
+                              <label class="chk-title" for="prep-${item.id}">${escapeHtml(item.title)}</label>
+                            </div>
+                            <button
+                              type="button"
+                              class="custom-del-btn"
+                              data-del-custom="${item.id}"
+                              aria-label="刪除自訂項目"
+                            >
+                              ✕
+                            </button>
+                          </li>
+                        `;
+                      })
+                      .join("")}
+                  </ul>`
+                : ""
+            }
+            <form id="custom-prep-form" class="custom-add-form">
+              <input
+                type="text"
+                id="custom-prep-input"
+                class="search-input"
+                placeholder="新增自訂項目（例：隱形眼鏡、暖暖包 10 片）"
+                aria-label="新增自訂行前項目"
+                maxlength="80"
+              />
+              <button type="submit" class="btn btn-primary">＋ 新增</button>
+            </form>
+          </article>
+
+          <div class="reset-row">
+            <button type="button" class="reset-btn" id="reset-prep-btn">
+              清除行前清單打勾進度
+            </button>
+          </div>
+        `;
+      }
+
       function renderOverview() {
         const panel = document.getElementById("panel-overview");
+        const prepStats = getPrepStats();
         panel.innerHTML = `
           <div class="info-grid">
+            <article class="card">
+              <h2>✅ 出發前準備進度（12 月韓國專頁）</h2>
+              <p class="stop-desc">
+                含電子入境卡（72hr 黃金期）、2026 行動電源新規、12 月釜山防風穿搭、220V 轉接頭與門票 Pass 完整檢核表。
+              </p>
+              <div class="progress-wrap">
+                <div class="progress-label">
+                  <span>行前檢核完成度</span>
+                  <span>${prepStats.done} / ${prepStats.total}（${prepStats.pct}%）</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: ${prepStats.pct}%"></div>
+                </div>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary prep-overview-link"
+                data-jump-tab="prep"
+              >
+                開啟完整行前檢核清單 ➔
+              </button>
+            </article>
+
             <article class="card">
               <h2>✈️ 航班與住宿核心資訊</h2>
               <div class="kv-list">
@@ -2084,23 +2826,25 @@
             </article>
 
             <article class="card">
-              <h2>🎟️ 行前預訂 ＆ Visit Busan Pass BIG 3 檢核表</h2>
-              <ul class="checklist">
-                ${CHECKLIST_ITEMS.map((item) => {
-                  const checked = Boolean(doneMap[item.id]);
-                  return `
-                    <li class="${checked ? "checked" : ""}">
-                      <input
-                        type="checkbox"
-                        id="${item.id}"
-                        data-done-id="${item.id}"
-                        ${checked ? "checked" : ""}
-                      />
-                      <label for="${item.id}">${escapeHtml(item.text)}</label>
-                    </li>
-                  `;
-                }).join("")}
-              </ul>
+              <h2>🎟️ Visit Busan Pass BIG 3 ＆ 預訂配置</h2>
+              <div class="kv-list">
+                <div class="kv-item">
+                  <div class="kv-label">紫色設施（1 格）</div>
+                  <div class="kv-value">Day 2｜Skyline Luge Busan 斜坡滑車（2 次券）</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">藍色設施第 1 格</div>
+                  <div class="kv-value">Day 4｜松島海上纜車（松島灣站 1F 兌換實體票）</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">藍色設施第 2 格</div>
+                  <div class="kv-value">Day 4｜松島龍宮空中步道（刷 Pass 入場）</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">另購・務必官網提前搶票</div>
+                  <div class="kv-value">Day 3 11:00｜海雲台天空膠囊列車（青沙浦 ➔ 尾浦）</div>
+                </div>
+              </div>
             </article>
           </div>
 
@@ -2380,7 +3124,7 @@
         }, 2200);
       }
 
-      async function copyText(text) {
+      async function copyText(text, successMsg = "已複製地址，可直接貼進 Uber！") {
         try {
           if (navigator.clipboard?.writeText) {
             await navigator.clipboard.writeText(text);
@@ -2394,15 +3138,32 @@
             document.execCommand("copy");
             ta.remove();
           }
-          showToast("已複製地址，可直接貼進 Uber！");
+          showToast(successMsg);
         } catch {
-          showToast("請長按上方地址手動複製");
+          showToast("請長按文字手動複製");
         }
       }
 
       navCopy.addEventListener("click", () => {
         if (activePlace) copyText(activePlace.address);
       });
+
+      // Keep track of open <details> groups in the prep checklist
+      document.addEventListener(
+        "toggle",
+        (e) => {
+          const details = e.target;
+          if (!(details instanceof HTMLDetailsElement)) return;
+          const gid = details.dataset.prepGroup;
+          if (!gid) return;
+          if (details.open) {
+            prepOpenGroups.add(gid);
+          } else {
+            prepOpenGroups.delete(gid);
+          }
+        },
+        { capture: true },
+      );
 
       // Global event delegation
       document.addEventListener("click", (e) => {
@@ -2424,10 +3185,51 @@
           return;
         }
 
+        const copyBtn = e.target.closest("[data-copy-text]");
+        if (copyBtn) {
+          copyText(copyBtn.dataset.copyText, copyBtn.dataset.copyToast);
+          return;
+        }
+
+        const prepFilterBtn = e.target.closest("[data-prep-filter]");
+        if (prepFilterBtn) {
+          prepFilterMode = prepFilterBtn.dataset.prepFilter;
+          renderPrep();
+          return;
+        }
+
+        const delCustomBtn = e.target.closest("[data-del-custom]");
+        if (delCustomBtn) {
+          const cid = delCustomBtn.dataset.delCustom;
+          customPrepItems = customPrepItems.filter((item) => item.id !== cid);
+          delete doneMap[cid];
+          saveCustomPrep(customPrepItems);
+          saveDoneMap(doneMap);
+          renderPrep();
+          renderOverview();
+          showToast("已刪除自訂項目");
+          return;
+        }
+
         const filterBtn = e.target.closest("[data-dir-filter]");
         if (filterBtn) {
           currentDirFilter = filterBtn.dataset.dirFilter;
           renderDirectoryList();
+          return;
+        }
+
+        if (e.target.closest("#reset-prep-btn")) {
+          if (confirm("確定要清除行前清單的打勾進度嗎？（不影響每日行程進度）")) {
+            const prepIds = [
+              ...PREP_GROUPS.flatMap((g) => g.items.map((i) => i.id)),
+              ...customPrepItems.map((i) => i.id),
+            ];
+            prepIds.forEach((id) => delete doneMap[id]);
+            saveDoneMap(doneMap);
+            renderPrep();
+            renderOverview();
+            showToast("已清除行前打勾進度");
+          }
           return;
         }
 
@@ -2441,6 +3243,22 @@
         }
       });
 
+      document.addEventListener("submit", (e) => {
+        if (e.target.id !== "custom-prep-form") return;
+        e.preventDefault();
+        const input = document.getElementById("custom-prep-input");
+        const val = input?.value.trim();
+        if (!val) return;
+        customPrepItems.push({
+          id: `custom-${Date.now()}`,
+          title: val,
+        });
+        saveCustomPrep(customPrepItems);
+        renderPrep();
+        renderOverview();
+        showToast("已新增到個人補充清單");
+      });
+
       document.addEventListener("change", (e) => {
         const chk = e.target.closest("input[data-done-id]");
         if (!chk) return;
@@ -2449,6 +3267,9 @@
         saveDoneMap(doneMap);
         if (chk.dataset.dayId) {
           renderDay(chk.dataset.dayId);
+        } else if (chk.dataset.prepItem) {
+          renderPrep();
+          renderOverview();
         } else {
           renderOverview();
         }
@@ -2463,6 +3284,7 @@
 
       function renderAll() {
         renderOverview();
+        renderPrep();
         Object.keys(DAYS).forEach(renderDay);
         renderDirectoryShell();
       }
