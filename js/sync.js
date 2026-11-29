@@ -51,6 +51,11 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
   let auth = null;
   let unsubChecks = null;
   let unsubCustom = null;
+  let pendingStatusTimer = null;
+  const streamMeta = {
+    checks: { fromCache: true, hasPendingWrites: false },
+    custom: { fromCache: true, hasPendingWrites: false },
+  };
 
   function loadJson(key, fallback) {
     try {
@@ -126,6 +131,10 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
   }
 
   function detachListeners() {
+    clearTimeout(pendingStatusTimer);
+    pendingStatusTimer = null;
+    streamMeta.checks = { fromCache: true, hasPendingWrites: false };
+    streamMeta.custom = { fromCache: true, hasPendingWrites: false };
     if (unsubChecks) {
       unsubChecks();
       unsubChecks = null;
@@ -146,27 +155,59 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
     }
   }
 
-  function syncOnlineIndicator(fromCache = false, hasPendingWrites = false) {
+  function syncOnlineIndicator(streamName, meta) {
     if (!roomId) return;
-    if (!navigator.onLine || hasPendingWrites) {
+    if (streamName && meta) {
+      streamMeta[streamName] = {
+        fromCache: Boolean(meta.fromCache),
+        hasPendingWrites: Boolean(meta.hasPendingWrites),
+      };
+    }
+
+    clearTimeout(pendingStatusTimer);
+    pendingStatusTimer = null;
+
+    if (!navigator.onLine) {
       setStatus({
         state: "offline",
         label: "🟡 離線暫存中",
-        detail: "目前無網路或有待送出變更，恢復連線後將自動雙向同步。",
+        detail: "目前無網路，變更已暫存於本機，恢復連線後將自動雙向同步。",
       });
-    } else if (fromCache) {
+      return;
+    }
+
+    const anyPending =
+      streamMeta.checks.hasPendingWrites || streamMeta.custom.hasPendingWrites;
+    const allFromCache =
+      streamMeta.checks.fromCache && streamMeta.custom.fromCache;
+
+    if (allFromCache) {
       setStatus({
         state: "connecting",
         label: "🔄 同步中...",
         detail: "正在從雲端取得最新雙人共編資料。",
       });
-    } else {
-      setStatus({
-        state: "synced",
-        label: "🟢 雲端同步中",
-        detail: "行前檢核、自訂清單與每日行程進度已即時同步。",
-      });
+      return;
     }
+
+    if (anyPending) {
+      // Debounce 400ms so fast normal writes stay smoothly on "🟢 雲端同步中" without flickering
+      pendingStatusTimer = setTimeout(() => {
+        if (!roomId || !navigator.onLine) return;
+        setStatus({
+          state: "connecting",
+          label: "🔄 同步中...",
+          detail: "正在將最新變更上傳至雲端同步房間。",
+        });
+      }, 400);
+      return;
+    }
+
+    setStatus({
+      state: "synced",
+      label: "🟢 雲端同步中",
+      detail: "行前檢核、自訂清單與每日行程進度已即時同步。",
+    });
   }
 
   async function connectRoom(targetRoomId, { migrateLocal = false } = {}) {
@@ -239,10 +280,7 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
           });
           doneMap = nextDone;
           saveJson(DONE_KEY, doneMap);
-          syncOnlineIndicator(
-            snap.metadata.fromCache,
-            snap.metadata.hasPendingWrites,
-          );
+          syncOnlineIndicator("checks", snap.metadata);
           notify();
         },
         (err) => {
@@ -274,10 +312,7 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
           items.sort((a, b) => a.createdAtMs - b.createdAtMs);
           customItems = items;
           saveJson(CUSTOM_KEY, customItems);
-          syncOnlineIndicator(
-            snap.metadata.fromCache,
-            snap.metadata.hasPendingWrites,
-          );
+          syncOnlineIndicator("custom", snap.metadata);
           notify();
         },
         (err) => {
@@ -313,8 +348,8 @@ export function createSyncStore({ storagePrefix, onUpdate, onStatusChange }) {
   }
 
   async function init() {
-    window.addEventListener("online", () => syncOnlineIndicator(false, false));
-    window.addEventListener("offline", () => syncOnlineIndicator(true, true));
+    window.addEventListener("online", () => syncOnlineIndicator());
+    window.addEventListener("offline", () => syncOnlineIndicator());
 
     const hashRoom = extractRoomId(window.location.hash);
     const savedRoom = extractRoomId(loadJson(ROOM_KEY, null));
