@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="釜山行程" />
+    <title>2026 釜山五天四夜自由行｜12/2–12/6 手機導航版</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230c4a6e'/%3E%3Cpath d='M12 42c6-4 12-4 18 0s12 4 22-1' fill='none' stroke='%2338bdf8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='22' r='8' fill='%23fb923c'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        /* Raw light & dark palette (Busan Sea + Warm Sand + Sunrise Coral) */
+        --bg-light: #f4f7fa;
+        --bg-dark: #0b1320;
+        --surface-light: #ffffff;
+        --surface-dark: #131e31;
+        --surface-muted-light: #eaf0f6;
+        --surface-muted-dark: #1c2a42;
+        --border-light: #d7e2ee;
+        --border-dark: #283a56;
+
+        --text-light: #0f172a;
+        --text-dark: #f1f5f9;
+        --text-muted-light: #475569;
+        --text-muted-dark: #94a3b8;
+
+        --brand-light: #0369a1;
+        --brand-dark: #38bdf8;
+        --brand-contrast-light: #ffffff;
+        --brand-contrast-dark: #082032;
+        --brand-soft-light: #e0f2fe;
+        --brand-soft-dark: #0c3352;
+
+        --accent-light: #c2410c;
+        --accent-dark: #fb923c;
+        --accent-soft-light: #ffedd5;
+        --accent-soft-dark: #431e0d;
+
+        --purple-light: #6d28d9;
+        --purple-dark: #c4b5fd;
+        --purple-soft-light: #ede9fe;
+        --purple-soft-dark: #2e1b5b;
+
+        --green-light: #047857;
+        --green-dark: #34d399;
+        --green-soft-light: #d1fae5;
+        --green-soft-dark: #0a3629;
+
+        --amber-light: #b45309;
+        --amber-dark: #fbbf24;
+        --amber-soft-light: #fef3c7;
+        --amber-soft-dark: #3f2b09;
+
+        --shadow-light: 0 2px 10px rgba(15, 23, 42, 0.06);
+        --shadow-dark: 0 4px 16px rgba(0, 0, 0, 0.4);
+
+        /* Default light bindings */
+        --bg: var(--bg-light);
+        --surface: var(--surface-light);
+        --surface-muted: var(--surface-muted-light);
+        --border: var(--border-light);
+        --text: var(--text-light);
+        --text-muted: var(--text-muted-light);
+        --brand: var(--brand-light);
+        --brand-contrast: var(--brand-contrast-light);
+        --brand-soft: var(--brand-soft-light);
+        --accent: var(--accent-light);
+        --accent-soft: var(--accent-soft-light);
+        --purple: var(--purple-light);
+        --purple-soft: var(--purple-soft-light);
+        --green: var(--green-light);
+        --green-soft: var(--green-soft-light);
+        --amber: var(--amber-light);
+        --amber-soft: var(--amber-soft-light);
+        --shadow: var(--shadow-light);
+
+        /* Fallback for browsers without light-dark() */
+        @media (prefers-color-scheme: dark) {
+          --bg: var(--bg-dark);
+          --surface: var(--surface-dark);
+          --surface-muted: var(--surface-muted-dark);
+          --border: var(--border-dark);
+          --text: var(--text-dark);
+          --text-muted: var(--text-muted-dark);
+          --brand: var(--brand-dark);
+          --brand-contrast: var(--brand-contrast-dark);
+          --brand-soft: var(--brand-soft-dark);
+          --accent: var(--accent-dark);
+          --accent-soft: var(--accent-soft-dark);
+          --purple: var(--purple-dark);
+          --purple-soft: var(--purple-soft-dark);
+          --green: var(--green-dark);
+          --green-soft: var(--green-soft-dark);
+          --amber: var(--amber-dark);
+          --amber-soft: var(--amber-soft-dark);
+          --shadow: var(--shadow-dark);
+        }
+
+        /* Progressive enhancement with light-dark() */
+        @supports (color: light-dark(white, black)) {
+          --bg: light-dark(var(--bg-light), var(--bg-dark));
+          --surface: light-dark(var(--surface-light), var(--surface-dark));
+          --surface-muted: light-dark(
+            var(--surface-muted-light),
+            var(--surface-muted-dark)
+          );
+          --border: light-dark(var(--border-light), var(--border-dark));
+          --text: light-dark(var(--text-light), var(--text-dark));
+          --text-muted: light-dark(
+            var(--text-muted-light),
+            var(--text-muted-dark)
+          );
+          --brand: light-dark(var(--brand-light), var(--brand-dark));
+          --brand-contrast: light-dark(
+            var(--brand-contrast-light),
+            var(--brand-contrast-dark)
+          );
+          --brand-soft: light-dark(
+            var(--brand-soft-light),
+            var(--brand-soft-dark)
+          );
+          --accent: light-dark(var(--accent-light), var(--accent-dark));
+          --accent-soft: light-dark(
+            var(--accent-soft-light),
+            var(--accent-soft-dark)
+          );
+          --purple: light-dark(var(--purple-light), var(--purple-dark));
+          --purple-soft: light-dark(
+            var(--purple-soft-light),
+            var(--purple-soft-dark)
+          );
+          --green: light-dark(var(--green-light), var(--green-dark));
+          --green-soft: light-dark(
+            var(--green-soft-light),
+            var(--green-soft-dark)
+          );
+          --amber: light-dark(var(--amber-light), var(--amber-dark));
+          --amber-soft: light-dark(
+            var(--amber-soft-light),
+            var(--amber-soft-dark)
+          );
+        }
+
+        color-scheme: light dark;
+        accent-color: var(--brand);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC",
+          "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+
+      /* Header */
+      .hero {
+        background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 58%, #0284c7 100%);
+        color: #f8fafc;
+        padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+      }
+
+      .hero-inner {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      .hero-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: 1.32rem;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+
+      .hero-sub {
+        margin: 4px 0 0;
+        font-size: 0.85rem;
+        color: rgba(248, 250, 252, 0.86);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .hero-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 38px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(255, 255, 255, 0.14);
+        color: #ffffff;
+        font-size: 0.84rem;
+        font-weight: 600;
+        text-decoration: none;
+        backdrop-filter: blur(6px);
+      }
+
+      .hero-chip:active {
+        transform: scale(0.97);
+      }
+
+      .hero-chip.primary {
+        background: #ffffff;
+        color: #0c4a6e;
+        border-color: #ffffff;
+      }
+
+      /* Sticky Day Switcher */
+      .nav-bar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      }
+
+      .nav-tabs {
+        max-width: 720px;
+        margin: 0 auto;
+        display: flex;
+        gap: 6px;
+        padding: 10px 12px;
+        overflow-x: auto;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      .nav-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tab-btn {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 66px;
+        min-height: 46px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        font-weight: 700;
+        line-height: 1.2;
+        transition:
+          background-color 0.15s,
+          color 0.15s,
+          border-color 0.15s;
+      }
+
+      .tab-btn .tab-sub {
+        font-size: 0.7rem;
+        font-weight: 500;
+        opacity: 0.88;
+        margin-top: 2px;
+      }
+
+      .tab-btn[aria-selected="true"] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--brand-contrast);
+      }
+
+      /* Main container */
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 16px 14px 32px;
+      }
+
+      .view-panel[hidden] {
+        display: none;
+      }
+
+      /* Day Banner & Progress */
+      .day-header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        margin-bottom: 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .day-kicker {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--brand);
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+
+      .day-title {
+        margin: 6px 0 0;
+        font-size: 1.12rem;
+        line-height: 1.35;
+      }
+
+      .day-meta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      .progress-wrap {
+        margin-top: 12px;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 5px;
+      }
+
+      .progress-track {
+        height: 7px;
+        border-radius: 999px;
+        background: var(--surface-muted);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: var(--brand);
+        transition: width 0.25s ease;
+      }
+
+      /* Timeline Cards */
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .stop-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 14px;
+        box-shadow: var(--shadow);
+        transition: opacity 0.2s;
+      }
+
+      .stop-card.is-done {
+        opacity: 0.62;
+      }
+
+      .stop-card.is-transit {
+        background: var(--surface-muted);
+        border-style: dashed;
+      }
+
+      .stop-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .stop-left {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .time-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 9px;
+        border-radius: 8px;
+        background: var(--brand-soft);
+        color: var(--brand);
+        font-size: 0.84rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .check-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        user-select: none;
+        cursor: pointer;
+      }
+
+      .check-wrap input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin: 0;
+        cursor: pointer;
+      }
+
+      .stop-title {
+        margin: 8px 0 6px;
+        font-size: 1.04rem;
+        line-height: 1.35;
+      }
+
+      .stop-card.is-done .stop-title {
+        text-decoration: line-through;
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+      }
+
+      .badge-uber {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .badge-pass-purple {
+        background: var(--purple-soft);
+        color: var(--purple);
+      }
+
+      .badge-pass-blue {
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+
+      .badge-warn {
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .badge-food {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .stop-desc {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+      }
+
+      .stop-hours {
+        margin: 8px 0 0;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+
+      /* Navigation Action Buttons */
+      .place-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+        padding-top: 10px;
+        border-top: 1px solid var(--border);
+      }
+
+      .place-action-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .place-action-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .btn-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 44px;
+        padding: 8px 14px;
+        border-radius: 11px;
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        color: var(--text);
+        font-size: 0.86rem;
+        font-weight: 700;
+        text-decoration: none;
+        text-align: center;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+
+      .btn-primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--brand-contrast);
+      }
+
+      .btn-naver {
+        background: #03c75a;
+        border-color: #03c75a;
+        color: #ffffff;
+      }
+
+      .btn-kakao {
+        background: #fee500;
+        border-color: #e6cf00;
+        color: #191919;
+      }
+
+      .btn-uber {
+        background: #111827;
+        border-color: #111827;
+        color: #ffffff;
+      }
+
+      /* Cards in Overview */
+      .info-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 1.02rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .kv-list {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+      }
+
+      .kv-item {
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--surface-muted);
+      }
+
+      .kv-label {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+
+      .kv-value {
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .checklist {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--surface-muted);
+      }
+
+      .checklist input[type="checkbox"] {
+        width: 20px;
+        height: 20px;
+        margin-top: 2px;
+        flex-shrink: 0;
+      }
+
+      .checklist label {
+        flex: 1;
+        font-size: 0.88rem;
+        cursor: pointer;
+      }
+
+      .checklist li.checked label {
+        text-decoration: line-through;
+        opacity: 0.65;
+      }
+
+      /* Accordion (per modern-web-guidance: native details/summary, no heading inside summary) */
+      .accordion {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .accordion details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .accordion summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 0.65ch;
+        min-height: 48px;
+        padding: 12px 14px;
+        font-weight: 700;
+        font-size: 0.94rem;
+        cursor: pointer;
+      }
+
+      .accordion summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .accordion summary::before {
+        content: "";
+        inline-size: 1.05em;
+        block-size: 1.05em;
+        flex-shrink: 0;
+        background-color: currentColor;
+        mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat center / contain;
+        -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+          no-repeat center / contain;
+        rotate: -90deg;
+      }
+
+      .accordion details[open] > summary::before {
+        rotate: 0deg;
+      }
+
+      .accordion details::details-content {
+        interpolate-size: allow-keywords;
+        overflow: clip;
+        contain: layout;
+      }
+
+      .accordion details:not([open])::details-content {
+        block-size: 0;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .accordion summary::before {
+          transition: rotate 0.2s;
+        }
+        .accordion details::details-content {
+          transition: block-size, content-visibility, display;
+          transition-duration: 0.28s;
+          transition-timing-function: ease-in-out;
+          transition-behavior: allow-discrete;
+        }
+      }
+
+      .accordion-body {
+        padding: 0 14px 14px;
+        font-size: 0.88rem;
+        color: var(--text-muted);
+      }
+
+      .budget-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.85rem;
+      }
+
+      .budget-table th,
+      .budget-table td {
+        padding: 8px 6px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+
+      .budget-table td:last-child,
+      .budget-table th:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .budget-table tr:last-child td {
+        border-bottom: none;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      /* Directory View */
+      .search-box {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .search-input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        font-size: 0.95rem;
+      }
+
+      .filter-chips {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .filter-chips::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-chip {
+        flex: 0 0 auto;
+        min-height: 34px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .filter-chip[aria-pressed="true"] {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: var(--brand-contrast);
+      }
+
+      .dir-list {
+        display: grid;
+        gap: 10px;
+      }
+
+      .dir-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 12px 14px;
+        box-shadow: var(--shadow);
+      }
+
+      .dir-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .dir-day {
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--brand-soft);
+        color: var(--brand);
+      }
+
+      .dir-name {
+        margin: 6px 0 4px;
+        font-size: 0.98rem;
+      }
+
+      .dir-addr {
+        margin: 0;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        word-break: break-word;
+      }
+
+      .dir-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      /* Native Modal Bottom Sheet Dialog (per modern-web-guidance: dialog + light-dismiss-a-dialog) */
+      dialog:modal {
+        overscroll-behavior: contain;
+        max-width: min(560px, calc(100vw - 16px));
+        width: 100%;
+        margin: auto auto calc(8px + env(safe-area-inset-bottom));
+        padding: 0;
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      dialog::backdrop {
+        overflow: hidden;
+        overscroll-behavior: contain;
+        background: rgba(15, 23, 42, 0.56);
+        backdrop-filter: blur(3px);
+      }
+
+      .dialog-inner {
+        padding: 18px 16px 16px;
+      }
+
+      .dialog-head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .dialog-head h1 {
+        margin: 0;
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+
+      .dialog-close {
+        flex-shrink: 0;
+        min-width: 40px;
+        min-height: 40px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--surface-muted);
+        font-size: 1.1rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+
+      .dialog-info {
+        margin: 12px 0;
+        padding: 12px;
+        border-radius: 12px;
+        background: var(--surface-muted);
+        font-size: 0.86rem;
+      }
+
+      .dialog-addr-big {
+        margin: 6px 0 0;
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text);
+        user-select: all;
+      }
+
+      .dialog-note {
+        margin: 6px 0 0;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+      }
+
+      .dialog-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+
+      .dialog-grid .span-2 {
+        grid-column: 1 / -1;
+      }
+
+      /* Toast */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(20px + env(safe-area-inset-bottom));
+        transform: translateX(-50%) translateY(20px);
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-size: 0.86rem;
+        font-weight: 600;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+        z-index: 999;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 32px 16px;
+        color: var(--text-muted);
+        font-size: 0.92rem;
+      }
+
+      .reset-row {
+        margin-top: 16px;
+        text-align: center;
+      }
+
+      .reset-btn {
+        background: transparent;
+        border: none;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        text-decoration: underline;
+        padding: 8px 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div>
+            <h1>2026 釜山五天四夜自由行</h1>
+            <p class="hero-sub">12/2（週三）– 12/6（週日）· 2 人同行 · 手機導航版</p>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <button
+            type="button"
+            class="hero-chip primary"
+            data-nav-place="hotel"
+          >
+            🏨 回飯店導航
+          </button>
+          <button type="button" class="hero-chip" data-nav-place="airport">
+            ✈️ 金海機場
+          </button>
+          <button type="button" class="hero-chip" data-jump-tab="directory">
+            📍 28 處快速導航
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="nav-bar" aria-label="行程天數切換">
+      <div class="nav-tabs" role="tablist">
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-overview"
+          aria-controls="panel-overview"
+          aria-selected="false"
+          data-tab="overview"
+        >
+          <span>總覽</span>
+          <span class="tab-sub">行前＆Pass</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-day1"
+          aria-controls="panel-day1"
+          aria-selected="true"
+          data-tab="day1"
+        >
+          <span>Day 1</span>
+          <span class="tab-sub">12/2 三</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-day2"
+          aria-controls="panel-day2"
+          aria-selected="false"
+          data-tab="day2"
+        >
+          <span>Day 2</span>
+          <span class="tab-sub">12/3 四</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-day3"
+          aria-controls="panel-day3"
+          aria-selected="false"
+          data-tab="day3"
+        >
+          <span>Day 3</span>
+          <span class="tab-sub">12/4 五</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-day4"
+          aria-controls="panel-day4"
+          aria-selected="false"
+          data-tab="day4"
+        >
+          <span>Day 4</span>
+          <span class="tab-sub">12/5 六</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-day5"
+          aria-controls="panel-day5"
+          aria-selected="false"
+          data-tab="day5"
+        >
+          <span>Day 5</span>
+          <span class="tab-sub">12/6 日</span>
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tab-directory"
+          aria-controls="panel-directory"
+          aria-selected="false"
+          data-tab="directory"
+        >
+          <span>總表</span>
+          <span class="tab-sub">全部地圖</span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <section
+        id="panel-overview"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-overview"
+        hidden
+      ></section>
+      <section
+        id="panel-day1"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-day1"
+      ></section>
+      <section
+        id="panel-day2"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-day2"
+        hidden
+      ></section>
+      <section
+        id="panel-day3"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-day3"
+        hidden
+      ></section>
+      <section
+        id="panel-day4"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-day4"
+        hidden
+      ></section>
+      <section
+        id="panel-day5"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-day5"
+        hidden
+      ></section>
+      <section
+        id="panel-directory"
+        class="view-panel"
+        role="tabpanel"
+        aria-labelledby="tab-directory"
+        hidden
+      ></section>
+    </main>
+
+    <!-- Native modal dialog with light-dismiss (closedby="any") + JS fallback for Safari -->
+    <dialog id="nav-dialog" closedby="any" aria-labelledby="nav-dialog-title">
+      <div class="dialog-inner">
+        <div class="dialog-head">
+          <h1 id="nav-dialog-title">導航地點</h1>
+          <form method="dialog">
+            <button
+              type="submit"
+              class="dialog-close"
+              aria-label="關閉導航視窗"
+              autofocus
+            >
+              ✕
+            </button>
+          </form>
+        </div>
+
+        <div class="dialog-info">
+          <div class="kv-label">英文地址（可複製貼進 Uber 或給司機看）</div>
+          <p id="nav-dialog-addr" class="dialog-addr-big"></p>
+          <p id="nav-dialog-note" class="dialog-note"></p>
+        </div>
+
+        <div class="dialog-grid">
+          <a
+            id="nav-gmaps"
+            class="btn btn-primary span-2"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🗺️ 開啟 Google Maps
+          </a>
+          <a
+            id="nav-naver"
+            class="btn btn-naver"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Naver Map
+          </a>
+          <a
+            id="nav-kakao"
+            class="btn btn-kakao"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            KakaoMap
+          </a>
+          <button type="button" id="nav-copy" class="btn">
+            📋 複製地址
+          </button>
+          <a
+            id="nav-uber"
+            class="btn btn-uber"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            🚕 Uber 叫車
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      const PLACES = {
+        hotel: {
+          id: "hotel",
+          dayTag: "全程住宿",
+          name: "Cozy Tree Hotel Seomyeon（西面舒適樹飯店）",
+          shortName: "Cozy Tree Hotel Seomyeon",
+          naverQuery: "Cozy Tree Hotel Seomyeon 19 Hwangnyeong-daero",
+          address: "19 Hwangnyeong-daero, Busanjin District, Busan",
+          hours: "夾在地鐵 1 號線凡內谷站與 2 號線田浦站之間，臨大馬路旁，叫 Uber 定位精準",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJlR9IZQDraDURqb0Awa1_Ma4",
+        },
+        airport: {
+          id: "airport",
+          dayTag: "Day 1 / 5",
+          name: "釜山/金海國際機場",
+          shortName: "釜山/金海國際機場",
+          naverQuery: "Gimhae International Airport",
+          address: "108 Gonghangjinip-ro, Gangseo-gu, Busan",
+          hours: "台灣虎航去程 IT606（20:00 抵達）／回程 IT607（20:50 起飛）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDfcSIsGSaDUR7DKMmkKpoxU",
+        },
+        kyochon: {
+          id: "kyochon",
+          dayTag: "Day 1",
+          name: "橋村炸雞西面店",
+          shortName: "橋村炸雞西面店（外送）",
+          naverQuery: "교촌치킨 서면점",
+          address: "745 Jungang-daero, Busanjin District, Busan",
+          hours: "12:00–24:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA-dkTW_raDUR0YFQ1gI-zZc",
+        },
+        crab: {
+          id: "crab",
+          dayTag: "Day 2",
+          name: "機張名品螃蟹（기장명품대게）",
+          shortName: "機張名品螃蟹 Premium Crab Busan",
+          naverQuery: "기장명품대게",
+          address: "5 Chaseongdong-ro 73beon-gil, Gijang-gun, Busan",
+          hours: "09:30–21:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ4YJC9hePaDURRd3jf-ELsZc",
+        },
+        luge: {
+          id: "luge",
+          dayTag: "Day 2",
+          name: "Skyline Luge Busan（釜山斜坡滑車）",
+          shortName: "Skyline Luge Busan（斜坡滑車）",
+          naverQuery: "스카이라인 루지 부산",
+          address: "205 Gijanghaean-ro, Gijang-gun, Busan",
+          hours: "10:00–18:00｜BIG 3 紫色 1 格（2 次券）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ-5-zWheNaDUR5_hcfQgCFk8",
+        },
+        temple: {
+          id: "temple",
+          dayTag: "Day 2",
+          name: "海東龍宮寺",
+          shortName: "海東龍宮寺",
+          naverQuery: "해동용궁사",
+          address: "86 Yonggung-gil, Gijang-gun, Busan",
+          hours: "04:30–19:20",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJwabeuxuMaDURXC4Rb21AQaE",
+        },
+        lotteOutlet: {
+          id: "lotteOutlet",
+          dayTag: "Day 2",
+          name: "Lotte Premium Outlets 東釜山店",
+          shortName: "Lotte Premium Outlets 東釜山店",
+          naverQuery: "롯데프리미엄아울렛 동부산점",
+          address: "147 Gijanghaean-ro, Gijang-gun, Busan",
+          hours: "10:30–21:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJORLzmiOMaDURySmuJKApJhA",
+        },
+        gaemijip: {
+          id: "gaemijip",
+          dayTag: "Day 2",
+          name: "螞蟻家 西面一番街直營店",
+          shortName: "螞蟻家 西面一番街直營店",
+          naverQuery: "개미집 서면1번가점",
+          address: "73 Sincheon-daero 62beon-gil, Busanjin District, Busan",
+          hours: "09:00–00:30",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJVze0S3DraDURTULdlBf7c5w",
+        },
+        eggdrop: {
+          id: "eggdrop",
+          dayTag: "Day 3",
+          name: "EGG DROP 西面樂天後門店",
+          shortName: "EGG DROP 西面樂天後門店",
+          naverQuery: "에그드랍 서면롯데후문점",
+          address: "12 Bujeon-ro 66beon-gil, Busanjin District, Busan",
+          hours: "08:00–20:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJLbbcaWjraDURdkyfynhGRSY",
+        },
+        cheongsapo: {
+          id: "cheongsapo",
+          dayTag: "Day 3",
+          name: "海雲台藍線公園 青沙浦站",
+          shortName: "海雲台藍線公園 青沙浦站",
+          naverQuery: "해운대블루라인파크 청사포정거장",
+          address: "116 Cheongsapo-ro, Haeundae-gu, Busan",
+          hours: "膠囊列車上車點（10:45 驗票，11:00 發車）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJswP7EdKNaDURw-a1ZgZ_-Uk",
+        },
+        mipo: {
+          id: "mipo",
+          dayTag: "Day 3",
+          name: "海雲臺藍線公園 尾浦站",
+          shortName: "天空膠囊列車（青沙浦 ➔ 尾浦）",
+          naverQuery: "해운대블루라인파크 미포정거장",
+          address: "13 Dalmaji-gil 62beon-gil, Haeundae-gu, Busan",
+          hours: "膠囊列車下車點（步行約 12 分鐘進海雲台市區）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJfdIYWwuNaDURDx-eqtUjCkg",
+        },
+        haeundaeMarket: {
+          id: "haeundaeMarket",
+          dayTag: "Day 3",
+          name: "海雲臺 傳統市場",
+          shortName: "海雲臺 傳統市場",
+          naverQuery: "해운대전통시장",
+          address: "22-1 Gunam-ro 41beon-gil, Haeundae-gu, Busan",
+          hours: "09:00–22:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCXner12NaDURvTHbPe3S9tU",
+        },
+        gwangalli: {
+          id: "gwangalli",
+          dayTag: "Day 3",
+          name: "廣安裏海灘",
+          shortName: "廣安裏海灘",
+          naverQuery: "광안리해수욕장",
+          address: "Gwangan-dong, Suyeong-gu, Busan",
+          hours: "24 小時開放",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJxw7HJy_taDUR-xaSTeHwbf8",
+        },
+        millac: {
+          id: "millac",
+          dayTag: "Day 3",
+          name: "Millac The Market",
+          shortName: "Millac The Market",
+          naverQuery: "밀락더마켓",
+          address: "56 Millaksubyeon-ro 17beon-gil, Suyeong-gu, Busan",
+          hours: "10:00–24:00（約 17:00 看廣安大橋日落點燈）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJix8ZnTPtaDURA4tBnQ6w9PM",
+        },
+        eonyang: {
+          id: "eonyang",
+          dayTag: "Day 3",
+          name: "彥陽烤牛肉釜山家",
+          shortName: "彥陽烤牛肉釜山家",
+          naverQuery: "언양불고기 부산집",
+          address: "32 Namcheonbada-ro, Suyeong-gu, Busan 2F",
+          hours: "11:00–21:30（米其林入選韓牛）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJtxL-OCftaDURwbrLPYvUTFk",
+        },
+        jejuga: {
+          id: "jejuga",
+          dayTag: "Day 4",
+          name: "濟州家 西面店（鮑魚粥）",
+          shortName: "濟州家 西面店（首選）",
+          naverQuery: "제주가 서면점",
+          address: "36 Bujeon-ro 66beon-gil, Busanjin District, Busan",
+          hours: "假日 07:30–22:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA7yI4HHraDURh3CsZijo5N4",
+        },
+        songjeong: {
+          id: "songjeong",
+          dayTag: "Day 4",
+          name: "松亭三代湯飯（備選早餐）",
+          shortName: "松亭三代湯飯（備選）",
+          naverQuery: "송정3대국밥",
+          address: "33 Seomyeon-ro 68beon-gil, Busanjin District, Busan",
+          hours: "04:00–02:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJg_f70G_raDURpQVzaHgmouc",
+        },
+        songdoCable: {
+          id: "songdoCable",
+          dayTag: "Day 4",
+          name: "松島海上纜車 松島灣站",
+          shortName: "松島海上纜車 松島灣站",
+          naverQuery: "부산에어크루즈 송도베이정거장",
+          address: "171 Songdohaebyeon-ro, Seo-gu, Busan",
+          hours: "09:00–21:00｜1F 兌換實體票（BIG 3 藍色 1 格）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJQehEaUToaDURU7CTL4IJmZY",
+        },
+        songdoSkyPark: {
+          id: "songdoSkyPark",
+          dayTag: "Day 4",
+          name: "Songdo Sky Park",
+          shortName: "Songdo Sky Park",
+          naverQuery: "송도스카이파크",
+          address: "181 Amnamgongwon-ro, Seo-gu, Busan",
+          hours: "09:00–20:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJIRoZUbLpaDURbFFQrCefAYg",
+        },
+        songdoBridge: {
+          id: "songdoBridge",
+          dayTag: "Day 4",
+          name: "松島龍宮空中步道",
+          shortName: "松島龍宮空中步道",
+          naverQuery: "송도용궁구름다리",
+          address: "620-53 Amnam-dong, Seo-gu, Busan",
+          hours: "09:00–17:30｜BIG 3 藍色 2 格",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJowcfhcjpaDUR2bVHuhHfH-Q",
+        },
+        bupyeong: {
+          id: "bupyeong",
+          dayTag: "Day 4",
+          name: "富平罐頭市場",
+          shortName: "富平罐頭市場",
+          naverQuery: "부평깡통시장",
+          address: "39 Bupyeong 1-gil, Jung-gu, Busan",
+          hours: "09:30–23:30",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ21pR1aHpaDUR_usy_ELBCvk",
+        },
+        biff: {
+          id: "biff",
+          dayTag: "Day 4",
+          name: "BIFF 廣場",
+          shortName: "BIFF 廣場",
+          naverQuery: "BIFF광장",
+          address: "58-1 Gudeok-ro, Jung-gu, Busan",
+          hours: "全天開放（元祖堅果黑糖餅）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJL1scg6DpaDURxXQZg1kWGZ4",
+        },
+        gwangbok: {
+          id: "gwangbok",
+          dayTag: "Day 4",
+          name: "光復路時尚街",
+          shortName: "光復路時尚街",
+          naverQuery: "광복로패션거리",
+          address: "2-6 Nampo-dong 5(o)-ga, Jung-gu, Busan",
+          hours: "10:00–21:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeY_SAjXpaDURsQssjkKQ4GI",
+        },
+        leejaemo: {
+          id: "leejaemo",
+          dayTag: "Day 4",
+          name: "李在模披薩 本店",
+          shortName: "李在模披薩 本店",
+          naverQuery: "이재모피자 본점",
+          address: "31 Gwangbokjungang-ro, Jung-gu, Busan",
+          hours: "週六 09:30–20:30（週日公休）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJ8VYk1e74IBURIIVPcKTynRI",
+        },
+        lotteMart: {
+          id: "lotteMart",
+          dayTag: "Day 4",
+          name: "樂天超市 光復店",
+          shortName: "樂天超市 光復店",
+          naverQuery: "롯데마트 광복점",
+          address: "2 Jungang-daero, Jung-gu, Busan B1",
+          hours: "10:00–23:00（現場直接辦理退稅）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJWe5w-rpaDURkpa2CSfQwXs",
+        },
+        londonBagel: {
+          id: "londonBagel",
+          dayTag: "Day 5",
+          name: "倫敦貝果博物館 釜山店",
+          shortName: "倫敦貝果博物館 釜山店（可選）",
+          naverQuery: "런던베이글뮤지엄 부산",
+          address: "772 Gaya-daero, Busanjin District, Busan B1",
+          hours: "週日 10:30–20:30（西面樂天百貨 B1）",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJDdfTLADraDURRWzyxP-CqjE",
+        },
+        jeonpo: {
+          id: "jeonpo",
+          dayTag: "Day 5",
+          name: "田浦咖啡街",
+          shortName: "田浦咖啡街",
+          naverQuery: "전포카페거리",
+          address: "92 Dongcheon-ro, Busanjin District, Busan",
+          hours: "田浦工具街一帶文青咖啡與選物店",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJYeuKwGTraDUR-U5PAfT2Uoo",
+        },
+        seomyeonMall: {
+          id: "seomyeonMall",
+          dayTag: "Day 5",
+          name: "西面地下街",
+          shortName: "西面地下街",
+          naverQuery: "서면지하도상가",
+          address: "717 Jungang-daero, Busanjin District, Busan",
+          hours: "10:00–22:00",
+          gmaps:
+            "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJS2MRDG_raDUR0VNDeM8rmC0",
+        },
+      };
+
+      const DAYS = {
+        day1: {
+          id: "day1",
+          dateISO: "2026-12-02",
+          kicker: "DAY 1 · 12/2（週三）",
+          title: "晚班機抵達釜山 ➔ 飯店入住 ➔ 炸雞外送宵夜",
+          uberSummary: "當日 Uber 預估：₩18,000～22,000",
+          stops: [
+            {
+              id: "d1-1",
+              time: "20:00",
+              title: "釜山/金海國際機場",
+              badges: [{ type: "warn", text: "✈️ 台灣虎航 IT606 降落" }],
+              desc: "搭乘台灣虎航 IT606 降落釜山，辦理入境審查與領取行李（約需 45–60 分鐘）。",
+              places: ["airport"],
+            },
+            {
+              id: "d1-2",
+              time: "21:00",
+              title: "機場 ➔ 西面飯店（Uber）",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 Uber 25–35 分｜₩18,000–22,000" }],
+              desc: "從國際線航廈 1 樓出口直接叫 Uber 前往西面，免拖大行李轉乘輕軌與地鐵。",
+              places: ["hotel"],
+            },
+            {
+              id: "d1-3",
+              time: "21:35",
+              title: "Cozy Tree Hotel Seomyeon",
+              badges: [{ type: "pass-blue", text: "🏨 四晚連住辦理入住" }],
+              desc: "辦理入住手續並進房放置行李休息。",
+              places: ["hotel"],
+            },
+            {
+              id: "d1-4",
+              time: "22:00",
+              title: "橋村炸雞西面店（外送宵夜）",
+              badges: [{ type: "food", text: "🍗 宵夜｜營業至 24:00" }],
+              desc: "請飯店櫃檯協助電話代訂（或使用支援海外信用卡的 Shuttle Delivery／Creatrip 代訂服務），點橋村炸雞的蜂蜜炸雞或原味＋辣味半半炸雞送到大廳，再到樓下超商買啤酒與飲料回房輕鬆享用。",
+              places: ["kyochon"],
+            },
+          ],
+        },
+        day2: {
+          id: "day2",
+          dateISO: "2026-12-03",
+          kicker: "DAY 2 · 12/3（週四・平日）",
+          title: "機張現蒸螃蟹 ➔ 斜坡滑車 ➔ 海東龍宮寺 ➔ 樂天 Outlet ➔ 西面螞蟻家",
+          uberSummary: "當日 Uber 預估：₩60,600～72,600",
+          stops: [
+            {
+              id: "d2-1",
+              time: "09:15",
+              title: "西面飯店 ➔ 機張（Uber）",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 Uber 約 40 分｜₩22,000–27,000" }],
+              desc: "從飯店出發搭 Uber 直奔東釜山機張（比搭地鐵轉東海線再轉車省下約 50 分鐘）。",
+              places: ["crab"],
+            },
+            {
+              id: "d2-2",
+              time: "10:00",
+              title: "機張名品螃蟹 Premium Crab Busan",
+              badges: [{ type: "food", text: "🦀 早午餐｜09:30–21:00" }],
+              desc: "現蒸松葉蟹＆蟹膏炒飯：09:30 開門即前往，完美避開正午排隊人潮。現場挑選活蟹現秤清蒸，肉質鮮甜飽滿，最後必加點濃郁「蟹膏炒飯」。",
+              places: ["crab"],
+            },
+            {
+              id: "d2-3",
+              time: "11:45",
+              title: "Skyline Luge Busan（釜山斜坡滑車）",
+              badges: [
+                { type: "pass-purple", text: "🟣 BIG 3 紫色 1 格（2 次券）" },
+                { type: "uber", text: "🚕 Uber 10 分｜₩7,000–9,000" },
+              ],
+              desc: "從螃蟹店搭 Uber 約 10 分鐘。週四平日幾乎免排隊，先搭空中吊椅登頂賞海灣，再操控滑車沿彎道俯衝（營業 10:00–18:00）。",
+              places: ["luge"],
+            },
+            {
+              id: "d2-4",
+              time: "13:15",
+              title: "海東龍宮寺",
+              badges: [
+                { type: "uber", text: "🚕 Uber 5 分｜₩4,800" },
+                { type: "warn", text: "👟 階梯多注意防滑＆保暖" },
+              ],
+              desc: "造訪韓國唯一建於海邊礁岩上的海岸佛寺與金身大佛，沿途階梯較多，請穿好走的防滑鞋並注意海風保暖（營業 04:30–19:20）。",
+              places: ["temple"],
+            },
+            {
+              id: "d2-5",
+              time: "14:45",
+              title: "Lotte Premium Outlets 東釜山店",
+              badges: [{ type: "uber", text: "🚕 Uber 5 分（₩4,800）或步行" }],
+              desc: "進室內吹暖氣採購運動品牌、韓系服飾與喝下午茶歇腳（營業 10:30–21:00）。",
+              places: ["lotteOutlet"],
+            },
+            {
+              id: "d2-6",
+              time: "17:30",
+              title: "機張 ➔ 西面（Uber）",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 Uber 35–40 分｜₩22,000–27,000" }],
+              desc: "搭 Uber 返回西面商圈；若想省錢亦可步行 10 分鐘至東海線奧西利亞站搭車轉地鐵。",
+              places: ["gaemijip"],
+            },
+            {
+              id: "d2-7",
+              time: "18:30",
+              title: "螞蟻家 西面一番街直營店",
+              badges: [{ type: "food", text: "🍲 晚餐｜09:00–00:30" }],
+              desc: "辣炒章魚大腸蝦（낙곱새）：享用熱騰騰的辣炒章魚大腸蝦拌白飯與海苔絲（怕辣可點微辣），餐後順道逛西面主街商圈。",
+              places: ["gaemijip"],
+            },
+          ],
+        },
+        day3: {
+          id: "day3",
+          dateISO: "2026-12-04",
+          kicker: "DAY 3 · 12/4（週五）",
+          title: "Egg Drop 早餐 ➔ 青沙浦膠囊列車 ➔ 海雲台市場 ➔ 廣安里文創與烤牛肉",
+          uberSummary: "當日 Uber 預估：₩37,800～47,800",
+          stops: [
+            {
+              id: "d3-1",
+              time: "08:30",
+              title: "EGG DROP 西面樂天後門店",
+              badges: [
+                { type: "food", text: "🥪 早餐｜08:00–20:00" },
+                { type: "uber", text: "🚕 Uber 5 分｜₩4,800" },
+              ],
+              desc: "厚蛋吐司：從飯店搭 Uber 前往 08:00 開門的門市，推薦點「蒜香奶油培根雙層起司」或「酪梨厚蛋吐司」。",
+              places: ["eggdrop"],
+            },
+            {
+              id: "d3-2",
+              time: "09:30",
+              title: "西面 ➔ 青沙浦（Uber）",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 Uber 約 30 分｜₩15,000–19,000" }],
+              desc: "叫 Uber 直達青沙浦海邊，省去地鐵轉社區小巴耗時 80 分鐘與爬坡，確保準時搭車。",
+              places: ["cheongsapo"],
+            },
+            {
+              id: "d3-3",
+              time: "10:15",
+              title: "海雲台藍線公園 青沙浦站",
+              badges: [{ type: "warn", text: "⏰ 10:45 準備驗票" }],
+              desc: "先在青沙浦紅白雙燈塔與「青沙浦版灌籃高手平交道」拍照打卡，10:45 前往車站準備驗票。",
+              places: ["cheongsapo"],
+            },
+            {
+              id: "d3-4",
+              time: "11:00",
+              title: "天空膠囊列車（青沙浦 ➔ 尾浦）",
+              badges: [{ type: "warn", text: "🎟️ 務必提前 2–4 週官網預訂" }],
+              desc: "搭乘已預約的 11:00 班次雙人彩色天空膠囊列車（單程約 25–30 分鐘）。抵達尾浦站後無需搭海岸列車走回頭路，直接沿沙灘散步約 12 分鐘進海雲台市區。",
+              places: ["mipo"],
+            },
+            {
+              id: "d3-5",
+              time: "12:00",
+              title: "海雲臺 傳統市場",
+              badges: [{ type: "food", text: "🍢 午餐｜09:00–22:00" }],
+              desc: "市場小吃巡禮：逛熱鬧的海雲台市場，品嚐魚板串、人氣海鮮蔥煎餅「奉子家實費屋」與「海雲台名品糖餅」。",
+              places: ["haeundaeMarket"],
+            },
+            {
+              id: "d3-6",
+              time: "14:30",
+              title: "廣安裏海灘 ＆ Millac The Market",
+              badges: [
+                { type: "uber", text: "🚕 Uber 15 分｜₩8,000–11,000" },
+                { type: "pass-blue", text: "🌅 17:00 室內看大橋日落點燈" },
+              ],
+              desc: "搭 Uber 前往廣安里，逛水營路與廣安洞巷弄的獨立文創選物店（Sentimental Note、Bunhongine、Pret），途中可買 Compose Coffee 暖手；約 17:00 走進 Millac The Market，在溫暖的室內落地窗大階梯看廣安大橋日落點燈。",
+              places: ["gwangalli", "millac"],
+            },
+            {
+              id: "d3-7",
+              time: "18:30",
+              title: "彥陽烤牛肉釜山家",
+              badges: [{ type: "food", text: "🥩 晚餐｜米其林入選｜11:00–21:30" }],
+              desc: "由姨母桌邊代烤招牌「彥陽式調味烤牛肉」，加點花蟹海鮮大醬湯與營養鮑魚石鍋拌飯，二樓面海座位可遠眺廣安大橋夜景。",
+              places: ["eonyang"],
+            },
+            {
+              id: "d3-8",
+              time: "20:30",
+              title: "廣安里 ➔ 西面飯店",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 Uber 20 分｜₩10,000–13,000" }],
+              desc: "餐後沿廣安里沙灘散步拍夜景，約 21:00 搭 Uber 回飯店（或從地鐵金蓮山站搭 2 號線直達田浦站約 18 分鐘）。",
+              places: ["hotel"],
+            },
+          ],
+        },
+        day4: {
+          id: "day4",
+          dateISO: "2026-12-05",
+          kicker: "DAY 4 · 12/5（週六）",
+          title: "暖胃早餐 ➔ 松島海上纜車 ➔ 富平罐頭市場＆BIFF ➔ 樂天超市採購",
+          uberSummary: "當日 Uber 預估：₩30,000～38,000",
+          stops: [
+            {
+              id: "d4-1",
+              time: "08:30",
+              title: "濟州家 西面店（首選）或 松亭三代湯飯",
+              badges: [{ type: "food", text: "🥣 暖胃早餐" }],
+              desc: "中午會在市場吃小吃，早餐推薦吃好消化的熱食：首選假日 07:30 營業的「濟州家」招牌麻油鮑魚粥；或選 24 小時（04:00–02:00）營業的「松亭三代湯飯」豬肉湯飯。",
+              places: ["jejuga", "songjeong"],
+            },
+            {
+              id: "d4-2",
+              time: "09:45",
+              title: "松島海上纜車 松島灣站",
+              badges: [
+                { type: "pass-blue", text: "🔵 BIG 3 藍色 1 格（1F 換實體票）" },
+                { type: "uber", text: "🚕 Uber 25–30 分｜₩14,000–17,000" },
+              ],
+              desc: "松島無地鐵直達，搭 Uber 直抵松島灣站。先在 1 樓售票處出示 Pass 兌換實體門票，搭乘透明底水晶車廂橫越海灣（營業 09:00–21:00）。",
+              places: ["songdoCable"],
+            },
+            {
+              id: "d4-3",
+              time: "10:45",
+              title: "Songdo Sky Park ＆ 松島龍宮空中步道",
+              badges: [{ type: "pass-blue", text: "🔵 BIG 3 藍色 2 格（開放至 17:30）" }],
+              desc: "Sky Park 頂樓有 360 度觀景台、時空膠囊裝置藝術與景觀咖啡廳（Coffee Bay）可買咖啡看海歇腳（正餐建議留給下站市場）；步行 5–10 分鐘可走「松島龍宮空中步道」，刷 Pass 入場。",
+              places: ["songdoSkyPark", "songdoBridge"],
+            },
+            {
+              id: "d4-4",
+              time: "12:45",
+              title: "搭纜車回松島灣站 ➔ 南浦洞",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 松島灣站 Uber 10 分｜₩6,000–8,000" }],
+              desc: "直接搭纜車返回松島灣站（Pass 已含來回票，且對岸岩南公園位於山坡半島末端較難叫車），回到松島灣站門口後再搭 Uber 前往富平罐頭市場。",
+              places: ["bupyeong"],
+            },
+            {
+              id: "d4-5",
+              time: "13:25",
+              title: "富平罐頭市場、BIFF 廣場 ＆ 光復路時尚街",
+              badges: [{ type: "food", text: "🍡 午餐＆下午茶｜老城區散步逛街" }],
+              desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」，一路沿光復路時尚街逛服飾與美妝店。",
+              places: ["bupyeong", "biff", "gwangbok"],
+            },
+            {
+              id: "d4-6",
+              time: "17:30",
+              title: "李在模披薩 本店",
+              badges: [
+                { type: "food", text: "🍕 晚餐｜週六 09:30–20:30" },
+                { type: "warn", text: "⚠️ 週日公休，週六必吃" },
+              ],
+              desc: "鋪滿濃郁任實起司的招牌芝心披薩；若不想排隊可改吃南浦洞老字號「南浦雪濃湯」。",
+              places: ["leejaemo"],
+            },
+            {
+              id: "d4-7",
+              time: "19:15",
+              title: "樂天超市 光復店 ➔ 回飯店",
+              badges: [
+                { type: "pass-blue", text: "🛒 10:00–23:00｜現場退稅" },
+                { type: "uber", text: "🚕 21:00 Uber 回飯店｜₩10,000–13,000" },
+              ],
+              desc: "伴手禮零食大採購，一次買齊泡麵、餅乾、咖啡與海苔。約 21:00 提戰利品直接在 1 樓門口搭 Uber 回西面飯店（約 20 分鐘），免扛重物擠地鐵。",
+              places: ["lotteMart", "hotel"],
+            },
+          ],
+        },
+        day5: {
+          id: "day5",
+          dateISO: "2026-12-06",
+          kicker: "DAY 5 · 12/6（週日）",
+          title: "倫敦貝果（可選）➔ 田浦咖啡街＆西面逛街 ➔ 20:50 班機返台",
+          uberSummary: "當日 Uber 預估：₩18,000～26,800",
+          stops: [
+            {
+              id: "d5-1",
+              time: "09:45",
+              title: "倫敦貝果博物館 釜山店（可選）",
+              badges: [
+                { type: "food", text: "🥯 週日 10:30 開門｜CatchTable 取號" },
+                { type: "uber", text: "🚕 Uber 5 分｜₩4,800" },
+              ],
+              desc: "位於西面樂天百貨 B1，可搭 Uber 提前至地下街連通口或用 CatchTable 線上取號，必點青蔥乳酪椒鹽貝果與松露蘑菇濃湯。",
+              places: ["londonBagel"],
+            },
+            {
+              id: "d5-2",
+              time: "11:30",
+              title: "田浦咖啡街",
+              badges: [{ type: "pass-blue", text: "☕ 退房寄放行李 ➔ 步行 10 分" }],
+              desc: "辦理退房並將行李寄放於飯店櫃檯後，步行約 10 分鐘前往田浦咖啡街（田浦工具街一帶），逛獨立烘焙咖啡廳、韓系早午餐、手繪文創選物店、香氛店與拍貼機。",
+              places: ["jeonpo"],
+            },
+            {
+              id: "d5-3",
+              time: "14:30",
+              title: "西面地下街 ＆ 西面商圈",
+              badges: [{ type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" }],
+              desc: "逛有暖氣的西面地下街平價服飾與配件，並到西面大型 Olive Young、大創與樂天百貨 B1（可買三進魚板常溫禮盒）做最後補貨。",
+              places: ["seomyeonMall"],
+            },
+            {
+              id: "d5-4",
+              time: "17:15",
+              title: "回飯店領行李 ➔ 金海國際機場",
+              isTransit: true,
+              badges: [{ type: "uber", text: "🚕 17:30 Uber 25–35 分｜₩18,000–22,000" }],
+              desc: "回飯店領取寄放行李，17:30 準時叫 Uber 前往金海國際機場。",
+              places: ["hotel", "airport"],
+            },
+            {
+              id: "d5-5",
+              time: "18:05",
+              title: "釜山/金海國際機場",
+              badges: [{ type: "warn", text: "✈️ 20:50 台灣虎航 IT607 起飛" }],
+              desc: "抵達機場辦理退稅蓋章、託運行李與逛免稅店，搭乘 20:50 起飛的台灣虎航 IT607 班機返回台灣。",
+              places: ["airport"],
+            },
+          ],
+        },
+      };
+
+      const CHECKLIST_ITEMS = [
+        {
+          id: "chk-capsule",
+          text: "【務必提前 2–4 週搶票】Day 3 11:00 海雲台天空膠囊列車（青沙浦 ➔ 尾浦，Blueline Park 官網）",
+        },
+        {
+          id: "chk-pass-buy",
+          text: "購買 Visit Busan Pass BIG 3（2 人各 1 張：1 紫＋2 藍）",
+        },
+        {
+          id: "chk-pass-purple",
+          text: "BIG 3 紫色 1 格：Day 2 Skyline Luge Busan 斜坡滑車（2 次券）",
+        },
+        {
+          id: "chk-pass-blue1",
+          text: "BIG 3 藍色第 1 格：Day 4 松島海上纜車（松島灣站 1F 兌換實體票）",
+        },
+        {
+          id: "chk-pass-blue2",
+          text: "BIG 3 藍色第 2 格：Day 4 松島龍宮空中步道（刷 Pass 入場）",
+        },
+        {
+          id: "chk-apps",
+          text: "手機備妥 App：Uber（綁好海外信用卡）、Naver Map、CatchTable（Day 5 倫敦貝果線上取號）",
+        },
+      ];
+
+      const STORAGE_DONE_KEY = "busan2026_done_v1";
+      const STORAGE_TAB_KEY = "busan2026_tab_v1";
+
+      function loadDoneMap() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_DONE_KEY) || "{}");
+        } catch {
+          return {};
+        }
+      }
+
+      function saveDoneMap(map) {
+        try {
+          localStorage.setItem(STORAGE_DONE_KEY, JSON.stringify(map));
+        } catch {
+          // ignore storage failure
+        }
+      }
+
+      let doneMap = loadDoneMap();
+      let currentDirFilter = "全部";
+      let currentDirQuery = "";
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function badgeClass(type) {
+        if (type === "uber") return "badge badge-uber";
+        if (type === "pass-purple") return "badge badge-pass-purple";
+        if (type === "pass-blue") return "badge badge-pass-blue";
+        if (type === "warn") return "badge badge-warn";
+        return "badge badge-food";
+      }
+
+      function renderPlaceButtons(placeIds) {
+        if (!placeIds || placeIds.length === 0) return "";
+        const multi = placeIds.length > 1;
+        return `
+          <div class="place-actions">
+            ${placeIds
+              .map((pid) => {
+                const p = PLACES[pid];
+                if (!p) return "";
+                return `
+                  <div class="place-action-group">
+                    ${multi ? `<div class="place-action-label">📍 ${escapeHtml(p.shortName)}</div>` : ""}
+                    <div class="btn-row">
+                      <a
+                        class="btn btn-primary"
+                        href="${p.gmaps}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        🗺️ Google Maps 導航
+                      </a>
+                      <button
+                        type="button"
+                        class="btn"
+                        data-nav-place="${p.id}"
+                      >
+                        更多 / 地址
+                      </button>
+                    </div>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderDay(dayId) {
+        const day = DAYS[dayId];
+        const panel = document.getElementById(`panel-${dayId}`);
+        const total = day.stops.length;
+        const doneCount = day.stops.filter((s) => doneMap[s.id]).length;
+        const pct = Math.round((doneCount / total) * 100);
+
+        panel.innerHTML = `
+          <div class="day-header">
+            <div class="day-kicker">
+              <span>${escapeHtml(day.kicker)}</span>
+              <span>${doneCount} / ${total} 完成</span>
+            </div>
+            <h2 class="day-title">${escapeHtml(day.title)}</h2>
+            <div class="day-meta-row">
+              <span>🚕 ${escapeHtml(day.uberSummary)}</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline">
+            ${day.stops
+              .map((stop) => {
+                const isDone = Boolean(doneMap[stop.id]);
+                const primaryPlace = stop.places?.[0]
+                  ? PLACES[stop.places[0]]
+                  : null;
+                return `
+                  <article class="stop-card ${isDone ? "is-done" : ""} ${stop.isTransit ? "is-transit" : ""}">
+                    <div class="stop-top">
+                      <div class="stop-left">
+                        <span class="time-pill">${escapeHtml(stop.time)}</span>
+                      </div>
+                      <label class="check-wrap">
+                        <input
+                          type="checkbox"
+                          data-done-id="${stop.id}"
+                          data-day-id="${dayId}"
+                          ${isDone ? "checked" : ""}
+                        />
+                        <span>已完成</span>
+                      </label>
+                    </div>
+                    <h3 class="stop-title">${escapeHtml(stop.title)}</h3>
+                    ${
+                      stop.badges?.length
+                        ? `<div class="badges">${stop.badges
+                            .map(
+                              (b) =>
+                                `<span class="${badgeClass(b.type)}">${escapeHtml(b.text)}</span>`,
+                            )
+                            .join("")}</div>`
+                        : ""
+                    }
+                    <p class="stop-desc">${escapeHtml(stop.desc)}</p>
+                    ${
+                      primaryPlace && !stop.isTransit && stop.places.length === 1
+                        ? `<p class="stop-hours">📍 ${escapeHtml(primaryPlace.address)}</p>`
+                        : ""
+                    }
+                    ${renderPlaceButtons(stop.places)}
+                  </article>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      }
+
+      function renderOverview() {
+        const panel = document.getElementById("panel-overview");
+        panel.innerHTML = `
+          <div class="info-grid">
+            <article class="card">
+              <h2>✈️ 航班與住宿核心資訊</h2>
+              <div class="kv-list">
+                <div class="kv-item">
+                  <div class="kv-label">旅遊日期與人數</div>
+                  <div class="kv-value">2026/12/2（週三）～ 12/6（週日）｜五天四夜・2 人同行</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">去程航班（12/2 週三）</div>
+                  <div class="kv-value">台灣虎航 IT606｜20:00 抵達釜山金海國際機場</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">回程航班（12/6 週日）</div>
+                  <div class="kv-value">台灣虎航 IT607｜20:50 自釜山金海國際機場起飛</div>
+                </div>
+                <div class="kv-item">
+                  <div class="kv-label">四晚連住飯店</div>
+                  <div class="kv-value">Cozy Tree Hotel Seomyeon（西面舒適樹飯店）</div>
+                  <div class="stop-hours">19 Hwangnyeong-daero, Busanjin District, Busan（凡內谷站與田浦站間，臨大馬路旁叫 Uber 定位精準）</div>
+                  <div class="btn-row" style="margin-top: 10px">
+                    <a class="btn btn-primary" href="${PLACES.hotel.gmaps}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps 導航</a>
+                    <button type="button" class="btn" data-nav-place="hotel">更多 / 地址</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <h2>🎟️ 行前預訂 ＆ Visit Busan Pass BIG 3 檢核表</h2>
+              <ul class="checklist">
+                ${CHECKLIST_ITEMS.map((item) => {
+                  const checked = Boolean(doneMap[item.id]);
+                  return `
+                    <li class="${checked ? "checked" : ""}">
+                      <input
+                        type="checkbox"
+                        id="${item.id}"
+                        data-done-id="${item.id}"
+                        ${checked ? "checked" : ""}
+                      />
+                      <label for="${item.id}">${escapeHtml(item.text)}</label>
+                    </li>
+                  `;
+                }).join("")}
+              </ul>
+            </article>
+          </div>
+
+          <section class="accordion" aria-label="交通策略與預估車資">
+            <details open>
+              <summary>🚕 交通策略與五日 Uber 車資試算</summary>
+              <div class="accordion-body">
+                <p style="margin-top: 0">
+                  釜山一般計程車起跳價 ₩4,800（前 2 公里），2 人同行分攤車資與轉乘地鐵公車相差無幾，且省下大量等車與爬坡體力。長途與山海景點路段皆優先用 Uber App 叫車。
+                </p>
+                <table class="budget-table">
+                  <thead>
+                    <tr>
+                      <th>天數</th>
+                      <th>主要搭乘路段</th>
+                      <th>預估車資</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Day 1</td>
+                      <td>機場 ➔ 西面飯店</td>
+                      <td>₩18,000–22,000</td>
+                    </tr>
+                    <tr>
+                      <td>Day 2</td>
+                      <td>西面 ⇄ 機張各點（5 段）</td>
+                      <td>₩60,600–72,600</td>
+                    </tr>
+                    <tr>
+                      <td>Day 3</td>
+                      <td>西面 ➔ 青沙浦 ➔ 廣安里 ➔ 西面</td>
+                      <td>₩37,800–47,800</td>
+                    </tr>
+                    <tr>
+                      <td>Day 4</td>
+                      <td>西面 ➔ 松島 ➔ 南浦洞 ➔ 西面</td>
+                      <td>₩30,000–38,000</td>
+                    </tr>
+                    <tr>
+                      <td>Day 5</td>
+                      <td>西面 ➔ 機場（含可選貝果段）</td>
+                      <td>₩22,800–26,800</td>
+                    </tr>
+                    <tr>
+                      <td colspan="2">五日合計（2 人平分約 ₩84,600–103,600／人）</td>
+                      <td>₩169,200–207,200</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details>
+              <summary>💡 韓國手機導航實用小抄</summary>
+              <div class="accordion-body">
+                <p style="margin-top: 0">
+                  點任一景點的「<strong>更多 / 地址</strong>」即可開啟快速導航選單：
+                </p>
+                <ul style="margin: 0; padding-left: 18px">
+                  <li><strong>Google Maps</strong>：直接開啟行程表內建的精準地標連結，查評價與位置最方便。</li>
+                  <li><strong>Naver Map / KakaoMap</strong>：在韓國查即時步行與公車路線更準確，已內建韓文店名自動搜尋。</li>
+                  <li><strong>複製地址 / Uber 叫車</strong>：一鍵複製英文地址直接貼進 Uber App，或放大給當地計程車司機看。</li>
+                </ul>
+              </div>
+            </details>
+          </section>
+
+          <div class="reset-row">
+            <button type="button" class="reset-btn" id="reset-progress-btn">
+              清除所有打勾進度
+            </button>
+          </div>
+        `;
+      }
+
+      function renderDirectoryShell() {
+        const panel = document.getElementById("panel-directory");
+        const filters = [
+          "全部",
+          "全程住宿",
+          "Day 1",
+          "Day 2",
+          "Day 3",
+          "Day 4",
+          "Day 5",
+        ];
+        panel.innerHTML = `
+          <div class="search-box">
+            <input
+              type="search"
+              id="dir-search"
+              class="search-input"
+              placeholder="搜尋景點、餐廳、韓文或地址（共 28 處）..."
+              aria-label="搜尋景點或地址"
+            />
+            <div class="filter-chips" role="group" aria-label="依天數篩選">
+              ${filters
+                .map(
+                  (f) => `
+                <button
+                  type="button"
+                  class="filter-chip"
+                  data-dir-filter="${f}"
+                  aria-pressed="${currentDirFilter === f}"
+                >
+                  ${f}
+                </button>
+              `,
+                )
+                .join("")}
+            </div>
+          </div>
+          <div id="dir-list" class="dir-list"></div>
+        `;
+        renderDirectoryList();
+      }
+
+      function renderDirectoryList() {
+        const listEl = document.getElementById("dir-list");
+        if (!listEl) return;
+
+        document.querySelectorAll("[data-dir-filter]").forEach((btn) => {
+          btn.setAttribute(
+            "aria-pressed",
+            String(btn.dataset.dirFilter === currentDirFilter),
+          );
+        });
+
+        const list = Object.values(PLACES).filter((p) => {
+          const matchDay =
+            currentDirFilter === "全部" ||
+            p.dayTag === currentDirFilter ||
+            (currentDirFilter === "Day 1" && p.dayTag.includes("Day 1")) ||
+            (currentDirFilter === "Day 5" && p.dayTag.includes("5")) ||
+            (currentDirFilter === "全程住宿" && p.dayTag === "全程住宿");
+          const q = currentDirQuery.trim().toLowerCase();
+          const matchQuery =
+            !q ||
+            p.name.toLowerCase().includes(q) ||
+            p.address.toLowerCase().includes(q) ||
+            p.hours.toLowerCase().includes(q) ||
+            p.naverQuery.toLowerCase().includes(q);
+          return matchDay && matchQuery;
+        });
+
+        listEl.innerHTML =
+          list.length === 0
+            ? `<div class="empty-state">找不到符合「${escapeHtml(currentDirQuery)}」的地點</div>`
+            : list
+                .map(
+                  (p) => `
+                <article class="dir-card">
+                  <div class="dir-head">
+                    <span class="dir-day">${escapeHtml(p.dayTag)}</span>
+                  </div>
+                  <h3 class="dir-name">${escapeHtml(p.name)}</h3>
+                  <p class="dir-addr">${escapeHtml(p.address)}</p>
+                  <p class="dir-addr" style="margin-top: 2px">${escapeHtml(p.hours)}</p>
+                  <div class="dir-actions">
+                    <a
+                      class="btn btn-primary"
+                      href="${p.gmaps}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      🗺️ Google Maps
+                    </a>
+                    <button
+                      type="button"
+                      class="btn"
+                      data-nav-place="${p.id}"
+                    >
+                      更多導航 / 複製
+                    </button>
+                  </div>
+                </article>
+              `,
+                )
+                .join("");
+      }
+
+      // Tabs switching
+      function switchTab(tabId, { scrollTop = true } = {}) {
+        const tabs = document.querySelectorAll(".tab-btn");
+        const panels = document.querySelectorAll(".view-panel");
+
+        tabs.forEach((btn) => {
+          const active = btn.dataset.tab === tabId;
+          btn.setAttribute("aria-selected", String(active));
+          if (active) {
+            btn.scrollIntoView({
+              behavior: "smooth",
+              inline: "center",
+              block: "nearest",
+            });
+          }
+        });
+
+        panels.forEach((p) => {
+          p.hidden = p.id !== `panel-${tabId}`;
+        });
+
+        try {
+          localStorage.setItem(STORAGE_TAB_KEY, tabId);
+        } catch {
+          // ignore
+        }
+
+        if (scrollTop) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      // Modal Navigation Dialog
+      const navDialog = document.getElementById("nav-dialog");
+      const navTitle = document.getElementById("nav-dialog-title");
+      const navAddr = document.getElementById("nav-dialog-addr");
+      const navNote = document.getElementById("nav-dialog-note");
+      const navGmaps = document.getElementById("nav-gmaps");
+      const navNaver = document.getElementById("nav-naver");
+      const navKakao = document.getElementById("nav-kakao");
+      const navUber = document.getElementById("nav-uber");
+      const navCopy = document.getElementById("nav-copy");
+      let activePlace = null;
+
+      function openNavDialog(placeId) {
+        const p = PLACES[placeId];
+        if (!p) return;
+        activePlace = p;
+        navTitle.textContent = p.name;
+        navAddr.textContent = p.address;
+        navNote.textContent = p.hours;
+        navGmaps.href = p.gmaps;
+        navNaver.href = `https://map.naver.com/p/search/${encodeURIComponent(p.naverQuery)}`;
+        navKakao.href = `https://map.kakao.com/link/search/${encodeURIComponent(p.naverQuery)}`;
+        navUber.href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(p.address)}`;
+        navDialog.showModal();
+      }
+
+      // Reset returnValue on close (per modern-web-guidance: dialog)
+      navDialog.addEventListener("close", () => {
+        navDialog.returnValue = "";
+      });
+
+      // Mandatory light-dismiss fallback for browsers without <dialog closedby> (e.g. Safari)
+      if (!("closedBy" in HTMLDialogElement.prototype)) {
+        const isOutside = (e, dialog) => {
+          const r = dialog.getBoundingClientRect();
+          return (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          );
+        };
+        let pressedOutside = false;
+        navDialog.addEventListener("pointerdown", (e) => {
+          pressedOutside = isOutside(e, navDialog);
+        });
+        navDialog.addEventListener("pointerup", (e) => {
+          if (pressedOutside && isOutside(e, navDialog)) {
+            navDialog.close();
+          }
+        });
+      }
+
+      // Toast helper
+      const toastEl = document.getElementById("toast");
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove("show");
+        }, 2200);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard?.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            ta.remove();
+          }
+          showToast("已複製地址，可直接貼進 Uber！");
+        } catch {
+          showToast("請長按上方地址手動複製");
+        }
+      }
+
+      navCopy.addEventListener("click", () => {
+        if (activePlace) copyText(activePlace.address);
+      });
+
+      // Global event delegation
+      document.addEventListener("click", (e) => {
+        const tabBtn = e.target.closest("[data-tab]");
+        if (tabBtn) {
+          switchTab(tabBtn.dataset.tab);
+          return;
+        }
+
+        const jumpBtn = e.target.closest("[data-jump-tab]");
+        if (jumpBtn) {
+          switchTab(jumpBtn.dataset.jumpTab);
+          return;
+        }
+
+        const navBtn = e.target.closest("[data-nav-place]");
+        if (navBtn) {
+          openNavDialog(navBtn.dataset.navPlace);
+          return;
+        }
+
+        const filterBtn = e.target.closest("[data-dir-filter]");
+        if (filterBtn) {
+          currentDirFilter = filterBtn.dataset.dirFilter;
+          renderDirectoryList();
+          return;
+        }
+
+        if (e.target.closest("#reset-progress-btn")) {
+          if (confirm("確定要清除所有行程與檢核表的打勾進度嗎？")) {
+            doneMap = {};
+            saveDoneMap(doneMap);
+            renderAll();
+            showToast("已重設全部進度");
+          }
+        }
+      });
+
+      document.addEventListener("change", (e) => {
+        const chk = e.target.closest("input[data-done-id]");
+        if (!chk) return;
+        const id = chk.dataset.doneId;
+        doneMap[id] = chk.checked;
+        saveDoneMap(doneMap);
+        if (chk.dataset.dayId) {
+          renderDay(chk.dataset.dayId);
+        } else {
+          renderOverview();
+        }
+      });
+
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "dir-search") {
+          currentDirQuery = e.target.value;
+          renderDirectoryList();
+        }
+      });
+
+      function renderAll() {
+        renderOverview();
+        Object.keys(DAYS).forEach(renderDay);
+        renderDirectoryShell();
+      }
+
+      function getInitialTab() {
+        // Automatically select today's tab during the trip (Dec 2-6, 2026 in KST/local)
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        const dd = String(now.getDate()).padStart(2, "0");
+        const todayISO = `${yyyy}-${mm}-${dd}`;
+        const matchedDay = Object.values(DAYS).find(
+          (d) => d.dateISO === todayISO,
+        );
+        if (matchedDay) return matchedDay.id;
+
+        try {
+          const saved = localStorage.getItem(STORAGE_TAB_KEY);
+          if (saved && document.getElementById(`panel-${saved}`)) return saved;
+        } catch {
+          // ignore
+        }
+        return "day1";
+      }
+
+      renderAll();
+      switchTab(getInitialTab(), { scrollTop: false });
+    </script>
+  </body>
+</html>
