@@ -752,13 +752,14 @@ function renderDirectoryList() {
     );
   });
 
+  const dayNumMatch = currentDirFilter.match(/^Day (\d+)$/);
   const list = Object.values(PLACES).filter((p) => {
     const matchDay =
       currentDirFilter === "全部" ||
       p.dayTag === currentDirFilter ||
-      (currentDirFilter === "Day 1" && p.dayTag.includes("Day 1")) ||
-      (currentDirFilter === "Day 5" && p.dayTag.includes("5")) ||
-      (currentDirFilter === "全程住宿" && p.dayTag === "全程住宿");
+      (dayNumMatch &&
+        p.dayTag.startsWith("Day ") &&
+        new RegExp(`\\b${dayNumMatch[1]}\\b`).test(p.dayTag));
     const q = currentDirQuery.trim().toLowerCase();
     const matchQuery =
       !q ||

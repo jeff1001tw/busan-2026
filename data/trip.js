@@ -23,7 +23,7 @@ export const TRIP_META = {
     { icon: "🏨", label: "回飯店導航", type: "place", target: "hotel", primary: true },
     { icon: "✈️", label: "金海機場", type: "place", target: "airport" },
     { icon: "✅", label: "行前清單", type: "tab", target: "prep" },
-    { icon: "📍", label: "29 處快速導航", type: "tab", target: "directory" },
+    { icon: "📍", label: "31 處快速導航", type: "tab", target: "directory" },
   ],
   owners: [
     { id: "both", label: "共用", className: "owner-both" },
@@ -196,6 +196,17 @@ export const PLACES = {
     hours: "09:00–00:30",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJVze0S3DraDURTULdlBf7c5w",
+  },
+  oySeomyeon: {
+    id: "oySeomyeon",
+    dayTag: "Day 2 / 5",
+    name: "Olive Young 西面 Town 旗艦店（올리브영 서면타운）",
+    shortName: "Olive Young 西面 Town 旗艦店",
+    naverQuery: "올리브영 서면타운",
+    address: "704-1 Jungang-daero, Busanjin District, Busan",
+    hours: "10:00–23:00｜西面最大型旗艦店，滿 ₩15,000 出示護照正本現場即時退稅",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Olive+Young+Seomyeon+Town+704-1+Jungang-daero+Busan",
   },
   eggdrop: {
     id: "eggdrop",
@@ -373,6 +384,17 @@ export const PLACES = {
     gmaps:
       "https://www.google.com/maps/search/?api=1&query=The+North+Face+89+Gwangbok-ro+Jung-gu+Busan",
   },
+  oyGwangbok: {
+    id: "oyGwangbok",
+    dayTag: "Day 4",
+    name: "Olive Young 光復 Town 旗艦店（올리브영 광복타운）",
+    shortName: "Olive Young 光復 Town 旗艦店",
+    naverQuery: "올리브영 광복타운",
+    address: "36 BIFF gwangjang-ro, Jung-gu, Busan",
+    hours: "10:30–22:30｜BIFF 廣場與光復路交界旗艦店，滿 ₩15,000 帶護照現場即時退稅",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Olive+Young+Gwangbok+Town+36+BIFF+gwangjang-ro+Busan",
+  },
   leejaemo: {
     id: "leejaemo",
     dayTag: "Day 4",
@@ -546,10 +568,14 @@ export const DAYS = [
       {
         id: "d2-7",
         time: "18:30",
-        title: "螞蟻家 西面一番街直營店",
-        badges: [{ type: "food", text: "🍲 晚餐｜09:00–00:30" }],
-        desc: "辣炒章魚大腸蝦（낙곱새）：享用熱騰騰的辣炒章魚大腸蝦拌白飯與海苔絲（怕辣可點微辣），餐後順道逛西面主街商圈。",
-        places: ["gaemijip"],
+        title: "螞蟻家 西面一番街 ➔ Olive Young 西面 Town 旗艦店",
+        badges: [
+          { type: "food", text: "🍲 晚餐｜09:00–00:30" },
+          { type: "pass-blue", text: "💄 Olive Young 西面 Town 開至 23:00" },
+          { type: "warn", text: "🔥 12 月初強碰季度大促銷（滿 ₩15,000 即時退稅）" },
+        ],
+        desc: "晚餐享用熱騰騰的辣炒章魚大腸蝦（낙곱새）拌白飯與海苔絲（怕辣可點微辣）。飯後步行約 5 分鐘順逛西面最大「Olive Young 西面 Town 旗艦店」（營業至 23:00），12 月初剛好遇上季度大促銷（올영세일），趁前半段先搶熱門美妝、保濕面膜與貝果餅乾（出示護照正本滿 ₩15,000 現場即時退稅），買完直接拎回飯店超輕鬆。",
+        places: ["gaemijip", "oySeomyeon"],
       },
     ],
   },
@@ -684,13 +710,14 @@ export const DAYS = [
       {
         id: "d4-5",
         time: "13:25",
-        title: "富平罐頭市場、BIFF 廣場、光復路 ＆ TNF 旗艦店",
+        title: "富平罐頭市場、BIFF、光復路 ＆ TNF／Olive Young 旗艦店",
         badges: [
           { type: "food", text: "🍡 午餐＆下午茶｜老城區散步逛街" },
           { type: "pass-purple", text: "🧥 TNF 光復旗艦店（1F 白標／2F Kids）" },
+          { type: "pass-blue", text: "💄 Olive Young 光復 Town 補缺貨" },
         ],
-        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」，一路沿光復路逛服飾美妝，必逛獨棟 3 層「The North Face 光復直營旗艦店」：1F 主打台灣買不到的韓國限定 White Label（白標）、2F 為專屬 Kids 童裝區（記得帶護照正本辦退稅），逛完步行約 5 分鐘即達李在模披薩。",
-        places: ["bupyeong", "biff", "gwangbok", "tnfGwangbok"],
+        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」。廣場與光復路交界即為「Olive Young 光復 Town 旗艦店」（滿 ₩15,000 現場退稅，適合補齊西面缺貨熱門款），沿光復路必逛獨棟 3 層「The North Face 光復直營旗艦店」（1F 韓國限定白標、2F 專屬 Kids 童裝區，退稅帶護照正本），逛完步行約 5 分鐘即達李在模披薩。",
+        places: ["bupyeong", "biff", "gwangbok", "tnfGwangbok", "oyGwangbok"],
       },
       {
         id: "d4-6",
@@ -748,13 +775,14 @@ export const DAYS = [
       {
         id: "d5-3",
         time: "14:30",
-        title: "西面地下街 ＆ 西面商圈",
+        title: "西面地下街 ＆ 西面商圈（Olive Young 最後補貨）",
         badges: [
           { type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" },
           { type: "pass-purple", text: "🧥 西面樂天百貨 5F 有 TNF 白標" },
+          { type: "warn", text: "🧴 液體 >100ml 記得回飯店放託運" },
         ],
-        desc: "逛有暖氣的西面地下街平價服飾與配件，並到西面大型 Olive Young、大創、樂天百貨 B1（買三進魚板常溫禮盒）與 5F（The North Face / White Label）做最後補貨。",
-        places: ["seomyeonMall"],
+        desc: "逛有暖氣的西面地下街平價服飾與配件，並到「Olive Young 西面 Town 旗艦店」、大創、樂天百貨 B1（買三進魚板常溫禮盒）與 5F（The North Face / White Label）做最後補貨。買完化妝水／精華／卸妝油等超過 100ml 液體，17:15 回飯店領行李時記得先塞進託運行李箱。",
+        places: ["seomyeonMall", "oySeomyeon"],
       },
       {
         id: "d5-4",
@@ -1009,6 +1037,11 @@ export const PREP_GROUPS = [
         id: "chk-tnf-guide",
         title: "🧥 The North Face 韓國採購攻略（白標 White Label ＆ Kids）",
         sub: "① 優先鎖定台灣買不到的韓國限定「White Label（白標）」支線與 Kids 刷毛／羽絨／書包；② 路線順序：Day 2 東釜山樂天 Outlet 1F 先挖過季折扣 → Day 4 光復直營旗艦店（1F 白標／2F 專屬 Kids 貨最齊）→ 缺碼順上同棟樂天百貨光復店 Aqua Mall 7F（20:00 前）→ Day 5 西面樂天百貨 5F 補貨；③ 逛街務必帶護照正本辦退稅。",
+      },
+      {
+        id: "chk-oy-guide",
+        title: "💄 Olive Young 12 月大促銷（올영세일）＆ 即時退稅攻略",
+        sub: "① 12 月第一週常強碰季度大促銷（最高 70% off），熱門款容易被掃光；② 路線順序：Day 2 飯後先逛「西面 Town 旗艦店」（開至 23:00，買完離飯店近）→ Day 4 順逛「光復 Town 旗艦店」補西面缺貨款 → Day 5 下午西面 Town 最後補貨；③ 單筆滿 ₩15,000 出示護照正本即可現場即時扣稅（免去機場排隊）；液體超過 100ml 務必放託運行李。",
       },
     ],
   },
