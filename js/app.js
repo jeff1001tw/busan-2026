@@ -5,12 +5,14 @@ import {
   PLACES,
   DAYS,
   PREP_GROUPS,
-} from "../data/trip.js?v=20261130b";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261130b";
+  SHOPPING_GUIDE,
+} from "../data/trip.js?v=20261130c";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261130c";
 
 const STORAGE_TAB_KEY = `${TRIP_META.storagePrefix}_tab_v1`;
 const OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
 const OWNER_CYCLE = TRIP_META.owners.map((o) => o.id);
+const SHOP_MAP = Object.fromEntries(SHOPPING_GUIDE.map((s) => [s.id, s]));
 
 let doneMap = {};
 let customPrepItems = [];
@@ -27,6 +29,8 @@ let newCustomOwner = "both";
 const prepOpenGroups = new Set(
   PREP_GROUPS.filter((g) => g.defaultOpen).map((g) => g.id),
 );
+let shopCategoryFilter = "全部";
+let shopDayFilter = "全區";
 let currentDirFilter = TRIP_META.directoryFilters[0] || "全部";
 let currentDirQuery = "";
 let activePlace = null;
@@ -107,6 +111,15 @@ function buildAppShell() {
     { id: "overview", label: "總覽", sub: "航班＆車資" },
     { id: "prep", label: TRIP_META.prepTabLabel, sub: TRIP_META.prepTabSub },
     ...DAYS.map((d) => ({ id: d.id, label: d.tabLabel, sub: d.tabSub })),
+    ...(SHOPPING_GUIDE.length
+      ? [
+          {
+            id: "shop",
+            label: TRIP_META.shopTabLabel || "逛街",
+            sub: TRIP_META.shopTabSub || "選品＆品牌",
+          },
+        ]
+      : []),
     { id: "directory", label: "總表", sub: "全部地圖" },
   ];
 
@@ -806,10 +819,138 @@ function renderDirectoryList() {
           .join("");
 }
 
+function renderShop() {
+  const panel = document.getElementById("panel-shop");
+  if (!panel || SHOPPING_GUIDE.length === 0) return;
+
+  const savedCount = SHOPPING_GUIDE.filter((s) => doneMap[s.id]).length;
+  const categories = [...(TRIP_META.shopCategories || ["全部"]), "❤️ 想逛清單"];
+  const dayFilters = TRIP_META.shopDayFilters || ["全區"];
+
+  const filtered = SHOPPING_GUIDE.filter((s) => {
+    const matchCat =
+      shopCategoryFilter === "全部" ||
+      (shopCategoryFilter === "❤️ 想逛清單"
+        ? Boolean(doneMap[s.id])
+        : s.category === shopCategoryFilter);
+    const matchDay =
+      shopDayFilter === "全區" || s.dayGroup === shopDayFilter;
+    return matchCat && matchDay;
+  });
+
+  panel.innerHTML = `
+    <div class="day-header">
+      <div class="day-kicker">
+        <span>🛍️ 順路逛街 ＆ 韓國選品店參考</span>
+        <span>❤️ 想逛 ${savedCount} / ${SHOPPING_GUIDE.length} 間</span>
+      </div>
+      <h2 class="day-title">不塞進正式行程，有空順路挑著逛</h2>
+      <div class="day-meta-row">
+        <span>⭐ 含 EMIS、Marithé、Matin Kim</span>
+        <span>🛍️ 田浦／西面／廣安里人氣選品店</span>
+        <span>🔄 勾「想逛」雙人同步</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <div class="filter-chips" role="group" aria-label="依風格篩選店家">
+        ${categories
+          .map(
+            (cat) => `
+          <button
+            type="button"
+            class="filter-chip"
+            data-shop-cat="${escapeHtml(cat)}"
+            aria-pressed="${shopCategoryFilter === cat}"
+          >
+            ${escapeHtml(cat)}${cat === "❤️ 想逛清單" ? `（${savedCount}）` : ""}
+          </button>
+        `,
+          )
+          .join("")}
+      </div>
+      <div class="filter-chips" role="group" aria-label="依順路區域篩選">
+        ${dayFilters
+          .map(
+            (df) => `
+          <button
+            type="button"
+            class="filter-chip"
+            data-shop-day="${escapeHtml(df)}"
+            aria-pressed="${shopDayFilter === df}"
+          >
+            ${escapeHtml(df)}
+          </button>
+        `,
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="timeline">
+      ${
+        filtered.length === 0
+          ? `<div class="empty-state">這個條件下沒有符合的店家，試著切換上方分類或區域！</div>`
+          : filtered
+              .map((shop) => {
+                const isSaved = Boolean(doneMap[shop.id]);
+                return `
+                  <article class="stop-card shop-card ${isSaved ? "is-saved" : ""}">
+                    <div class="stop-top">
+                      <div class="stop-left">
+                        <span class="time-pill">${escapeHtml(shop.dayGroup)}</span>
+                        <span class="dir-day">${escapeHtml(shop.category)}</span>
+                      </div>
+                      <label class="check-wrap">
+                        <input
+                          type="checkbox"
+                          data-done-id="${shop.id}"
+                          ${isSaved ? "checked" : ""}
+                        />
+                        <span>${isSaved ? "❤️ 想逛" : "想逛"}</span>
+                      </label>
+                    </div>
+                    <h3 class="stop-title">${escapeHtml(shop.name)}</h3>
+                    ${
+                      shop.highlight
+                        ? `<div class="badges"><span class="${badgeClass(shop.badgeType)}">${escapeHtml(shop.highlight)}</span></div>`
+                        : ""
+                    }
+                    <p class="stop-desc">${escapeHtml(shop.desc)}</p>
+                    <p class="stop-hours">📍 ${escapeHtml(shop.address)}｜${escapeHtml(shop.hours)}</p>
+                    <div class="place-actions">
+                      <div class="btn-row">
+                        <a
+                          class="btn btn-primary"
+                          href="${shop.gmaps}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          🗺️ Google Maps 導航
+                        </a>
+                        <button
+                          type="button"
+                          class="btn"
+                          data-nav-place="${shop.id}"
+                        >
+                          更多 / 地址
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("")
+      }
+    </div>
+  `;
+}
+
 function renderDynamicPanels() {
   renderOverview();
   renderPrep();
   DAYS.forEach(renderDay);
+  renderShop();
   renderSyncPill();
   if (syncDialog?.open) renderSyncDialogContent();
 }
@@ -888,7 +1029,7 @@ const navCopy = document.getElementById("nav-copy");
 wireDialogLightDismiss(navDialog);
 
 function openNavDialog(placeId) {
-  const p = PLACES[placeId];
+  const p = PLACES[placeId] || SHOP_MAP[placeId];
   if (!p) return;
   activePlace = p;
   navTitle.textContent = p.name;
@@ -1116,6 +1257,20 @@ document.addEventListener("click", async (e) => {
   if (filterBtn) {
     currentDirFilter = filterBtn.dataset.dirFilter;
     renderDirectoryList();
+    return;
+  }
+
+  const shopCatBtn = e.target.closest("[data-shop-cat]");
+  if (shopCatBtn) {
+    shopCategoryFilter = shopCatBtn.dataset.shopCat;
+    renderShop();
+    return;
+  }
+
+  const shopDayBtn = e.target.closest("[data-shop-day]");
+  if (shopDayBtn) {
+    shopDayFilter = shopDayBtn.dataset.shopDay;
+    renderShop();
     return;
   }
 
