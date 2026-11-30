@@ -23,7 +23,7 @@ export const TRIP_META = {
     { icon: "🏨", label: "回飯店導航", type: "place", target: "hotel", primary: true },
     { icon: "✈️", label: "金海機場", type: "place", target: "airport" },
     { icon: "✅", label: "行前清單", type: "tab", target: "prep" },
-    { icon: "📍", label: "28 處快速導航", type: "tab", target: "directory" },
+    { icon: "📍", label: "29 處快速導航", type: "tab", target: "directory" },
   ],
   owners: [
     { id: "both", label: "共用", className: "owner-both" },
@@ -182,7 +182,7 @@ export const PLACES = {
     shortName: "Lotte Premium Outlets 東釜山店",
     naverQuery: "롯데프리미엄아울렛 동부산점",
     address: "147 Gijanghaean-ro, Gijang-gun, Busan",
-    hours: "10:30–21:00",
+    hours: "10:30–21:00｜1F 戶外區有 The North Face（先挖折扣款）",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJORLzmiOMaDURySmuJKApJhA",
   },
@@ -362,6 +362,17 @@ export const PLACES = {
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJeY_SAjXpaDURsQssjkKQ4GI",
   },
+  tnfGwangbok: {
+    id: "tnfGwangbok",
+    dayTag: "Day 4",
+    name: "The North Face 光復直營旗艦店（1F 白標／2F Kids）",
+    shortName: "The North Face 光復直營旗艦店（2F Kids）",
+    naverQuery: "노스페이스 광복직영점 부산 중구 광복로 89",
+    address: "89 Gwangbok-ro, Jung-gu, Busan",
+    hours: "10:00–21:00｜1F 韓國限定 White Label 白標、2F 專屬 Kids 童裝區（記得帶護照退稅）",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=The+North+Face+89+Gwangbok-ro+Jung-gu+Busan",
+  },
   leejaemo: {
     id: "leejaemo",
     dayTag: "Day 4",
@@ -380,7 +391,7 @@ export const PLACES = {
     shortName: "樂天超市 光復店",
     naverQuery: "롯데마트 광복점",
     address: "2 Jungang-daero, Jung-gu, Busan B1",
-    hours: "10:00–23:00（現場直接辦理退稅）",
+    hours: "10:00–23:00（現場退稅）｜同棟樂天百貨 Aqua Mall 7F 有 TNF（OD/Kids/白標，約 20:00–20:30 關）",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJJWe5w-rpaDURkpa2CSfQwXs",
   },
@@ -516,8 +527,11 @@ export const DAYS = [
         id: "d2-5",
         time: "14:45",
         title: "Lotte Premium Outlets 東釜山店",
-        badges: [{ type: "uber", text: "🚕 Uber 5 分（₩4,800）或步行" }],
-        desc: "進室內吹暖氣採購運動品牌、韓系服飾與喝下午茶歇腳（營業 10:30–21:00）。",
+        badges: [
+          { type: "uber", text: "🚕 Uber 5 分（₩4,800）或步行" },
+          { type: "pass-blue", text: "🧥 1F 有 The North Face（先挖折扣）" },
+        ],
+        desc: "進室內吹暖氣採購運動品牌、韓系服飾與喝下午茶歇腳（營業 10:30–21:00）。1F 戶外區有 The North Face，可先來挖過季折扣款（Kids 尺碼看現場庫存，若沒合適留到 Day 4 光復旗艦店買當季白標與童裝）。",
         places: ["lotteOutlet"],
       },
       {
@@ -670,10 +684,13 @@ export const DAYS = [
       {
         id: "d4-5",
         time: "13:25",
-        title: "富平罐頭市場、BIFF 廣場 ＆ 光復路時尚街",
-        badges: [{ type: "food", text: "🍡 午餐＆下午茶｜老城區散步逛街" }],
-        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」，一路沿光復路時尚街逛服飾與美妝店。",
-        places: ["bupyeong", "biff", "gwangbok"],
+        title: "富平罐頭市場、BIFF 廣場、光復路 ＆ TNF 旗艦店",
+        badges: [
+          { type: "food", text: "🍡 午餐＆下午茶｜老城區散步逛街" },
+          { type: "pass-purple", text: "🧥 TNF 光復旗艦店（1F 白標／2F Kids）" },
+        ],
+        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」，一路沿光復路逛服飾美妝，必逛獨棟 3 層「The North Face 光復直營旗艦店」：1F 主打台灣買不到的韓國限定 White Label（白標）、2F 為專屬 Kids 童裝區（記得帶護照正本辦退稅），逛完步行約 5 分鐘即達李在模披薩。",
+        places: ["bupyeong", "biff", "gwangbok", "tnfGwangbok"],
       },
       {
         id: "d4-6",
@@ -689,12 +706,13 @@ export const DAYS = [
       {
         id: "d4-7",
         time: "19:15",
-        title: "樂天超市 光復店 ➔ 回飯店",
+        title: "樂天百貨 7F TNF（補貨）➔ 樂天超市 光復店 ➔ 回飯店",
         badges: [
-          { type: "pass-blue", text: "🛒 10:00–23:00｜現場退稅" },
+          { type: "warn", text: "⏰ 百貨 7F TNF 約 20:00–20:30 關（先上樓）" },
+          { type: "pass-blue", text: "🛒 B1 超市 10:00–23:00｜現場退稅" },
           { type: "uber", text: "🚕 21:00 Uber 回飯店｜₩10,000–13,000" },
         ],
-        desc: "伴手禮零食大採購，一次買齊泡麵、餅乾、咖啡與海苔。約 21:00 提戰利品直接在 1 樓門口搭 Uber 回西面飯店（約 20 分鐘），免扛重物擠地鐵。",
+        desc: "若光復路旗艦店 Kids 或白標缺尺碼，吃完披薩先上同棟樂天百貨 Aqua Mall 7F 的 The North Face（OD＋Kids＋白標複合櫃）補貨，再下 B1 樂天超市一次買齊泡麵、餅乾、咖啡與海苔（現場直接退稅）。約 21:00 提戰利品在 1 樓門口搭 Uber 回西面飯店（約 20 分鐘），免扛重物擠地鐵。",
         places: ["lotteMart", "hotel"],
       },
     ],
@@ -731,8 +749,11 @@ export const DAYS = [
         id: "d5-3",
         time: "14:30",
         title: "西面地下街 ＆ 西面商圈",
-        badges: [{ type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" }],
-        desc: "逛有暖氣的西面地下街平價服飾與配件，並到西面大型 Olive Young、大創與樂天百貨 B1（可買三進魚板常溫禮盒）做最後補貨。",
+        badges: [
+          { type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" },
+          { type: "pass-purple", text: "🧥 西面樂天百貨 5F 有 TNF 白標" },
+        ],
+        desc: "逛有暖氣的西面地下街平價服飾與配件，並到西面大型 Olive Young、大創、樂天百貨 B1（買三進魚板常溫禮盒）與 5F（The North Face / White Label）做最後補貨。",
         places: ["seomyeonMall"],
       },
       {
@@ -983,6 +1004,11 @@ export const PREP_GROUPS = [
         id: "chk-zip-receipt",
         title: "退稅收據專用夾鏈袋 ＋ 筆",
         sub: "集中收納所有 Tax Refund 單據，Day 5 18:05 到金海機場辦理退稅蓋章不手忙腳亂。",
+      },
+      {
+        id: "chk-tnf-guide",
+        title: "🧥 The North Face 韓國採購攻略（白標 White Label ＆ Kids）",
+        sub: "① 優先鎖定台灣買不到的韓國限定「White Label（白標）」支線與 Kids 刷毛／羽絨／書包；② 路線順序：Day 2 東釜山樂天 Outlet 1F 先挖過季折扣 → Day 4 光復直營旗艦店（1F 白標／2F 專屬 Kids 貨最齊）→ 缺碼順上同棟樂天百貨光復店 Aqua Mall 7F（20:00 前）→ Day 5 西面樂天百貨 5F 補貨；③ 逛街務必帶護照正本辦退稅。",
       },
     ],
   },
