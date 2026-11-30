@@ -552,12 +552,13 @@ export const DAYS = [
       {
         id: "d2-5",
         time: "14:45",
-        title: "Lotte Premium Outlets 東釜山店",
+        title: "Lotte Premium Outlets 東釜山店（TNF／Marithé／Matin Kim）",
         badges: [
           { type: "uber", text: "🚕 Uber 5 分（₩4,800）或步行" },
           { type: "pass-blue", text: "🧥 1F 有 The North Face（先挖折扣）" },
+          { type: "pass-purple", text: "🧢 1F 有 Marithé（含童裝）＆ Matin Kim" },
         ],
-        desc: "進室內吹暖氣採購運動品牌、韓系服飾與喝下午茶歇腳（營業 10:30–21:00）。1F 戶外區有 The North Face，可先來挖過季折扣款（Kids 尺碼看現場庫存，若沒合適留到 Day 4 光復旗艦店買當季白標與童裝）。",
+        desc: "進室內吹暖氣採購與喝下午茶歇腳（營業 10:30–21:00）。1F 同時聚集 The North Face、Marithé François Girbaud（有成人＋Kids 童裝）與 Matin Kim，可先來挖過季折扣款（若沒合適尺碼留到 Day 4／Day 5 百貨櫃位買當季款）。",
         places: ["lotteOutlet"],
       },
       {
@@ -737,13 +738,14 @@ export const DAYS = [
       {
         id: "d4-7",
         time: "19:15",
-        title: "樂天百貨 7F TNF（補貨）➔ 樂天超市 光復店 ➔ 回飯店",
+        title: "樂天百貨（1F Marithé／Matin Kim・7F TNF）➔ B1 樂天超市 ➔ 回飯店",
         badges: [
-          { type: "warn", text: "⏰ 百貨 7F TNF 約 20:00–20:30 關（先上樓）" },
+          { type: "warn", text: "⏰ 百貨約 20:00–20:30 關（先逛樓上再下 B1）" },
+          { type: "pass-purple", text: "👜 Aqua Mall 1F Marithé ＆ Matin Kim" },
           { type: "pass-blue", text: "🛒 B1 超市 10:00–23:00｜現場退稅" },
           { type: "uber", text: "🚕 21:00 Uber 回飯店｜₩10,000–13,000" },
         ],
-        desc: "若光復路旗艦店 Kids 或白標缺尺碼，吃完披薩先上同棟樂天百貨 Aqua Mall 7F 的 The North Face（OD＋Kids＋白標複合櫃）補貨，再下 B1 樂天超市一次買齊泡麵、餅乾、咖啡與海苔（現場直接退稅）。約 21:00 提戰利品在 1 樓門口搭 Uber 回西面飯店（約 20 分鐘），免扛重物擠地鐵。",
+        desc: "吃完披薩先逛同棟樂天百貨 Aqua Mall：1F 有 Marithé François Girbaud ＆ Matin Kim、7F 有 The North Face（OD＋Kids＋白標複合櫃），補貨完再下 B1 樂天超市買齊泡麵、餅乾、咖啡與海苔（現場直接退稅）。約 21:00 提戰利品在 1 樓門口搭 Uber 回西面飯店（約 20 分鐘），免扛重物擠地鐵。",
         places: ["lotteMart", "hotel"],
       },
     ],
@@ -779,13 +781,13 @@ export const DAYS = [
       {
         id: "d5-3",
         time: "14:30",
-        title: "西面地下街 ＆ 西面商圈（Olive Young 最後補貨）",
+        title: "西面地下街 ＆ 西面樂天百貨（Olive Young／Matin Kim／Marithé）",
         badges: [
           { type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" },
-          { type: "pass-purple", text: "🧥 西面樂天百貨 5F 有 TNF 白標" },
+          { type: "pass-purple", text: "👜 西面樂天 2F Matin Kim／5F TNF／7F Marithé" },
           { type: "warn", text: "🧴 液體 >100ml 記得回飯店放託運" },
         ],
-        desc: "逛有暖氣的西面地下街平價服飾與配件，並到「Olive Young 西面 Town 旗艦店」、大創、樂天百貨 B1（買三進魚板常溫禮盒）與 5F（The North Face / White Label）做最後補貨。買完化妝水／精華／卸妝油等超過 100ml 液體，17:15 回飯店領行李時記得先塞進託運行李箱。",
+        desc: "逛有暖氣的西面地下街平價服飾與配件，並到「Olive Young 西面 Town 旗艦店」、大創、西面樂天百貨（B1 三進魚板常溫禮盒、2F Matin Kim、5F The North Face 白標、7F Marithé François Girbaud）做最後補貨。買完化妝水／精華／卸妝油等超過 100ml 液體，17:15 回飯店領行李時記得先塞進託運行李箱。",
         places: ["seomyeonMall", "oySeomyeon"],
       },
       {
