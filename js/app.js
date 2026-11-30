@@ -6,8 +6,8 @@ import {
   DAYS,
   PREP_GROUPS,
   SHOPPING_GUIDE,
-} from "../data/trip.js?v=20261130d";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261130d";
+} from "../data/trip.js?v=20261130e";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261130e";
 
 const STORAGE_TAB_KEY = `${TRIP_META.storagePrefix}_tab_v1`;
 const OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
@@ -659,7 +659,57 @@ function renderOverview() {
       </article>
     </div>
 
-    <section class="accordion" aria-label="交通策略與預估車資">
+    <section class="accordion" aria-label="機場入出境、交通策略與導航小抄">
+      ${
+        OVERVIEW_DATA.airportGuide
+          ? `<details open>
+              <summary>${escapeHtml(OVERVIEW_DATA.airportGuide.title)}</summary>
+              <div class="accordion-body">
+                <div class="kv-item" style="margin-bottom: 10px">
+                  <div class="kv-label">${escapeHtml(OVERVIEW_DATA.airportGuide.taxiCardZh)}</div>
+                  <div class="dialog-addr-big" style="margin-top: 4px">${escapeHtml(OVERVIEW_DATA.airportGuide.taxiCardKo)}</div>
+                  <div class="chk-actions" style="margin-top: 8px">
+                    <button
+                      type="button"
+                      class="mini-btn primary"
+                      data-copy-text="${escapeHtml(OVERVIEW_DATA.airportGuide.taxiCardKo)}"
+                      data-copy-toast="已複製韓文上車暗號，可直接傳給司機！"
+                    >
+                      📋 複製給司機看
+                    </button>
+                    <a
+                      class="mini-btn"
+                      href="${OVERVIEW_DATA.airportGuide.sourceUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      📖 原攻略圖文版 ↗
+                    </a>
+                  </div>
+                </div>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">🛬 抵達金海機場（Day 1 20:00）</p>
+                <ul style="margin: 0 0 12px; padding-left: 18px">
+                  ${OVERVIEW_DATA.airportGuide.arrival
+                    .map(
+                      (item) =>
+                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>：${escapeHtml(item.text)}</li>`,
+                    )
+                    .join("")}
+                </ul>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">🛫 離開金海機場（Day 5 18:05 到／20:50 起飛）</p>
+                <ul style="margin: 0; padding-left: 18px">
+                  ${OVERVIEW_DATA.airportGuide.departure
+                    .map(
+                      (item) =>
+                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>：${escapeHtml(item.text)}</li>`,
+                    )
+                    .join("")}
+                </ul>
+              </div>
+            </details>`
+          : ""
+      }
+
       <details open>
         <summary>${escapeHtml(OVERVIEW_DATA.transportSummary.title)}</summary>
         <div class="accordion-body">
@@ -841,15 +891,29 @@ function renderShop() {
   panel.innerHTML = `
     <div class="day-header">
       <div class="day-kicker">
-        <span>🛍️ 順路逛街 ＆ 韓國選品店參考</span>
-        <span>❤️ 想逛 ${savedCount} / ${SHOPPING_GUIDE.length} 間</span>
+        <span>✨ 順路逛街、在地美食、咖啡與換錢口袋名單</span>
+        <span>❤️ 想去 ${savedCount} / ${SHOPPING_GUIDE.length} 處</span>
       </div>
-      <h2 class="day-title">不塞進正式行程，有空順路挑著逛</h2>
+      <h2 class="day-title">不塞進正式行程，有空順路挑著去</h2>
       <div class="day-meta-row">
-        <span>⭐ 含 EMIS、Marithé、Matin Kim</span>
-        <span>🛍️ 田浦／西面／廣安里人氣選品店</span>
-        <span>🔄 勾「想逛」雙人同步</span>
+        <span>🛍️ 含 EMIS／選品店</span>
+        <span>🍜 金導遊精選美食＆咖啡</span>
+        <span>🔄 勾「想去」雙人同步</span>
       </div>
+      ${
+        TRIP_META.externalMapUrl
+          ? `<div class="chk-actions" style="margin-top: 10px">
+              <a
+                class="mini-btn primary"
+                href="${TRIP_META.externalMapUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                ${escapeHtml(TRIP_META.externalMapLabel)}
+              </a>
+            </div>`
+          : ""
+      }
     </div>
 
     <div class="search-box">
