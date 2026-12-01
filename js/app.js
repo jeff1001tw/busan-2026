@@ -1,25 +1,33 @@
-import * as TRIP_ZH from "../data/trip.js?v=20261201c";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261201c";
-import { SUPPORTED_LANGS, UI_STRINGS } from "./i18n.js?v=20261201c";
+import * as BASE_TRIP from "../data/trip.js?v=20261201d";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261201d";
+import { getUiStrings, mergeTripLocale } from "./i18n.js?v=20261201d";
 
-const ASSET_VERSION = "20261201c";
-const STORAGE_PREFIX = TRIP_ZH.TRIP_META.storagePrefix;
+const ASSET_VERSION = "20261201d";
+const STORAGE_PREFIX = BASE_TRIP.TRIP_META.storagePrefix;
 const STORAGE_TAB_KEY = `${STORAGE_PREFIX}_tab_v1`;
 const STORAGE_LANG_KEY = `${STORAGE_PREFIX}_lang_v1`;
-const VALID_LANGS = new Set(SUPPORTED_LANGS.map((l) => l.id));
 
-const DATA_CACHE = { zh: TRIP_ZH };
+// Trip-driven language registry (configure in data/trip.js -> TRIP_META.i18n)
+const I18N_CONFIG = BASE_TRIP.TRIP_META.i18n || {
+  defaultLang: "zh",
+  languages: [{ id: "zh", htmlLang: "zh-Hant", label: "中文" }],
+};
+const DEFAULT_LANG = I18N_CONFIG.defaultLang || I18N_CONFIG.languages[0]?.id || "zh";
+const LANG_LIST = I18N_CONFIG.languages || [{ id: DEFAULT_LANG, htmlLang: DEFAULT_LANG, label: DEFAULT_LANG }];
+const LANG_MAP = Object.fromEntries(LANG_LIST.map((l) => [l.id, l]));
 
-let currentLang = "zh";
+const DATA_CACHE = { [DEFAULT_LANG]: BASE_TRIP };
+
+let currentLang = DEFAULT_LANG;
 let langSwitchToken = 0;
 
-let TRIP_META = TRIP_ZH.TRIP_META;
-let OVERVIEW_DATA = TRIP_ZH.OVERVIEW_DATA;
-let WEATHER_DATA = TRIP_ZH.WEATHER_DATA;
-let PLACES = TRIP_ZH.PLACES;
-let DAYS = TRIP_ZH.DAYS;
-let PREP_GROUPS = TRIP_ZH.PREP_GROUPS;
-let SHOPPING_GUIDE = TRIP_ZH.SHOPPING_GUIDE;
+let TRIP_META = BASE_TRIP.TRIP_META;
+let OVERVIEW_DATA = BASE_TRIP.OVERVIEW_DATA;
+let WEATHER_DATA = BASE_TRIP.WEATHER_DATA;
+let PLACES = BASE_TRIP.PLACES;
+let DAYS = BASE_TRIP.DAYS;
+let PREP_GROUPS = BASE_TRIP.PREP_GROUPS;
+let SHOPPING_GUIDE = BASE_TRIP.SHOPPING_GUIDE;
 let OWNER_MAP = {};
 let OWNER_CYCLE = [];
 let SHOP_MAP = {};
@@ -36,25 +44,21 @@ function applyTripData(mod) {
   OWNER_CYCLE = TRIP_META.owners.map((o) => o.id);
   SHOP_MAP = Object.fromEntries(SHOPPING_GUIDE.map((s) => [s.id, s]));
 }
-applyTripData(TRIP_ZH);
+applyTripData(BASE_TRIP);
 
 function t() {
-  return UI_STRINGS[currentLang] || UI_STRINGS.zh;
+  return getUiStrings(currentLang, DEFAULT_LANG);
 }
 
 async function loadTripData(lang) {
   if (DATA_CACHE[lang]) return DATA_CACHE[lang];
-  if (lang === "en") {
-    const mod = await import(`../data/trip-en.js?v=${ASSET_VERSION}`);
-    DATA_CACHE.en = mod;
-    return mod;
-  }
-  if (lang === "ko") {
-    const mod = await import(`../data/trip-ko.js?v=${ASSET_VERSION}`);
-    DATA_CACHE.ko = mod;
-    return mod;
-  }
-  return DATA_CACHE.zh;
+  const cfg = LANG_MAP[lang];
+  if (!cfg?.file) return BASE_TRIP;
+  const sep = cfg.file.includes("?") ? "&" : "?";
+  const overlayMod = await import(`${cfg.file}${sep}v=${ASSET_VERSION}`);
+  const merged = mergeTripLocale(BASE_TRIP, overlayMod.default || overlayMod);
+  DATA_CACHE[lang] = merged;
+  return merged;
 }
 
 let doneMap = {};
@@ -62,8 +66,8 @@ let customPrepItems = [];
 let currentRoomId = null;
 let currentSyncStatus = {
   state: "local",
-  label: UI_STRINGS.zh.syncStatus.local.label,
-  detail: UI_STRINGS.zh.syncStatus.local.detail,
+  label: getUiStrings(DEFAULT_LANG, DEFAULT_LANG).syncStatus.local.label,
+  detail: getUiStrings(DEFAULT_LANG, DEFAULT_LANG).syncStatus.local.detail,
 };
 
 let activeTab = null;
@@ -133,21 +137,36 @@ async function copyText(text, successMsg) {
   }
 }
 
+function renderLangSwitcher() {
+  const langSwitchEl = document.getElementById("lang-switch");
+  if (!langSwitchEl) return;
+  if (LANG_LIST.length <= 1) {
+    langSwitchEl.hidden = true;
+    return;
+  }
+  langSwitchEl.hidden = false;
+  langSwitchEl.setAttribute("aria-label", t().langSwitchAria);
+  langSwitchEl.innerHTML = LANG_LIST.map(
+    (l) => `
+      <button
+        type="button"
+        class="lang-btn"
+        data-lang="${escapeHtml(l.id)}"
+        aria-pressed="${String(l.id === currentLang)}"
+      >
+        ${escapeHtml(l.label)}
+      </button>
+    `,
+  ).join("");
+}
+
 function applyStaticChrome() {
   const ui = t();
-  const langMeta =
-    SUPPORTED_LANGS.find((l) => l.id === currentLang) || SUPPORTED_LANGS[0];
-  document.documentElement.lang = langMeta.htmlLang;
+  const langMeta = LANG_MAP[currentLang] || LANG_LIST[0];
+  document.documentElement.lang = langMeta.htmlLang || langMeta.id;
   document.title = TRIP_META.pageTitle;
 
-  const langSwitchEl = document.getElementById("lang-switch");
-  if (langSwitchEl) {
-    langSwitchEl.setAttribute("aria-label", ui.langSwitchAria);
-  }
-  document.querySelectorAll("[data-lang]").forEach((btn) => {
-    const active = btn.dataset.lang === currentLang;
-    btn.setAttribute("aria-pressed", String(active));
-  });
+  renderLangSwitcher();
 
   const syncPill = document.getElementById("sync-pill");
   if (syncPill) syncPill.setAttribute("aria-label", ui.syncPillAria);
@@ -697,7 +716,7 @@ function renderOverview() {
       <article class="card">
         <h2>${escapeHtml(ui.overviewPrepTitle)}</h2>
         <p class="stop-desc">
-          ${escapeHtml(ui.overviewPrepDesc)}
+          ${escapeHtml(OVERVIEW_DATA.prepDesc || ui.overviewPrepDescFallback)}
         </p>
         <div class="progress-wrap">
           <div class="progress-label">
@@ -791,7 +810,7 @@ function renderOverview() {
                     </a>
                   </div>
                 </div>
-                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(ui.airportArrivalHeading)}</p>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(OVERVIEW_DATA.airportGuide.arrivalTitle || ui.airportArrivalFallback)}</p>
                 <ul style="margin: 0 0 12px; padding-left: 18px">
                   ${OVERVIEW_DATA.airportGuide.arrival
                     .map(
@@ -800,7 +819,7 @@ function renderOverview() {
                     )
                     .join("")}
                 </ul>
-                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(ui.airportDepartureHeading)}</p>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(OVERVIEW_DATA.airportGuide.departureTitle || ui.airportDepartureFallback)}</p>
                 <ul style="margin: 0; padding-left: 18px">
                   ${OVERVIEW_DATA.airportGuide.departure
                     .map(
@@ -1019,18 +1038,23 @@ function renderShop() {
     return matchCat && matchDay;
   });
 
+  const shopHeader = TRIP_META.shopHeader || {};
+  const shopBadges = shopHeader.badges || [];
+
   panel.innerHTML = `
     <div class="day-header">
       <div class="day-kicker">
-        <span>${escapeHtml(ui.shopKicker)}</span>
+        <span>${escapeHtml(shopHeader.kicker || ui.shopKickerFallback)}</span>
         <span>${escapeHtml(ui.shopSavedCount(savedCount, SHOPPING_GUIDE.length))}</span>
       </div>
-      <h2 class="day-title">${escapeHtml(ui.shopTitle)}</h2>
-      <div class="day-meta-row">
-        <span>${escapeHtml(ui.shopMeta1)}</span>
-        <span>${escapeHtml(ui.shopMeta2)}</span>
-        <span>${escapeHtml(ui.shopMeta3)}</span>
-      </div>
+      <h2 class="day-title">${escapeHtml(shopHeader.title || ui.shopTitleFallback)}</h2>
+      ${
+        shopBadges.length
+          ? `<div class="day-meta-row">
+              ${shopBadges.map((b) => `<span>${escapeHtml(b)}</span>`).join("")}
+            </div>`
+          : ""
+      }
       ${
         TRIP_META.externalMapUrl
           ? `<div class="chk-actions" style="margin-top: 10px">
@@ -1205,9 +1229,15 @@ function switchTab(tabId, { scrollTop = true } = {}) {
 
 // Language switching
 async function setLanguage(lang, { notify = true } = {}) {
-  if (!VALID_LANGS.has(lang)) return;
+  const langCfg = LANG_MAP[lang];
+  if (!langCfg) return;
   const token = ++langSwitchToken;
-  const mod = await loadTripData(lang);
+  let mod = BASE_TRIP;
+  try {
+    mod = await loadTripData(lang);
+  } catch {
+    mod = BASE_TRIP;
+  }
   if (token !== langSwitchToken) return;
 
   currentLang = lang;
@@ -1231,7 +1261,7 @@ async function setLanguage(lang, { notify = true } = {}) {
     populateNavDialog(activePlaceId);
   }
   if (notify) {
-    showToast(t().toastLangSwitched);
+    showToast(t().toastLangSwitched(langCfg.label));
   }
 }
 
@@ -1645,13 +1675,13 @@ function getInitialLang() {
     const urlLang = new URLSearchParams(window.location.search)
       .get("lang")
       ?.toLowerCase();
-    if (urlLang && VALID_LANGS.has(urlLang)) return urlLang;
+    if (urlLang && LANG_MAP[urlLang]) return urlLang;
     const saved = localStorage.getItem(STORAGE_LANG_KEY);
-    if (saved && VALID_LANGS.has(saved)) return saved;
+    if (saved && LANG_MAP[saved]) return saved;
   } catch {
     // ignore
   }
-  return "zh";
+  return DEFAULT_LANG;
 }
 
 // Bootstrap
@@ -1667,6 +1697,6 @@ switchTab(getInitialTab(), { scrollTop: false });
 store.init();
 
 const initialLang = getInitialLang();
-if (initialLang !== "zh") {
+if (initialLang !== DEFAULT_LANG) {
   setLanguage(initialLang, { notify: false });
 }

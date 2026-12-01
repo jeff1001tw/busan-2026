@@ -2,6 +2,14 @@
 
 export const TRIP_META = {
   storagePrefix: "busan2026",
+  i18n: {
+    defaultLang: "zh",
+    languages: [
+      { id: "zh", htmlLang: "zh-Hant", label: "中文" },
+      { id: "en", htmlLang: "en", label: "EN", file: "../data/locales/en.js" },
+      { id: "ko", htmlLang: "ko", label: "한국어", file: "../data/locales/ko.js" },
+    ],
+  },
   title: "2026 釜山五天四夜自由行",
   subtitle: "12/2（週三）– 12/6（週日）· 2 人同行 · 手機導航版",
   pageTitle: "2026 釜山五天四夜自由行｜12/2–12/6 手機導航版",
@@ -13,6 +21,11 @@ export const TRIP_META = {
   prepMetaBadges: ["✈️ 台灣虎航 IT606／IT607", "📅 2026/12/2–12/6", "★ 為必辦／嚴查重點"],
   shopTabLabel: "推薦",
   shopTabSub: "逛街＆美食",
+  shopHeader: {
+    kicker: "✨ 順路逛街、在地美食、咖啡與換錢口袋名單",
+    title: "不塞進正式行程，有空順路挑著去",
+    badges: ["🛍️ 含 EMIS／選品店", "🍜 金導遊精選美食＆咖啡", "🔄 勾「想去」雙人同步"],
+  },
   shopCategories: [
     "全部",
     "⭐ 必逛潮牌",
@@ -56,6 +69,8 @@ export const TRIP_META = {
 };
 
 export const OVERVIEW_DATA = {
+  prepDesc:
+    "含電子入境卡（72hr 黃金期）、2026 行動電源新規、12 月釜山防風穿搭、220V 轉接頭、門票 Pass 與雙人分工自訂清單。",
   coreInfo: [
     { label: "旅遊日期與人數", value: "2026/12/2（週三）～ 12/6（週日）｜五天四夜・2 人同行" },
     { label: "去程航班（12/2 週三）", value: "台灣虎航 IT606｜20:00 抵達釜山金海國際機場" },
@@ -107,6 +122,8 @@ export const OVERVIEW_DATA = {
       "https://spicy-isthmus-612.notion.site/2026-3acc6704f2d780a69ebad9a55090ca05",
     taxiCardKo: "국내선 1번 게이트 앞이에요",
     taxiCardZh: "給 Uber／計程車司機看：「我在國內線 1 號門前面」",
+    arrivalTitle: "🛬 抵達金海機場（Day 1 20:00）",
+    departureTitle: "🛫 離開金海機場（Day 5 18:05 到／20:50 起飛）",
     arrival: [
       {
         strong: "① 領 Visit Busan Pass（Gate 4 自助機）",

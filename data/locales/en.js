@@ -1,0 +1,1136 @@
+// Pure English translation overlay for data/trip.js (Single Source of Truth).
+// Structural data (IDs, URLs, times, addresses, gmaps, bookingUrl, naverQuery)
+// lives exclusively in data/trip.js and is merged automatically by js/i18n.js.
+
+export default {
+  "TRIP_META": {
+    "title": "2026 Busan 5D4N Independent Trip",
+    "subtitle": "Dec 2 (Wed) – Dec 6 (Sun) · 2 Travelers · Mobile Navigation Guide",
+    "pageTitle": "2026 Busan 5D4N Trip | Dec 2–6 Mobile Navigation Guide",
+    "prepTabLabel": "Prep",
+    "prepTabSub": "Dec Checklist",
+    "prepPageTitle": "Taiwan ➔ Busan December Pre-Trip Checklist",
+    "prepMetaBadges": [
+      "✈️ Tigerair Taiwan IT606 / IT607",
+      "📅 2026/12/2–12/6",
+      "★ Essential / Strictly Checked"
+    ],
+    "shopTabLabel": "Picks",
+    "shopTabSub": "Shop & Dine",
+    "shopHeader": {
+      "kicker": "✨ Curated Shopping, Local Eats, Cafes & Money Exchange",
+      "title": "Optional Picks Along Your Route",
+      "badges": [
+        "🛍️ EMIS & Select Shops",
+        "🍜 Curated Food & Cafes",
+        "🔄 Synced Wishlist"
+      ]
+    },
+    "shopCategories": [
+      "All",
+      "⭐ Must-Visit Brands",
+      "🛍️ Select Shops",
+      "🎁 Lifestyle & Gifts",
+      "🍜 Local Food",
+      "☕ Cafes & Sweets",
+      "💱 Money Exchange"
+    ],
+    "shopDayFilters": [
+      "All Areas",
+      "Gimhae Airport",
+      "Day 2 East Busan",
+      "Day 3 Gwangalli",
+      "Day 4 Nampo-dong",
+      "Day 5 Seomyeon/Jeonpo"
+    ],
+    "externalMapLabel": "🗺️ Open Guide Kim's Full Busan Map (142 Spots) ↗",
+    "countdownAlertText": "🔔 72-hour pre-arrival window is open! Fill out the free Korea e-Arrival Card on the official website now (Nov 29 evening – Dec 1).",
+    "heroShortcuts": [
+      "Back to Hotel",
+      "Gimhae Airport",
+      "Prep Checklist",
+      "32 Quick Pins"
+    ],
+    "owners": {
+      "both": "Shared",
+      "me": "Me",
+      "partner": "Partner"
+    },
+    "directoryFilters": [
+      "All",
+      "Hotel",
+      "Day 1",
+      "Day 2",
+      "Day 3",
+      "Day 4",
+      "Day 5"
+    ]
+  },
+  "OVERVIEW_DATA": {
+    "prepDesc": "Includes Korea e-Arrival Card (72-hr window), 2026 power bank airline rules, Dec Busan windproof packing, 220V adapters, passes & shared packing list.",
+    "coreInfo": [
+      {
+        "label": "Trip Dates & Party",
+        "value": "2026/12/2 (Wed) – 12/6 (Sun) | 5 Days 4 Nights · 2 Travelers"
+      },
+      {
+        "label": "Outbound Flight (12/2 Wed)",
+        "value": "Tigerair Taiwan IT606 | Arrives Gimhae Int'l Airport at 20:00"
+      },
+      {
+        "label": "Return Flight (12/6 Sun)",
+        "value": "Tigerair Taiwan IT607 | Departs Gimhae Int'l Airport at 20:50"
+      }
+    ],
+    "hotelTitle": "Cozy Tree Hotel Seomyeon",
+    "hotelNote": "19 Hwangnyeong-daero, Busanjin District, Busan (between Beomnaegol & Jeonpo stations, right on a main road for accurate Uber pickups)",
+    "passCardTitle": "🎟️ Visit Busan Pass BIG 3 & Bookings",
+    "passItems": [
+      {
+        "label": "Purple Attraction (1 slot)",
+        "value": "Day 2 | Skyline Luge Busan (2-ride ticket)"
+      },
+      {
+        "label": "Blue Attraction #1",
+        "value": "Day 4 | Songdo Marine Cable Car (redeem physical ticket at Songdo Bay Station 1F)"
+      },
+      {
+        "label": "Blue Attraction #2",
+        "value": "Day 4 | Songdo Yonggung Cloud Bridge (scan Pass to enter)"
+      },
+      {
+        "label": "Separate Ticket · Book Early",
+        "value": "Day 3 11:00 | Haeundae Sky Capsule (Cheongsapo ➔ Mipo)"
+      }
+    ],
+    "transportSummary": {
+      "title": "🚕 Transport Strategy & 5-Day Uber Fare Estimate",
+      "intro": "Busan standard taxis start at ₩4,800 (first 2 km). Split between 2 travelers, fares are close to multi-transfer subway/bus trips while saving huge waiting time and uphill walks. Use the Uber app for longer routes and coastal/hillside spots.",
+      "rows": [
+        {
+          "day": "Day 1",
+          "route": "Airport ➔ Seomyeon Hotel"
+        },
+        {
+          "day": "Day 2",
+          "route": "Seomyeon ⇄ Gijang Spots (5 rides)"
+        },
+        {
+          "day": "Day 3",
+          "route": "Seomyeon ➔ Cheongsapo ➔ Gwangalli ➔ Seomyeon"
+        },
+        {
+          "day": "Day 4",
+          "route": "Seomyeon ➔ Songdo ➔ Nampo-dong ➔ Seomyeon"
+        },
+        {
+          "day": "Day 5",
+          "route": "Seomyeon ➔ Airport (incl. optional bagel ride)"
+        }
+      ],
+      "totalLabel": "5-Day Total (~₩84,600–103,600 per person split 2 ways)"
+    },
+    "navTipsTitle": "💡 Korea Mobile Navigation Cheat Sheet",
+    "navTips": [
+      {
+        "strong": "Google Maps",
+        "text": "Open the built-in pin links directly to check reviews and exact locations."
+      },
+      {
+        "strong": "Naver Map / KakaoMap",
+        "text": "Much more accurate for live walking and bus directions in Korea; Korean place names are pre-loaded for instant search."
+      },
+      {
+        "strong": "Copy Address / Uber",
+        "text": "One-tap copy the English address to paste straight into Uber, or show it enlarged to a local taxi driver."
+      }
+    ],
+    "airportGuide": {
+      "title": "✈️ Gimhae Airport Arrival & Departure Tips (2026 Field-Tested)",
+      "taxiCardZh": "Show to Uber/taxi driver: \"I'm in front of Domestic Gate 1\"",
+      "arrivalTitle": "🛬 Arriving at Gimhae Airport (Day 1 · 20:00)",
+      "departureTitle": "🛫 Departing Gimhae Airport (Day 5 · 18:05 / 20:50 flight)",
+      "arrival": [
+        {
+          "strong": "① Pick up Visit Busan Pass (Gate 4 Kiosk)",
+          "text": "Collect your physical card at the Gate 4 self-service kiosk in the Arrivals Hall. Remember to scan your QR code TWICE for the card to dispense."
+        },
+        {
+          "strong": "② Skip Terminal Money Exchange! Use Light Rail Money Box",
+          "text": "Exchange rates inside the International Terminal are poor. Walk next door to the Light Rail Station 1F \"Money Box Gimhae Airport\" — exchanging NT$10,000 can save up to NT$1,200 (if closed after the 20:00 arrival, use Seomyeon Money Box's 24H kiosk instead)."
+        },
+        {
+          "strong": "③ Ride-Hailing Pickup: Next to Int'l GATE 5 (In front of Domestic GATE 1)",
+          "text": "Walk toward International Gate 5 / right in front of Domestic Gate 1 for the smoothest Uber pickup. If the driver can't spot you, show the big Korean text card below."
+        },
+        {
+          "strong": "④ Quick Convenience Store Stop Before Boarding",
+          "text": "Grab bottled water, banana milk, or a T-money card right nearby to enjoy with late-night snacks back at the hotel."
+        }
+      ],
+      "departure": [
+        {
+          "strong": "① Weigh Bags Before Lining Up for Check-In",
+          "text": "Use the airport scales first to verify carry-on (Tigerair limit: 2 bags, 10 kg total) and checked luggage weights so you don't have to repack at the counter. (Note: morning flights before 10:00 need 3 hours early; for our 20:50 flight, arriving at 18:05 is just right.)"
+        },
+        {
+          "strong": "② Eat on 3F Before Security",
+          "text": "Try \"명가의 뜰 Korean Dining\" on 3F. Past security, the airside area is tiny, cafes fill up fast, and gate seating isn't comfortable."
+        },
+        {
+          "strong": "③ Last-Minute Souvenir Restock",
+          "text": "After passport control, the airside convenience store is handy for picking up last snacks and drinks."
+        },
+        {
+          "strong": "④ Sky Hub Lounge (06:30–21:30, last entry 21:00)",
+          "text": "Walk-in is USD$45 (~NT$1,400+), or ~40% off (~NT$898) pre-booked online. Up to 3 hours with hot spicy pork, tteokbokki, instant noodles, coffee, and free draft beer. One pass accesses both wings: ① East Wing near Gates 2–3 (top pick! Opened 2025, spacious seats, pho & massage chairs); ② West Wing near Gates 9–10 (runway-view window bar for beer). If you have under 1 hour left after security, just eat on 3F and skip the lounge."
+        }
+      ]
+    }
+  },
+  "WEATHER_DATA": {
+    "title": "🌡️ Early December Busan Weather & Packing Snapshot",
+    "stats": [
+      {
+        "label": "Avg. Temperature",
+        "value": "2°C – 11°C"
+      },
+      {
+        "label": "Coastal Wind Chill",
+        "value": "Feels like ~0°C"
+      },
+      {
+        "label": "Subway / Indoor Heat",
+        "value": "Very strong (22–25°C)"
+      },
+      {
+        "label": "Air Humidity",
+        "value": "Dry & cold — moisturize"
+      }
+    ],
+    "tips": [
+      {
+        "strong": "Windiest Coastal Spots",
+        "text": "Day 2 Haedong Yonggungsa Temple, Day 3 Cheongsapo & Gwangalli, Day 4 Songdo Cloud Bridge — windproof coat and scarf are a must."
+      },
+      {
+        "strong": "Onion Layering",
+        "text": "Thermal base layer + easy-to-remove sweater/sweatshirt + windproof down jacket so you won't overheat inside Seomyeon Underground Mall and restaurants."
+      },
+      {
+        "strong": "Sunset Time",
+        "text": "Busan sunset in December is around 17:10–17:15 — entering Millac The Market at 17:00 on Day 3 is perfect for the bridge lights."
+      }
+    ],
+    "forecastLabel": "🌤️ Check Live Busan Weather Forecast ↗"
+  },
+  "PLACES": {
+    "hotel": {
+      "dayTag": "Hotel",
+      "name": "Cozy Tree Hotel Seomyeon",
+      "shortName": "Cozy Tree Hotel Seomyeon",
+      "hours": "Between Line 1 Beomnaegol Station & Line 2 Jeonpo Station; on a main road for accurate Uber pickups"
+    },
+    "airport": {
+      "dayTag": "Day 1 / 5",
+      "name": "Busan / Gimhae International Airport",
+      "shortName": "Gimhae International Airport",
+      "hours": "Tigerair Outbound IT606 (arrives 20:00) / Return IT607 (departs 20:50)"
+    },
+    "kyochon": {
+      "dayTag": "Day 1",
+      "name": "Kyochon Chicken Seomyeon",
+      "shortName": "Kyochon Chicken Seomyeon (Delivery)",
+      "hours": "12:00–24:00"
+    },
+    "crab": {
+      "dayTag": "Day 2",
+      "name": "Gijang Premium Crab (기장명품대게)",
+      "shortName": "Gijang Premium Crab",
+      "hours": "09:30–21:00"
+    },
+    "luge": {
+      "dayTag": "Day 2",
+      "name": "Skyline Luge Busan",
+      "shortName": "Skyline Luge Busan",
+      "hours": "10:00–18:00 | BIG 3 Purple Slot (2-ride ticket)"
+    },
+    "temple": {
+      "dayTag": "Day 2",
+      "name": "Haedong Yonggungsa Temple",
+      "shortName": "Haedong Yonggungsa Temple",
+      "hours": "04:30–19:20"
+    },
+    "lotteOutlet": {
+      "dayTag": "Day 2",
+      "name": "Lotte Premium Outlets Dongbusan",
+      "shortName": "Lotte Premium Outlets Dongbusan",
+      "hours": "10:30–21:00 | 1F outdoor zone has The North Face (hunt deals first)"
+    },
+    "gaemijip": {
+      "dayTag": "Day 2",
+      "name": "Gaemijip Seomyeon 1st Street",
+      "shortName": "Gaemijip Seomyeon 1st St.",
+      "hours": "09:00–00:30"
+    },
+    "oySeomyeon": {
+      "dayTag": "Day 2 / 5",
+      "name": "Olive Young Seomyeon Town Flagship (올리브영 서면타운)",
+      "shortName": "Olive Young Seomyeon Town",
+      "hours": "10:00–23:00 | Largest flagship in Seomyeon; instant tax refund over ₩15,000 with original passport"
+    },
+    "eggdrop": {
+      "dayTag": "Day 3",
+      "name": "EGG DROP Seomyeon Lotte Back Gate",
+      "shortName": "EGG DROP Seomyeon",
+      "hours": "08:00–20:00"
+    },
+    "cheongsapo": {
+      "dayTag": "Day 3",
+      "name": "Haeundae Blueline Park Cheongsapo Station",
+      "shortName": "Blueline Park Cheongsapo Stn.",
+      "hours": "Sky Capsule boarding station (ticket check 10:45, departs 11:00)"
+    },
+    "mipo": {
+      "dayTag": "Day 3",
+      "name": "Haeundae Blueline Park Mipo Station",
+      "shortName": "Sky Capsule (Cheongsapo ➔ Mipo)",
+      "hours": "Sky Capsule disembarkation (~12 min beach walk to Haeundae center)"
+    },
+    "haeundaeMarket": {
+      "dayTag": "Day 3",
+      "name": "Haeundae Traditional Market",
+      "shortName": "Haeundae Traditional Market",
+      "hours": "09:00–22:00"
+    },
+    "pungcheonman": {
+      "dayTag": "Day 3",
+      "name": "Pungcheonman Freshwater Eel Haeundae Main (풍천만민물장어)",
+      "shortName": "Pungcheonman Eel (Lunch Alt)",
+      "hours": "Weekdays 11:00–15:00, 17:00–22:00 (break 15–17) / Weekends 11:00–22:00 (L.O. 21:00) | Weekday lunch set for 2: ₩59,000 (until 14:30) | Tel +82-10-4239-9293",
+      "bookingLabel": "📅 Book on CatchTable ↗"
+    },
+    "gwangalli": {
+      "dayTag": "Day 3",
+      "name": "Gwangalli Beach",
+      "shortName": "Gwangalli Beach",
+      "hours": "Open 24 hours"
+    },
+    "millac": {
+      "dayTag": "Day 3",
+      "name": "Millac The Market",
+      "shortName": "Millac The Market",
+      "hours": "10:00–24:00 (watch Gwangan Bridge sunset lights around 17:00)"
+    },
+    "eonyang": {
+      "dayTag": "Day 3",
+      "name": "Eonyang Bulgogi Busanjip",
+      "shortName": "Eonyang Bulgogi Busanjip",
+      "hours": "11:00–21:30 (Michelin-selected Hanwoo | CatchTable waitlist)",
+      "bookingLabel": "🎫 CatchTable Waitlist / Queue ↗"
+    },
+    "jejuga": {
+      "dayTag": "Day 4",
+      "name": "Jejuga Seomyeon (Abalone Porridge)",
+      "shortName": "Jejuga Seomyeon (Top Pick)",
+      "hours": "Weekends & Holidays 07:30–22:00"
+    },
+    "songjeong": {
+      "dayTag": "Day 4",
+      "name": "Songjeong 3-Dae Gukbap (Breakfast Alt)",
+      "shortName": "Songjeong 3-Dae Gukbap (Alt)",
+      "hours": "04:00–02:00"
+    },
+    "songdoCable": {
+      "dayTag": "Day 4",
+      "name": "Songdo Marine Cable Car (Songdo Bay Station)",
+      "shortName": "Songdo Cable Car Bay Stn.",
+      "hours": "09:00–21:00 | Redeem physical ticket on 1F (BIG 3 Blue #1)"
+    },
+    "songdoSkyPark": {
+      "dayTag": "Day 4",
+      "name": "Songdo Sky Park",
+      "shortName": "Songdo Sky Park",
+      "hours": "09:00–20:00"
+    },
+    "songdoBridge": {
+      "dayTag": "Day 4",
+      "name": "Songdo Yonggung Cloud Bridge",
+      "shortName": "Songdo Yonggung Cloud Bridge",
+      "hours": "09:00–17:30 | BIG 3 Blue #2"
+    },
+    "bupyeong": {
+      "dayTag": "Day 4",
+      "name": "Bupyeong Kkangtong Market",
+      "shortName": "Bupyeong Kkangtong Market",
+      "hours": "09:30–23:30"
+    },
+    "biff": {
+      "dayTag": "Day 4",
+      "name": "BIFF Square",
+      "shortName": "BIFF Square",
+      "hours": "Open 24 hours (famous for seed-filled ssiat hotteok)"
+    },
+    "gwangbok": {
+      "dayTag": "Day 4",
+      "name": "Gwangbok-ro Fashion Street",
+      "shortName": "Gwangbok-ro Fashion Street",
+      "hours": "10:00–21:00"
+    },
+    "tnfGwangbok": {
+      "dayTag": "Day 4",
+      "name": "The North Face Gwangbok Flagship (1F White Label / 2F Kids)",
+      "shortName": "TNF Gwangbok Flagship (2F Kids)",
+      "hours": "10:00–21:00 | 1F Korea-exclusive White Label, 2F dedicated Kids floor (bring passport for tax refund)"
+    },
+    "oyGwangbok": {
+      "dayTag": "Day 4",
+      "name": "Olive Young Gwangbok Town Flagship (올리브영 광복타운)",
+      "shortName": "Olive Young Gwangbok Town",
+      "hours": "10:30–22:30 | Flagship at BIFF Square & Gwangbok-ro; instant tax refund over ₩15,000 with passport"
+    },
+    "leejaemo": {
+      "dayTag": "Day 4",
+      "name": "Lee Jae Mo Pizza Main Branch",
+      "shortName": "Lee Jae Mo Pizza Main",
+      "hours": "Sat 09:30–21:00 (L.O. 20:20, closed Sun | CatchTable remote waitlist)",
+      "bookingLabel": "🎫 CatchTable Remote Waitlist ↗"
+    },
+    "lotteMart": {
+      "dayTag": "Day 4",
+      "name": "Lotte Mart Gwangbok",
+      "shortName": "Lotte Mart Gwangbok",
+      "hours": "10:00–23:00 (instant tax refund) | Same building Aqua Mall 7F has TNF (OD/Kids/White Label, closes ~20:00–20:30)"
+    },
+    "londonBagel": {
+      "dayTag": "Day 5",
+      "name": "London Bagel Museum Busan",
+      "shortName": "London Bagel Museum (Optional)",
+      "hours": "Sun 10:30–20:30 (Lotte Seomyeon B1 | on-site kiosk 09:30 / CatchTable remote queue from 11:30)",
+      "bookingLabel": "🎫 CatchTable Remote Queue (from 11:30) ↗"
+    },
+    "jeonpo": {
+      "dayTag": "Day 5",
+      "name": "Jeonpo Cafe Street",
+      "shortName": "Jeonpo Cafe Street",
+      "hours": "Indie cafes and boutique select shops around Jeonpo Tool Street"
+    },
+    "seomyeonMall": {
+      "dayTag": "Day 5",
+      "name": "Seomyeon Underground Shopping Center",
+      "shortName": "Seomyeon Underground Mall",
+      "hours": "10:00–22:00"
+    }
+  },
+  "DAYS": {
+    "day1": {
+      "tabLabel": "Day 1",
+      "tabSub": "12/2 Wed",
+      "kicker": "DAY 1 · 12/2 (Wed)",
+      "title": "Evening Arrival in Busan ➔ Hotel Check-In ➔ Late-Night Fried Chicken",
+      "uberSummary": "Est. Daily Uber: ₩18,000–22,000",
+      "stops": {
+        "d1-1": {
+          "title": "Gimhae Int'l Airport (Gate 4 Pass Pickup & Light Rail Exchange)",
+          "badges": [
+            "✈️ Tigerair IT606 Lands",
+            "🎟️ Gate 4 Kiosk Pass: Scan QR Twice"
+          ],
+          "desc": "Clear immigration and collect luggage (~45–60 min). Along the way out: ① Pick up Visit Busan Pass at the Gate 4 kiosk (remember to scan QR twice); ② Skip terminal exchange booths and walk to Light Rail Station 1F Money Box (if closed late, use Seomyeon's 24H Money Box); ③ Grab drinks at the nearby convenience store."
+        },
+        "d1-2": {
+          "title": "Airport ➔ Seomyeon Hotel (Uber: Next to Int'l Gate 5 / Domestic Gate 1)",
+          "badges": [
+            "🚕 Uber 25–35 min | ₩18,000–22,000",
+            "🗣️ Driver card: 국내선 1번 게이트 앞이에요"
+          ],
+          "desc": "Walk to next to International Gate 5 (in front of Domestic Gate 1) for the easiest Uber pickup. If the driver checks your location, show \"국내선 1번 게이트 앞이에요\" (one-tap copy on the Overview tab) — no lugging suitcases onto the light rail and subway."
+        },
+        "d1-3": {
+          "title": "Cozy Tree Hotel Seomyeon",
+          "badges": [
+            "🏨 4-Night Stay Check-In"
+          ],
+          "desc": "Check in, drop off your bags, and unwind in the room."
+        },
+        "d1-4": {
+          "title": "Kyochon Chicken Seomyeon (Delivery Supper)",
+          "badges": [
+            "🍗 Supper | Open until 24:00"
+          ],
+          "desc": "Ask the hotel front desk to call in an order (or use Shuttle Delivery / Creatrip with a foreign card). Order Honey Combo or Half-and-Half Original + Red delivered to the lobby, then grab cold beer and drinks from the convenience store downstairs."
+        }
+      }
+    },
+    "day2": {
+      "tabLabel": "Day 2",
+      "tabSub": "12/3 Thu",
+      "kicker": "DAY 2 · 12/3 (Thu · Weekday)",
+      "title": "Gijang Steamed Crab ➔ Skyline Luge ➔ Yonggungsa Temple ➔ Lotte Outlet ➔ Gaemijip",
+      "uberSummary": "Est. Daily Uber: ₩60,600–72,600",
+      "stops": {
+        "d2-1": {
+          "title": "Seomyeon Hotel ➔ Gijang (Uber)",
+          "badges": [
+            "🚕 Uber ~40 min | ₩22,000–27,000"
+          ],
+          "desc": "Take an Uber straight from the hotel to Gijang in East Busan (saves ~50 minutes compared to subway + Donghae Line + bus transfers)."
+        },
+        "d2-2": {
+          "title": "Gijang Premium Crab (기장명품대게)",
+          "badges": [
+            "🦀 Brunch | 09:30–21:00"
+          ],
+          "desc": "Freshly steamed snow crab & crab-roe fried rice: arrive right after the 09:30 opening to beat the lunchtime rush. Pick your live crab weighed to order, steamed sweet and juicy, and finish with rich crab-roe fried rice."
+        },
+        "d2-3": {
+          "title": "Skyline Luge Busan",
+          "badges": [
+            "🟣 BIG 3 Purple Slot (2-Ride Ticket)",
+            "🚕 Uber 10 min | ₩7,000–9,000"
+          ],
+          "desc": "About 10 minutes by Uber from the crab restaurant. Virtually no queues on a Thursday — ride the Skyride chairlift up for bay views, then race down the twisting luge tracks (open 10:00–18:00)."
+        },
+        "d2-4": {
+          "title": "Haedong Yonggungsa Temple",
+          "badges": [
+            "🚕 Uber 5 min | ₩4,800",
+            "👟 Many stairs — grippy shoes & warm layers"
+          ],
+          "desc": "Visit Korea's iconic seaside Buddhist temple perched on coastal cliffs with its golden Buddha statue. Lots of stone steps, so wear non-slip walking shoes and bundle up against the ocean wind (open 04:30–19:20)."
+        },
+        "d2-5": {
+          "title": "Lotte Premium Outlets Dongbusan (TNF / Marithé / Matin Kim)",
+          "badges": [
+            "🚕 Uber 5 min (₩4,800) or walk",
+            "🧥 1F The North Face (Hunt Deals First)",
+            "🧢 1F Marithé (incl. Kids) & Matin Kim"
+          ],
+          "desc": "Warm up indoors with shopping and afternoon coffee (open 10:30–21:00). 1F houses The North Face, Marithé François Girbaud (adult + kids), and Matin Kim — great for scoring past-season discounts first (if your size is out, check full-price department store counters on Days 4–5)."
+        },
+        "d2-6": {
+          "title": "Gijang ➔ Seomyeon (Uber)",
+          "badges": [
+            "🚕 Uber 35–40 min | ₩22,000–27,000"
+          ],
+          "desc": "Ride Uber back to Seomyeon; to save money, you can also walk 10 min to Osiria Station on the Donghae Line and transfer to the subway."
+        },
+        "d2-7": {
+          "title": "Gaemijip Seomyeon 1st St. ➔ Olive Young Seomyeon Town Flagship",
+          "badges": [
+            "🍲 Dinner | 09:00–00:30",
+            "💄 Olive Young Seomyeon Town open till 23:00",
+            "🔥 Early Dec Big Sale (Instant tax refund ≥₩15,000)"
+          ],
+          "desc": "Dig into piping-hot nakgopsae (낙곱새 — spicy stir-fried octopus, beef intestine & shrimp) mixed over rice with seaweed flakes (mild spice available). After dinner, walk ~5 min to Seomyeon's largest \"Olive Young Seomyeon Town Flagship\" (open until 23:00). Early December often overlaps with the quarterly Big Sale (올영세일), so grab popular skincare, masks, and bagel chips early (bring your original passport for instant tax refund over ₩15,000) and carry them straight back to the hotel."
+        }
+      }
+    },
+    "day3": {
+      "tabLabel": "Day 3",
+      "tabSub": "12/4 Fri",
+      "kicker": "DAY 3 · 12/4 (Fri)",
+      "title": "Egg Drop Breakfast ➔ Cheongsapo Sky Capsule ➔ Haeundae Market ➔ Gwangalli & Bulgogi",
+      "uberSummary": "Est. Daily Uber: ₩37,800–47,800",
+      "stops": {
+        "d3-1": {
+          "title": "EGG DROP Seomyeon Lotte Back Gate",
+          "badges": [
+            "🥪 Breakfast | 08:00–20:00",
+            "🚕 Uber 5 min | ₩4,800"
+          ],
+          "desc": "Fluffy brioche egg sandwiches: hop in an Uber from the hotel to the branch opening at 08:00. Try the Garlic Bacon Double Cheese or Avocado Holic."
+        },
+        "d3-2": {
+          "title": "Seomyeon ➔ Cheongsapo (Uber)",
+          "badges": [
+            "🚕 Uber ~30 min | ₩15,000–19,000"
+          ],
+          "desc": "Take an Uber straight to the Cheongsapo coast — skips an 80-minute subway + neighborhood bus ride and uphill walk, guaranteeing you arrive on time."
+        },
+        "d3-3": {
+          "title": "Haeundae Blueline Park Cheongsapo Station",
+          "badges": [
+            "⏰ Ticket Check at 10:45"
+          ],
+          "desc": "Snap photos at the red-and-white twin lighthouses and the \"Slam Dunk\" coastal railway crossing first, then head to the station at 10:45 for ticket check."
+        },
+        "d3-4": {
+          "title": "Sky Capsule (Cheongsapo ➔ Mipo)",
+          "badges": [
+            "🎟️ Book 2–4 Weeks Ahead Online"
+          ],
+          "desc": "Board your reserved 11:00 private colorful Sky Capsule for a scenic 25–30 min coastal ride. After getting off at Mipo Station, skip backtracking on the Beach Train and take a pleasant 12-minute stroll along the sand into central Haeundae."
+        },
+        "d3-5": {
+          "title": "Haeundae Traditional Market (or Alt: Pungcheonman Charcoal Eel)",
+          "badges": [
+            "🍢 Market Eats | 09:00–22:00",
+            "🐟 Alt: Pungcheonman Eel Lunch Set for 2 (₩59,000)"
+          ],
+          "desc": "Option A (Market Grazing): Stroll lively Haeundae Market for fishcake skewers, crispy seafood scallion pancakes at Bongja's, and Haeundae hotteok. Option B (Sit-Down Charcoal Eel): Just a 5–8 min walk from Mipo Station, Pungcheonman offers a great-value Friday weekday lunch set for 2 until 14:30 (₩59,000 with pot rice, soup & hydroponic wrap-veggie bar, grilled tableside over coffee-wood charcoal). Reserve ahead via CatchTable Global (ideally 1+ day early)."
+        },
+        "d3-6": {
+          "title": "Gwangalli Beach & Millac The Market",
+          "badges": [
+            "🚕 Uber 15 min | ₩8,000–11,000",
+            "🌅 17:00 Indoor Sunset & Bridge Lights"
+          ],
+          "desc": "Uber to Gwangalli to browse indie gift & stationery shops along Suyeong-ro and Gwangan alleys (Sentimental Note, Bunhongine, Pret), grabbing a warm Compose Coffee along the way. Head into Millac The Market around 17:00 to watch Gwangan Bridge light up at sunset from the warm indoor amphitheater steps."
+        },
+        "d3-7": {
+          "title": "Eonyang Bulgogi Busanjip",
+          "badges": [
+            "🥩 Dinner | Michelin-Selected | 11:00–21:30",
+            "🎫 Check / Join CatchTable Waitlist"
+          ],
+          "desc": "Signature Eonyang-style marinated beef grilled tableside by staff, paired with blue-crab soybean stew and abalone stone-pot bibimbap. Second-floor window tables overlook Gwangan Bridge at night. Double-check the new address \"32 Namcheonbada-ro\" (a different restaurant occupies the old spot) and check live wait times on CatchTable below before heading over."
+        },
+        "d3-8": {
+          "title": "Gwangalli ➔ Seomyeon Hotel",
+          "badges": [
+            "🚕 Uber 20 min | ₩10,000–13,000"
+          ],
+          "desc": "Stroll along Gwangalli Beach for night bridge photos after dinner, then Uber back to the hotel around 21:00 (or take Line 2 direct from Geumnyeonsan Station to Jeonpo Station in ~18 min)."
+        }
+      }
+    },
+    "day4": {
+      "tabLabel": "Day 4",
+      "tabSub": "12/5 Sat",
+      "kicker": "DAY 4 · 12/5 (Sat)",
+      "title": "Warm Breakfast ➔ Songdo Cable Car ➔ Bupyeong Market & BIFF ➔ Lotte Mart",
+      "uberSummary": "Est. Daily Uber: ₩30,000–38,000",
+      "stops": {
+        "d4-1": {
+          "title": "Jejuga Seomyeon (Top Pick) or Songjeong 3-Dae Gukbap",
+          "badges": [
+            "🥣 Warm Breakfast"
+          ],
+          "desc": "Since lunch will be market street food, start with something warm and light: top pick is Jejuga (opens 07:30 on weekends) for fragrant sesame-oil abalone porridge; or Songjeong 3-Dae Gukbap (04:00–02:00) for classic Busan pork soup rice."
+        },
+        "d4-2": {
+          "title": "Songdo Marine Cable Car (Songdo Bay Station)",
+          "badges": [
+            "🔵 BIG 3 Blue #1 (Redeem on 1F)",
+            "🚕 Uber 25–30 min | ₩14,000–17,000"
+          ],
+          "desc": "No subway serves Songdo directly, so take an Uber straight to Songdo Bay Station. Present your Pass at the 1F ticket office for physical tickets, then soar across the bay in a glass-bottom Crystal Cabin (open 09:00–21:00)."
+        },
+        "d4-3": {
+          "title": "Songdo Sky Park & Songdo Yonggung Cloud Bridge",
+          "badges": [
+            "🔵 BIG 3 Blue #2 (Open until 17:30)"
+          ],
+          "desc": "Explore Sky Park's rooftop 360° observatory, Time Capsule art installations, and ocean-view Coffee Bay for a coffee break (save your appetite for the market next). Walk 5–10 min to Songdo Yonggung Cloud Bridge and scan your Pass to enter."
+        },
+        "d4-4": {
+          "title": "Cable Car Back to Songdo Bay Station ➔ Nampo-dong",
+          "badges": [
+            "🚕 Uber from Bay Stn. 10 min | ₩6,000–8,000"
+          ],
+          "desc": "Ride the cable car back to Songdo Bay Station (round-trip is included in your Pass, and taxis are scarce on the hillside Amnam Park side), then grab an Uber outside Bay Station straight to Bupyeong Kkangtong Market."
+        },
+        "d4-5": {
+          "title": "Bupyeong Market, BIFF, Gwangbok-ro & TNF / Olive Young Flagships",
+          "badges": [
+            "🍡 Lunch & Snacks | Old Town Stroll",
+            "🧥 TNF Gwangbok Flagship (1F White Label / 2F Kids)",
+            "💄 Olive Young Gwangbok Town Restock"
+          ],
+          "desc": "Snack through Bupyeong Kkangtong Market on fresh-fried fishcakes, thick-cut tteokbokki, and roasted seaweed, then walk to BIFF Square for crispy seed-filled ssiat hotteok. Right at the corner of BIFF & Gwangbok-ro is Olive Young Gwangbok Town (instant tax refund over ₩15,000 — great for items sold out in Seomyeon). Continue down Gwangbok-ro to the 3-story The North Face Flagship (1F Korea-exclusive White Label, 2F dedicated Kids floor; bring passport for tax refund), then walk ~5 min to Lee Jae Mo Pizza."
+        },
+        "d4-6": {
+          "title": "Lee Jae Mo Pizza Main Branch",
+          "badges": [
+            "🍕 Dinner | Sat 09:30–21:00 (L.O. 20:20)",
+            "🎫 Join CatchTable Queue While Shopping",
+            "⚠️ Closed Sundays — Must Eat Saturday"
+          ],
+          "desc": "Famous cheese-crust pizza loaded with rich Imsil cheese! Saturdays get busy, so join the CatchTable remote waitlist below while browsing Nampo-dong/Gwangbok-ro. If the wait is too long, Nampo Seolleongtang nearby is a classic local backup."
+        },
+        "d4-7": {
+          "title": "Lotte Dept. Store (1F Marithé/Matin Kim · 7F TNF) ➔ B1 Lotte Mart ➔ Hotel",
+          "badges": [
+            "⏰ Dept. Store closes ~20:00–20:30 (Shop upper floors first)",
+            "👜 Aqua Mall 1F Marithé & Matin Kim",
+            "🛒 B1 Lotte Mart 10:00–23:00 | Instant Tax Refund",
+            "🚕 21:00 Uber to Hotel | ₩10,000–13,000"
+          ],
+          "desc": "After pizza, hit Lotte Department Store Aqua Mall first: 1F has Marithé François Girbaud & Matin Kim, and 7F has The North Face (Outdoor + Kids + White Label). Then head down to B1 Lotte Mart to stock up on instant noodles, snacks, coffee, and seaweed (instant tax refund at checkout). Around 21:00, take an Uber straight from the 1F entrance back to your Seomyeon hotel (~20 min) without hauling heavy bags onto the subway."
+        }
+      }
+    },
+    "day5": {
+      "tabLabel": "Day 5",
+      "tabSub": "12/6 Sun",
+      "kicker": "DAY 5 · 12/6 (Sun)",
+      "title": "London Bagel (Optional) ➔ Jeonpo Cafe Street & Seomyeon ➔ 20:50 Flight Home",
+      "uberSummary": "Est. Daily Uber: ₩18,000–26,800",
+      "stops": {
+        "d5-1": {
+          "title": "London Bagel Museum Busan (Optional)",
+          "badges": [
+            "🥯 Sun Opens 10:30 | CatchTable Queue",
+            "🚕 Uber 5 min | ₩4,800"
+          ],
+          "desc": "Located in Lotte Dept. Store Seomyeon B1: grab an early queue ticket at the B1 Fountain Plaza CatchTable kiosk from 09:30–10:20, or join remotely via the CatchTable app starting at 11:30 (auto-cancels if you don't arrive within 10 min of being called). Must-orders: Spring Onion Pretzel Bagel & Truffle Mushroom Soup."
+        },
+        "d5-2": {
+          "title": "Jeonpo Cafe Street",
+          "badges": [
+            "☕ Check Out & Store Bags ➔ 10 Min Walk"
+          ],
+          "desc": "Check out and store your luggage at the hotel front desk, then walk ~10 min to Jeonpo Cafe Street (around Jeonpo Tool Street) for specialty coffee roasters, Korean brunch, indie stationery/lifestyle shops, fragrance boutiques, and photo booths."
+        },
+        "d5-3": {
+          "title": "Seomyeon Underground Mall & Lotte Dept. Store (Olive Young / Matin Kim / Marithé)",
+          "badges": [
+            "🛍️ 10:00–22:00 | Final Shopping Run",
+            "👜 Lotte Seomyeon 2F Matin Kim / 5F TNF / 7F Marithé",
+            "🧴 Pack Liquids >100ml in Checked Bags at Hotel"
+          ],
+          "desc": "Browse affordable fashion and accessories in the heated Seomyeon Underground Mall, then make a final restock run at Olive Young Seomyeon Town Flagship, Daiso, and Lotte Dept. Store Seomyeon (B1 Samjin Eomuk ambient gift sets, 2F Matin Kim, 5F The North Face White Label, 7F Marithé François Girbaud). Remember to pack any toners, serums, or cleansing oils over 100ml into your checked suitcase when picking up luggage at 17:15."
+        },
+        "d5-4": {
+          "title": "Pick Up Luggage at Hotel ➔ Gimhae Int'l Airport",
+          "badges": [
+            "🚕 17:30 Uber 25–35 min | ₩18,000–22,000"
+          ],
+          "desc": "Return to the hotel to collect your stored bags and call an Uber promptly at 17:30 for Gimhae International Airport."
+        },
+        "d5-5": {
+          "title": "Gimhae Int'l Airport (Weigh Bags ➔ 3F Dinner or Sky Hub Lounge)",
+          "badges": [
+            "✈️ 20:50 Tigerair IT607 Departs",
+            "🛋️ Recommended: East Wing Gates 2–3 Sky Hub Lounge (Opened 2025)"
+          ],
+          "desc": "Weigh bags on airport scales before queuing for check-in → get tax-refund customs stamps & drop luggage. Airside is small with limited seating: ① Eat beforehand on 3F at \"명가의 뜰 Korean Dining\"; or ② Head through security to Sky Hub Lounge (open until 21:30, last entry 21:00; East Wing near Gates 2–3 opened in 2025 with spacious seats, massage chairs & draft beer). Airside convenience store handles last-minute snack restocks."
+        }
+      }
+    }
+  },
+  "PREP_GROUPS": {
+    "prep-entry": {
+      "title": "🛂 Entry Forms & Travel Documents",
+      "timing": "72hr Pre-Arrival Window",
+      "items": {
+        "chk-earrival": {
+          "title": "Submit Korea e-Arrival Card Online",
+          "sub": "Paper arrival cards are phased out! Must be submitted for free on the official portal within 72 hours before arrival (KST); valid for 72 hours after submission. For our Dec 2 20:00 arrival, submit on Nov 30–Dec 1 (official site is free — beware paid third-party scams).",
+          "actions": [
+            {
+              "label": "Official Free Portal ↗"
+            },
+            {
+              "label": "📋 Copy Hotel Address",
+              "toast": "Hotel address copied — paste straight into e-Arrival Card!"
+            },
+            {
+              "label": "📋 Copy Flight IT606",
+              "toast": "Outbound flight IT606 copied!"
+            }
+          ]
+        },
+        "chk-keta": {
+          "title": "Confirm K-ETA Exemption (Taiwan Passports Exempt Through 2027/12/31)",
+          "sub": "Taiwan passport holders on short-term tourism (up to 90 days) do not need K-ETA and pay no fee — just complete the free e-Arrival Card above."
+        },
+        "chk-passport": {
+          "title": "Original Passport (6+ Months Validity) + Photo Backup",
+          "sub": "Lotte Mart Gwangbok and Olive Young offer instant in-store tax refunds — always carry your original passport while shopping in Busan."
+        },
+        "chk-insurance": {
+          "title": "Travel Medical & Flight Inconvenience Insurance",
+          "sub": "Cover overseas emergency medical care plus winter flight delays and lost luggage; save policy PDFs offline on your phone."
+        },
+        "chk-tigerair": {
+          "title": "Tigerair IT606 / IT607 Baggage Allowance & Check-In",
+          "sub": "Verify outbound/return checked-bag weights (leave room for Lotte Mart hauls on the return!) and carry-on limit of 2 pieces totaling 10 kg; arrive 2.5–3 hours before departure."
+        }
+      }
+    },
+    "prep-booking": {
+      "title": "🎟️ Tickets & Visit Busan Pass",
+      "timing": "2–4 Weeks Before Departure",
+      "items": {
+        "chk-capsule": {
+          "title": "Book Day 3 11:00 Haeundae Sky Capsule (Cheongsapo ➔ Mipo)",
+          "sub": "NOT included in Visit Busan Pass! Book 2–4 weeks ahead on the official Blueline Park website and screenshot the QR code to your phone album.",
+          "actions": [
+            {
+              "label": "Blueline Park Official Site ↗"
+            }
+          ]
+        },
+        "chk-pass-buy": {
+          "title": "Buy Visit Busan Pass BIG 3 (1 Each for 2 Travelers: 1 Purple + 2 Blue)",
+          "sub": "If using the mobile pass, bind it in the app before departure to confirm the QR code and activation steps."
+        },
+        "chk-pass-purple": {
+          "title": "BIG 3 Purple Slot Confirmed: Day 2 Skyline Luge Busan (2-Ride Ticket)",
+          "sub": "Thursday Dec 3 has virtually no lines; open 10:00–18:00."
+        },
+        "chk-pass-blue1": {
+          "title": "BIG 3 Blue #1 Confirmed: Day 4 Songdo Marine Cable Car",
+          "sub": "Show your Pass at Songdo Bay Station 1F ticket counter to redeem physical round-trip tickets."
+        },
+        "chk-pass-blue2": {
+          "title": "BIG 3 Blue #2 Confirmed: Day 4 Songdo Yonggung Cloud Bridge",
+          "sub": "Scan Pass directly at the entrance (closes at 17:30; our midday timing is ideal)."
+        },
+        "chk-vouchers": {
+          "title": "Offline Screenshots of Flight & Cozy Tree Hotel Confirmations",
+          "sub": "Keep them in your photo gallery in case airport or hotel Wi-Fi is spotty at immigration or check-in."
+        }
+      }
+    },
+    "prep-battery": {
+      "title": "🔋 Korea Flight Power Bank & Airline Rules (Must-Read)",
+      "timing": "Strictly Enforced in 2026",
+      "items": {
+        "chk-pb-carry": {
+          "title": "Power Banks / Spare Lithium Batteries: Carry-On Only, NO Checked Bags, NO Overhead Bins",
+          "sub": "Must be kept on your person, in the seatback pocket, or in a bag under the seat in front of you for constant visual monitoring."
+        },
+        "chk-pb-bag": {
+          "title": "Short-Circuit Protection: Separate Clear Ziplock Bag / Pouch per Unit, or Tape Over Ports",
+          "sub": "Strictly inspected at Korean airports and on Korea-bound flights — pack ziplock bags before leaving home."
+        },
+        "chk-pb-spec": {
+          "title": "Verify Clear Wh / mAh Markings on Casing (≤100Wh, Recommended ≤2 per Person)",
+          "sub": "Units with worn-off or missing labels will be confiscated at security. Charging phones with a power bank—or charging the power bank itself—is prohibited during the flight."
+        },
+        "chk-liquids-meat": {
+          "title": "Carry-On Liquids ≤100ml in 1L Clear Ziplock + Strict No-Meat Rules",
+          "sub": "Both Taiwan and Korea enforce strict meat quarantine; double-check that souvenir ramen, fishcakes, and snacks contain no pork or meat pouches before flying home."
+        }
+      }
+    },
+    "prep-digital": {
+      "title": "📱 Connectivity, Payments & Essential Korea Apps",
+      "timing": "3–7 Days Before Departure",
+      "items": {
+        "chk-esim": {
+          "title": "Korea eSIM / SIM Card (or Roaming Activated)",
+          "sub": "Install your eSIM on Wi-Fi back home in Taiwan, then simply toggle it on upon landing at Gimhae Airport."
+        },
+        "chk-cards": {
+          "title": "2+ High-Reward Foreign Credit Cards + Enable Bank App Push OTP",
+          "sub": "Card acceptance is near-universal in Korea; carry both Visa and Mastercard. Switch OTPs to bank app push notifications so you won't miss SMS codes on an eSIM."
+        },
+        "chk-cash": {
+          "title": "KRW Cash (for Market Street Food) + WOWPASS or T-money Card",
+          "sub": "Haeundae Market, Bupyeong Market, and BIFF hotteok stalls often take cash only; exchange TWD at local Seomyeon booths and keep a transit card for subways/convenience stores."
+        },
+        "chk-apps": {
+          "title": "Install Key Apps: Uber, Naver Map, Papago, CatchTable",
+          "sub": "Link & verify your credit card in Uber before leaving Taiwan; use Naver Map for Korean walking/bus routes and Papago for camera menu translation; CatchTable Global covers Day 3 Pungcheonman Eel booking, Eonyang Bulgogi waitlist, Day 4 Lee Jae Mo Pizza, Day 5 London Bagel, plus recommended eateries (83 Haechi, Anmok, Chopilsal, Subyeon Choego Gwangalli)."
+        }
+      }
+    },
+    "prep-winter": {
+      "title": "🧥 December Busan Winter Wardrobe (2°C–11°C)",
+      "timing": "Coastal Wind + Strong Indoor Heat",
+      "items": {
+        "chk-coat": {
+          "title": "Windproof Down Jacket or Heavy Windproof Coat (Key for Coastal Gusts)",
+          "sub": "Day 2 Haedong Yonggungsa, Day 3 Cheongsapo/Gwangalli, and Day 4 Songdo Cloud Bridge are all right on the ocean with ~0°C wind chill — blocking wind matters more than bulky knitwear."
+        },
+        "chk-onion": {
+          "title": "Easy-to-Layer Base & Mid Layers (Thermal Top + Light Knit/Sweater)",
+          "sub": "Korean subways, Seomyeon Underground Mall, Lotte Outlet, and restaurants blast indoor heating (22–25°C) — avoid heavy non-removable layers so you don't sweat then catch a chill."
+        },
+        "chk-warm-acc": {
+          "title": "Windproof Accessories: Scarf, Beanie / Earmuffs, Warm Gloves",
+          "sub": "Hands and ears freeze fast during early-morning/evening seaside photos, Skyline Luge rides, and the Cloud Bridge."
+        },
+        "chk-shoes": {
+          "title": "Non-Slip Walking Sneakers / Ankle Boots + Warm Thick Socks",
+          "sub": "Expect steep stone stairs at Yonggungsa and 10,000+ daily steps in Seomyeon and Nampo-dong — skip flat slippery soles or unbroken-in shoes."
+        },
+        "chk-moist": {
+          "title": "Hand Warmers + Heavy-Duty Lip Balm, Hand Cream, Lotion & Sheet Masks",
+          "sub": "Busan in December is much drier than Taiwan, chapping lips and hands quickly; pocket hand warmers are lifesavers while waiting for seaside sunsets."
+        }
+      }
+    },
+    "prep-pack": {
+      "title": "🔌 Power Adapters, Meds & Packing Essentials",
+      "timing": "Night Before Departure",
+      "items": {
+        "chk-adapter": {
+          "title": "Korea Round-Pin Adapter (4.8mm Type C/F Thick Pins) + Multi-Port Charger",
+          "sub": "Korea runs on 220V / 60Hz. Thick 4.8mm pins fit snugly without slipping out; phone/camera chargers handle 100–240V automatically, but check 220V support before packing hair dryers or straighteners."
+        },
+        "chk-meds": {
+          "title": "Personal Meds (Cold, Stomach, Pain Relief, Motion Sickness, Band-Aids)",
+          "sub": "Bring stomach meds for seafood and spicy octopus, plus motion-sickness pills for the cable car and longer car rides; keep prescriptions in original packaging."
+        },
+        "chk-bag-scale": {
+          "title": "Foldable Shopping Tote + Portable Luggage Scale",
+          "sub": "Essential for Day 4 Lotte Mart Gwangbok and Day 5 shopping hauls — weigh suitcases before checkout to avoid Tigerair overweight fees."
+        },
+        "chk-zip-receipt": {
+          "title": "Dedicated Ziplock Bag for Tax-Refund Receipts + Pen",
+          "sub": "Keep all Tax Refund slips neatly together for smooth customs stamping at Gimhae Airport at 18:05 on Day 5."
+        },
+        "chk-tnf-guide": {
+          "title": "🧥 The North Face Korea Shopping Strategy (White Label & Kids)",
+          "sub": "① Focus on Korea-exclusive \"White Label\" styles and Kids fleece/down/backpacks unavailable in Taiwan; ② Best order: Day 2 Dongbusan Lotte Outlet 1F for past-season bargains → Day 4 Gwangbok Flagship (1F White Label / 2F dedicated Kids, best stock) → if missing a size, hit Aqua Mall 7F upstairs before 20:00 → Day 5 Lotte Seomyeon 5F for final gaps; ③ Always carry your original passport for tax refunds."
+        },
+        "chk-oy-guide": {
+          "title": "💄 Olive Young December Big Sale (올영세일) & Instant Tax Refund Guide",
+          "sub": "① The first week of December often hits the quarterly Big Sale (up to 70% off), and top items sell out fast; ② Best order: Day 2 after dinner at Seomyeon Town Flagship (open till 23:00, steps from hotel) → Day 4 Gwangbok Town Flagship for Seomyeon out-of-stocks → Day 5 afternoon final top-up at Seomyeon Town; ③ Spend ≥₩15,000 in one transaction and show your original passport for instant tax deduction at checkout (no airport queue); pack >100ml liquids in checked luggage."
+        }
+      }
+    }
+  },
+  "SHOPPING_GUIDE": {
+    "shop-emis-outlet": {
+      "name": "EMIS (이미스) Lotte Premium Outlets Dongbusan 1F",
+      "highlight": "★ Must-Visit Brand | No Store in Seomyeon or Gwangbok!",
+      "desc": "Ultra-popular Korean streetwear label known for logo caps, canvas totes, and headbands. Neither Lotte Seomyeon nor Lotte Gwangbok carries EMIS — Day 2 afternoon at Dongbusan Outlet 1F is the only store right on our route, don't miss it!",
+      "hours": "10:30–21:00 | Lotte Premium Outlets Dongbusan 1F"
+    },
+    "shop-emis-centum": {
+      "name": "EMIS (이미스) Shinsegae Centum City B2 (Backup)",
+      "highlight": "Current-Season EMIS Backup (Haeundae Area)",
+      "desc": "If the Day 2 outlet is out of your color or you want the latest full-price drops, swing by via a 10-min Uber between Haeundae and Gwangalli on Day 3 (Shinsegae Centum City is the world's largest department store, with tons of Korean brands on B2).",
+      "hours": "10:30–20:00 (Fri–Sun until 20:30)"
+    },
+    "shop-marithe-outlet": {
+      "name": "Marithé François Girbaud (Dongbusan Outlet 1F)",
+      "highlight": "★ Must-Visit Brand | Adult + Kids Lines Available!",
+      "desc": "French-inspired Korean favorite for classic logo tees, sweatshirts, knits, berets, and caps. Dongbusan Outlet 1F carries both adult and kids collections — great value to browse discounted pieces first!",
+      "hours": "10:30–21:00 | Lotte Premium Outlets Dongbusan 1F"
+    },
+    "shop-marithe-gwangbok": {
+      "name": "Marithé François Girbaud (Lotte Dept. Store Gwangbok 1F)",
+      "highlight": "★ Same Building as Lotte Mart Gwangbok",
+      "desc": "Right inside Aqua Mall 1F in the same building as Day 4's Lotte Mart Gwangbok! If you didn't find your color or size on Day 2, check current-season pieces here after Lee Jae Mo Pizza (department store closes ~20:00–20:30).",
+      "hours": "10:30–20:30 | Lotte Dept. Store Gwangbok Aqua Mall 1F"
+    },
+    "shop-marithe-seomyeon": {
+      "name": "Marithé François Girbaud (Lotte Dept. Store Seomyeon 7F)",
+      "highlight": "★ Same Building as London Bagel (7F Last Stop)",
+      "desc": "Located on 7F of the same building as Day 5's London Bagel Museum (B1) in Seomyeon — easy elevator ride up for any last-day pickups.",
+      "hours": "10:30–20:30 | Lotte Dept. Store Busan Main 7F"
+    },
+    "shop-matinkim": {
+      "name": "Matin Kim (마뗑킴) Lotte Seomyeon 2F / Gwangbok 1F / Dongbusan 1F",
+      "highlight": "One of Korea's Big 3 Streetwear Labels (with EMIS & Marithé)",
+      "desc": "One of Korea's hottest contemporary labels, famous for metal-plate accordion wallets/cardholders, ruched nylon shoulder bags, and edgy outerwear. Available at all three Lotte stops on our route: Dongbusan Outlet 1F, Gwangbok Aqua Mall 1F, and Seomyeon 2F.",
+      "hours": "10:30–20:30 | Lotte Seomyeon 2F (also Dongbusan 1F & Gwangbok 1F)"
+    },
+    "shop-musinsa": {
+      "name": "MUSINSA STANDARD Seomyeon (무신사 스탠다드)",
+      "highlight": "Super Approachable | Korea's Stylish Answer to Uniqlo",
+      "desc": "Flagship store of Korea's largest fashion platform right on Seomyeon's main drag (2-min walk from Olive Young Seomyeon Town). Sharp, affordable wool coats, wide-leg slacks, knits, and thermal basics for men and women — effortless shopping (also easy to hit after Day 2 dinner).",
+      "hours": "11:00–22:00 | Tax refund available"
+    },
+    "shop-kasina": {
+      "name": "KASINA Jeonpo (카시나 전포)",
+      "highlight": "Korea's Iconic 1st-Gen Sneaker & Streetwear Select Shop",
+      "desc": "A landmark of Korean sneaker culture curating limited kicks, global/Korean streetwear, and collab accessories in a sleek gallery-like space. Right along Day 5's Jeonpo Cafe Street stroll (great for menswear & unisex style).",
+      "hours": "11:00–20:00"
+    },
+    "shop-luft": {
+      "name": "LUFT BASEMENT (루프트 베이스먼트)",
+      "highlight": "Jeonpo's Coolest Designer Select Shop + 2F Cafe",
+      "desc": "A must-visit for Korean indie designer labels like Mischief and OPEN YY, with a stylish 2F cafe built right in so you can rest your feet between racks.",
+      "hours": "12:00–21:00"
+    },
+    "shop-balansa": {
+      "name": "Sound Shop Balansa (사운드샵 발란사 Busan Flagship)",
+      "highlight": "Busan-Born Cult Select Shop | Vinyl × Vintage × House Merch",
+      "desc": "Busan's own cult-favorite boutique that took off in Seoul and Japan! Mixing vinyl records, curated vintage, and sought-after in-house logo caps, tees, and keychains — visiting the original Busan shop in Jeonpo is extra special.",
+      "hours": "13:00–20:00"
+    },
+    "shop-ader": {
+      "name": "ADER ERROR Seomyeon Space (아더 서면 스페이스)",
+      "highlight": "Avant-Garde Flagship That Feels Like a Modern Art Museum",
+      "desc": "Korea's most talked-about avant-garde designer flagship, filled with sci-fi sculptures and monumental installations — worth stepping into just as a free contemporary art exhibition and photo stop!",
+      "hours": "11:00–21:00"
+    },
+    "shop-object": {
+      "name": "OBJECT Seomyeon (오브젝트 서면점)",
+      "highlight": "Korea's Beloved Multi-Brand Design & Stationery Store",
+      "desc": "Impossible to leave empty-handed! Packs dozens of Korean indie creators' stationery, tote bags, home fragrances, phone cases, and quirky trinkets — zero-miss souvenir hunting.",
+      "hours": "12:00–21:00"
+    },
+    "shop-madefrom": {
+      "name": "Made From (메이드프롬)",
+      "highlight": "3-Min Walk from Day 3 Eonyang Bulgogi!",
+      "desc": "Tasteful vintage lifestyle boutique inside a renovated red-brick house selling tableware, lamps, textiles, and postcards — tucked in an alley right beside Day 3 dinner at Eonyang Bulgogi Busanjip.",
+      "hours": "12:00–19:00 (check local notice)"
+    },
+    "shop-bunhongine": {
+      "name": "Bunhongine (분홍이네) Gwangalli Gift Shop",
+      "highlight": "Gwangalli's Most Popular Cute Character & Gift Boutique",
+      "desc": "Gwangalli's signature kawaii/character select shop packed with bag charms, plushies, pouches, and indie stickers — perfect along Day 3's beachside alley stroll before sunset at Millac The Market.",
+      "hours": "12:00–20:00"
+    },
+    "shop-littleplanet": {
+      "name": "Little Planet (리틀플래닛) Custom Embroidered Luggage Tags",
+      "highlight": "Must-Buy Custom Busan Souvenir (Right Next to EGG DROP!)",
+      "desc": "Pick your strap color, icons, and English name for on-the-spot embroidered luggage tags — located right behind Lotte Seomyeon on the exact same alley (`12 Bujeon-ro 66beon-gil`) as Day 3's EGG DROP!",
+      "hours": "11:00–20:00"
+    },
+    "shop-madeby": {
+      "name": "MADE BY Jeonpo (메이드바이 서면)",
+      "highlight": "Korean Illustrator Stickers & Journaling Heaven",
+      "desc": "A Jeonpo staple overflowing with Korean illustrator stickers, postcards, journaling supplies, and cute room decor — right within walking distance of OBJECT.",
+      "hours": "12:00–21:00"
+    },
+    "shop-daiso-nampo": {
+      "name": "Daiso Nampo-dong Flagship (& Seomyeon Branch)",
+      "highlight": "Multi-Story Standalone Daiso | Budget K-Beauty & Travel Finds",
+      "desc": "Korea-exclusive budget makeup, character collabs, and bargain daily goods (Seomyeon Daiso is at `703 Jungang-daero`, diagonally across from Olive Young Seomyeon Town!).",
+      "hours": "10:00–22:00"
+    },
+    "rec-83haechi": {
+      "name": "83 Haechi (83해치) Seomyeon Tableside-Grilled BBQ",
+      "highlight": "Guide Kim's Top Pick | Viral Seomyeon BBQ (CatchTable Remote Queue)",
+      "desc": "A Seomyeon BBQ powerhouse even locals line up for! Expert staff grilling and addictive pickled shredded radish banchan. Supports CatchTable remote queue (2+ diners; arrive within 5 min of call) — join the queue while shopping in Seomyeon.",
+      "hours": "16:00–00:30 (Seomyeon Stn. Exit 8 | CatchTable Remote Queue)",
+      "bookingLabel": "🎫 CatchTable Remote Waitlist ↗"
+    },
+    "rec-matchandeul": {
+      "name": "Matchandeul Wang Sogeum Gui Seomyeon (맛찬들왕소금구이 서면)",
+      "highlight": "3.5cm Ultra-Thick Aged Pork Belly + Pro Tableside Grill",
+      "desc": "Busan's most consistently awesome pork BBQ! Ultra-thick aged samgyeopsal paired with grilled fermented shrimp sauce, expertly grilled by staff from start to finish.",
+      "hours": "11:30–23:00"
+    },
+    "rec-gijang-noodle": {
+      "name": "Gijang Son Kalguksu (기장손칼국수)",
+      "highlight": "Legendary Budget Hand-Cut Noodles in Seomyeon Market",
+      "desc": "Unbelievably cheap and deeply comforting! Freshly hand-kneaded, hand-cut chewy noodles in a clean anchovy broth, plus a garlicky spicy bibim noodle beloved by travelers.",
+      "hours": "09:00–20:30"
+    },
+    "rec-yonggung-noodle": {
+      "name": "Yonggung Seafood Kalguksu (용궁해물칼국수)",
+      "highlight": "Right Next to Yonggungsa Temple | Loaded Shellfish & Octopus Noodles",
+      "desc": "Steps from Day 2's Haedong Yonggungsa Temple! Nothing beats a steaming bowl packed with mussels, clams, and whole octopus after braving the winter sea breeze.",
+      "hours": "10:00–20:00"
+    },
+    "rec-gijang-kkeutjip": {
+      "name": "Gijang Kkeutjip Abalone Porridge (기장끝집)",
+      "highlight": "Gijang Local Family Favorite | Rich Abalone Porridge & Seafood Spread",
+      "desc": "Another standout Day 2 Gijang lunch backup: creamy, umami-packed abalone porridge served with a full table of banchan, seafood pancake, and boiled pork.",
+      "hours": "10:00–21:00"
+    },
+    "rec-pungcheonman": {
+      "name": "Pungcheonman Freshwater Eel Haeundae Main (풍천만민물장어)",
+      "highlight": "5–8 Min Walk from Mipo Stn. | Fri Lunch Eel Set for 2: ₩59,000 (CatchTable)",
+      "desc": "Most convenient sit-down lunch backup right after stepping off the Day 3 Sky Capsule at Mipo Station! Serves HACCP-certified Korean freshwater eel grilled tableside over low-smoke coffee-wood charcoal, with an in-house hydroponic smart-farm wrap veggie bar. Friday weekdays until 14:30 feature a huge-value \"2-Person Grilled Eel Lunch Set\" for ₩59,000 (with pot rice + soybean or eel soup). Book online via CatchTable Global (no Korean phone needed; book 1+ day ahead; call +82-10-4239-9293 for same-day/private rooms), or walk in — 110+ seats usually have weekday lunch openings.",
+      "hours": "Weekdays 11:00–15:00, 17:00–22:00 (break 15:00–17:00) / Weekends 11:00–22:00 | L.O. 21:00",
+      "bookingLabel": "📅 Book on CatchTable ↗"
+    },
+    "rec-noran": {
+      "name": "Noran Mahura Grilled Scallops (노란마후라)",
+      "highlight": "Cheongsapo Locals' Great-Value Oceanfront Grilled Scallops",
+      "desc": "Right along the Day 3 Cheongsapo seawall near Cheongsapo Station! A local favorite over touristy spots — plump grilled scallops with ocean views and soju.",
+      "hours": "11:30–23:00"
+    },
+    "rec-anmok": {
+      "name": "Anmok Pork Soup Main Branch (안목 본점)",
+      "highlight": "Michelin Bib Gourmand | Clear-Broth Black Pork Gukbap (CatchTable)",
+      "desc": "Foodies' secret spot for clear-broth Grade 1+ black pork soup rice in a spotless dining room, just a 5-min walk from Day 3 dinner at Eonyang Bulgogi! Supports CatchTable online waitlist.",
+      "hours": "11:00–21:00 (Open daily | CatchTable Waitlist)",
+      "bookingLabel": "🎫 CatchTable Online Waitlist ↗"
+    },
+    "rec-chopilsal": {
+      "name": "Chopilsal Grilled Pork Skin Gwangalli (초필살돼지구이 광안직영점)",
+      "highlight": "Busan's Crispy Pork Skin King | CatchTable Queue + 22:00/23:00 Priority Booking",
+      "desc": "Pressed under heavy cast-iron weights until cracker-crisp with zero greasiness, dipped in roasted soybean powder — an incredible Day 3 Gwangalli dinner backup or round-two supper. Supports CatchTable waitlist (3-min arrival window) and weekday 22:00/23:00 priority reservations.",
+      "hours": "Opens 17:00 (CatchTable Waitlist / Weekday Late Priority Booking)",
+      "bookingLabel": "🎫 CatchTable Queue / 22:00 Booking ↗"
+    },
+    "rec-subyeon": {
+      "name": "Subyeon Choego Dwaeji Gukbap Gwangalli (수변최고돼지국밥 광안점)",
+      "highlight": "Open 24 Hours | Creamy Pork Jowl Soup Rice (CatchTable Remote Queue)",
+      "desc": "Widely ranked top-3 gukbap in Gwangalli! Signature hangjeongsal (pork jowl) adds snappy, tender richness to milky broth. The Gwangalli branch supports CatchTable remote queuing (opens once 2+ parties wait; 3-min check-in window), while the Millak main branch near Millac The Market is walk-in queue.",
+      "hours": "Open 24 hours (CatchTable Remote Waitlist)",
+      "bookingLabel": "🎫 CatchTable Remote Waitlist ↗"
+    },
+    "rec-geoin": {
+      "name": "Geoin Tongdak Fried Chicken (거인통닭) Bupyeong Market",
+      "highlight": "Busan Big 3 Fried Chicken | Cauldron-Fried Curry-Spiced Crunch",
+      "desc": "Right inside Day 4's Bupyeong Kkangtong Market! Massive portions (one order eats like two) that stay crackling crisp even when cooled — easily beats chain fried chicken.",
+      "hours": "11:30–21:00 (Closed Sundays)"
+    },
+    "rec-daejeong": {
+      "name": "Daejeong Yanggopchang (대정양곱창) Bupyeong Market",
+      "highlight": "Nampo Locals' Top Pick Spicy Beef Tripe (Add Udon & Fried Rice!)",
+      "desc": "A local gem far better than smoky tourist alleys! Irresistibly savory-spicy stir-fried beef intestines — finish with udon noodles and fried rice (great Day 4 Nampo dinner backup).",
+      "hours": "12:00–22:00"
+    },
+    "rec-strut": {
+      "name": "Strut Coffee (스트럿커피)",
+      "highlight": "2025 World's 100 Best Coffee Shops! Must-Try SOE Espresso + Egg Tart",
+      "desc": "The #1 coffee stop on Day 5's Jeonpo Cafe Street! Aromatic single-origin espresso paired with freshly baked, shatteringly flaky egg tarts.",
+      "hours": "09:00–18:00"
+    },
+    "rec-heewa": {
+      "name": "Heewa Bakery (희와제과) Jeonpo Cult Bakery",
+      "highlight": "Busan's #1 Red Bean Mochi Bun & Thick Cream-Cheese Garlic Bread",
+      "desc": "Jeonpo's most queued-for cult bakery (mostly takeout). Freshly baked red bean mochi buns and loaded cream-cheese garlic bread are well worth grabbing for the road or to bring home!",
+      "hours": "07:00–18:00 (Closes early when sold out)"
+    },
+    "rec-goof": {
+      "name": "Goof (구프) Retro Vinyl Cafe",
+      "highlight": "Soul of Jeonpo Cafe Street | Vinyl Records + House Caramel Pudding",
+      "desc": "Photogenic retro American-streetwear vinyl cafe spinning great records — lattes and jiggly house-made caramel pudding are must-orders.",
+      "hours": "11:00–22:00"
+    },
+    "rec-offcourse": {
+      "name": "Offcourse Roastery (오프커스 베이커리 카페)",
+      "highlight": "5-Story Resort-Style Bakery Cafe with Indoor Pool Courtyard",
+      "desc": "Massive 5-story resort-vibe bakery cafe in Seomyeon featuring a bright blue courtyard pool installation, dozens of pastries, and plenty of seating.",
+      "hours": "10:00–22:00"
+    },
+    "rec-edge993": {
+      "name": "Edge 993 (엣지993) Mipo Rail & Ocean-View Cafe",
+      "highlight": "Right Next to Day 3 Mipo Station! Rooftop Beach + Capsule Views",
+      "desc": "Steps from Day 3's Sky Capsule Mipo disembarkation point! The rooftop frames panoramic Haeundae Beach views with colorful Sky Capsules gliding right underneath.",
+      "hours": "11:00–21:00"
+    },
+    "rec-chaseonchaek": {
+      "name": "Chaseonchaek Gwangan Main (차선책)",
+      "highlight": "Prime Gwangan Bridge Window View | Gluten-Free Black Sesame & Mugwort Cake",
+      "desc": "Directly facing Gwangan Bridge, specializing in low-sugar gluten-free rice cakes — the black sesame and mugwort rice-cake desserts keep locals coming back.",
+      "hours": "11:00–22:00"
+    },
+    "rec-el1652": {
+      "name": "EL 16.52 Songdo 7-Story Oceanfront Cafe",
+      "highlight": "Award-Winning Songdo Architecture Cafe | Rooftop Bubble Domes",
+      "desc": "Right by Day 4's Songdo Bay! Seven stories with towering arched windows facing the ocean and cable cars, crowned by dreamy transparent bubble-dome seats on the rooftop.",
+      "hours": "10:00–22:00"
+    },
+    "rec-peaksquare": {
+      "name": "Peak Square (피크스퀘어) Gijang Cliffside Cafe",
+      "highlight": "Red-Brick Cliff Picture-Frame Ocean View | Less Crowded Waveon Alt",
+      "desc": "A top coffee break option in Gijang on Day 2 — striking red-brick cliffside architecture with massive picture-frame ocean windows, fewer crowds than Waveon, and great coffee.",
+      "hours": "10:00–21:00"
+    },
+    "util-mb-airport": {
+      "name": "Money Box Gimhae Airport (머니박스 김해공항점)",
+      "highlight": "Light Rail Stn. 1F | Far Better Rate Than Terminal (Save NT$1,200 per NT$10k!)",
+      "desc": "Don't exchange cash inside the International Terminal! Walk to the adjacent Light Rail Station 1F Money Box for much better rates (if closed after our 20:00 arrival, head straight to Seomyeon to exchange).",
+      "hours": "Subject to Light Rail Station store hours"
+    },
+    "util-mb-seomyeon": {
+      "name": "Money Box Seomyeon (머니박스 서면점 24H Exchange Kiosk)",
+      "highlight": "Open 24 Hours! Exchange KRW Even After Late 21:35 Arrival",
+      "desc": "24/7 automated kiosk supporting TWD and major foreign banknotes — ideal right after Day 1's late arrival or anytime you need extra cash for street markets.",
+      "hours": "24 hours (automated exchange kiosk)"
+    },
+    "util-nampo-exchange": {
+      "name": "Nampo-dong Youngjin Exchange (영진환전소) & Woori Exchange",
+      "highlight": "Top High-Rate Exchange Booths in Nampo-dong",
+      "desc": "Need extra cash while exploring Bupyeong Market and Gwangbok-ro on Day 4? Youngjin (영진환전소), Woori (우리환전소), and Money Box Nampo Main near Nampo Station all offer strong rates.",
+      "hours": "09:00–21:00"
+    }
+  }
+};

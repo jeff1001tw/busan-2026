@@ -23,12 +23,16 @@
 
 ```text
 .
-├── index.html               # 極簡語意 HTML 骨架（分頁與天數由 JS 動態生成）
+├── index.html               # 極簡語意 HTML 骨架（語言切換、分頁與天數皆由 JS 動態生成）
 ├── styles.css               # 響應式設計系統（支援 light-dark() 系統深淺色）
 ├── data/
-│   └── trip.js              # ★ 唯一旅程資料檔（未來去新國家只需替換這支檔）
+│   ├── trip.js              # ★ 單一資料來源（結構、ID、時間、地址、導航／訂位連結與預設文案）
+│   └── locales/
+│       ├── en.js            # 英文純文字翻譯覆蓋層（自動合併回 trip.js，缺字自動回退）
+│       └── ko.js            # 韓文純文字翻譯覆蓋層（未來去東京可替換為 ja.js）
 ├── js/
 │   ├── app.js               # 可重用 UI 引擎（渲染行程、行前檢核、導航與同步視窗）
+│   ├── i18n.js              # 可重用多語系引擎（介面字典 + Locale Overlay 合併與自動回退）
 │   ├── sync.js              # 離線優先同步引擎（localStorage + Firestore 即時監聽）
 │   └── firebase-config.js   # Firebase Web 前端公開識別設定（不含私鑰與房間碼）
 ├── firebase.json            # Firebase CLI 設定（Firestore + Anonymous Auth）
@@ -70,14 +74,18 @@ trips/{roomId}                           # 禁止一切讀寫（防止列舉房�
 你完全不需要改寫 `index.html`、`styles.css`、`js/app.js` 或 `js/sync.js`，只需：
 
 1. **複製／Fork 本專案**並改名為新 Repo（例如 `tokyo-2027`）。
-2. **只修改 `data/trip.js`**：
+2. **修改單一資料來源 `data/trip.js`**：
    - 更新 `TRIP_META`：
      - `storagePrefix`：改為新行程前綴（如 `"tokyo2027"`），避免與舊行程快取衝突。
+     - `i18n`：設定該趟旅程想顯示的語言清單（例如東京行程改為 `zh`、`en`、`ja`；若僅保留單一語系，頁首切換器會自動隱藏）。
      - `departDate` / `returnDate`：改為新旅程日期（倒數與當日自動切頁會自動跟著算）。
      - `mapProviders`：非韓國行程把 `naver: false`、`kakao: false` 即可自動隱藏韓系地圖按鈕。
-   - 替換 `OVERVIEW_DATA`、`WEATHER_DATA`、`PLACES`、`DAYS`（支援任意天數，分頁自動生成）、`PREP_GROUPS`。
-3. **沿用同一個 Firebase 專案**：不需要重開 Firebase！新旅程開一個新的 `#room=<UUID>` 就會自動與舊旅程完全隔離。
-4. 推上 GitHub 並開啟新 Repo 的 GitHub Pages 即可上線。
+   - 替換 `OVERVIEW_DATA`、`WEATHER_DATA`、`PLACES`、`DAYS`（支援任意天數，分頁自動生成）、`PREP_GROUPS`、`SHOPPING_GUIDE`。
+3. **新增／更新純翻譯檔 `data/locales/<lang>.js`（可選）**：
+   - 僅需填寫翻譯文字（依 ID 對應），**不必重複寫網址、時間、地址或 `gmaps`／`bookingUrl`**；日後在 `data/trip.js` 新增景點或修改時間時，所有語言自動生效，漏翻欄位也會安全回退至預設語言。
+   - 若新增未內建的介面語系（如日文 `ja`），只需在 `js/i18n.js` 的 `UI_STRINGS` 補一組通用介面字典即可跨所有旅程重複使用。
+4. **沿用同一個 Firebase 專案**：不需要重開 Firebase！新旅程開一個新的 `#room=<UUID>` 就會自動與舊旅程完全隔離。
+5. 推上 GitHub 並開啟新 Repo 的 GitHub Pages 即可上線。
 
 ---
 
