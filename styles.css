@@ -138,7 +138,8 @@ body {
   margin: 0;
   font-family:
     -apple-system, BlinkMacSystemFont, "SF Pro Text", "Noto Sans TC",
-    "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    "PingFang TC", "Microsoft JhengHei", "Apple SD Gothic Neo", "Noto Sans KR",
+    "Malgun Gothic", system-ui, sans-serif;
   background-color: var(--bg);
   color: var(--text);
   line-height: 1.55;
@@ -160,12 +161,54 @@ button {
 .hero {
   background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 58%, #0284c7 100%);
   color: #f8fafc;
-  padding: calc(16px + env(safe-area-inset-top)) 16px 16px;
+  padding: calc(14px + env(safe-area-inset-top)) 16px 16px;
 }
 
 .hero-inner {
   max-width: 720px;
   margin: 0 auto;
+}
+
+.hero-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(15, 23, 42, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+.lang-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.88);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: #0c4a6e;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.22);
+}
+
+.lang-btn:active {
+  transform: scale(0.96);
 }
 
 .hero-top {

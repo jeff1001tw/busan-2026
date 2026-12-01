@@ -1,39 +1,83 @@
-import {
-  TRIP_META,
-  OVERVIEW_DATA,
-  WEATHER_DATA,
-  PLACES,
-  DAYS,
-  PREP_GROUPS,
-  SHOPPING_GUIDE,
-} from "../data/trip.js?v=20261201b";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261201b";
+import * as TRIP_ZH from "../data/trip.js?v=20261201c";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261201c";
+import { SUPPORTED_LANGS, UI_STRINGS } from "./i18n.js?v=20261201c";
 
-const STORAGE_TAB_KEY = `${TRIP_META.storagePrefix}_tab_v1`;
-const OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
-const OWNER_CYCLE = TRIP_META.owners.map((o) => o.id);
-const SHOP_MAP = Object.fromEntries(SHOPPING_GUIDE.map((s) => [s.id, s]));
+const ASSET_VERSION = "20261201c";
+const STORAGE_PREFIX = TRIP_ZH.TRIP_META.storagePrefix;
+const STORAGE_TAB_KEY = `${STORAGE_PREFIX}_tab_v1`;
+const STORAGE_LANG_KEY = `${STORAGE_PREFIX}_lang_v1`;
+const VALID_LANGS = new Set(SUPPORTED_LANGS.map((l) => l.id));
+
+const DATA_CACHE = { zh: TRIP_ZH };
+
+let currentLang = "zh";
+let langSwitchToken = 0;
+
+let TRIP_META = TRIP_ZH.TRIP_META;
+let OVERVIEW_DATA = TRIP_ZH.OVERVIEW_DATA;
+let WEATHER_DATA = TRIP_ZH.WEATHER_DATA;
+let PLACES = TRIP_ZH.PLACES;
+let DAYS = TRIP_ZH.DAYS;
+let PREP_GROUPS = TRIP_ZH.PREP_GROUPS;
+let SHOPPING_GUIDE = TRIP_ZH.SHOPPING_GUIDE;
+let OWNER_MAP = {};
+let OWNER_CYCLE = [];
+let SHOP_MAP = {};
+
+function applyTripData(mod) {
+  TRIP_META = mod.TRIP_META;
+  OVERVIEW_DATA = mod.OVERVIEW_DATA;
+  WEATHER_DATA = mod.WEATHER_DATA;
+  PLACES = mod.PLACES;
+  DAYS = mod.DAYS;
+  PREP_GROUPS = mod.PREP_GROUPS;
+  SHOPPING_GUIDE = mod.SHOPPING_GUIDE;
+  OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
+  OWNER_CYCLE = TRIP_META.owners.map((o) => o.id);
+  SHOP_MAP = Object.fromEntries(SHOPPING_GUIDE.map((s) => [s.id, s]));
+}
+applyTripData(TRIP_ZH);
+
+function t() {
+  return UI_STRINGS[currentLang] || UI_STRINGS.zh;
+}
+
+async function loadTripData(lang) {
+  if (DATA_CACHE[lang]) return DATA_CACHE[lang];
+  if (lang === "en") {
+    const mod = await import(`../data/trip-en.js?v=${ASSET_VERSION}`);
+    DATA_CACHE.en = mod;
+    return mod;
+  }
+  if (lang === "ko") {
+    const mod = await import(`../data/trip-ko.js?v=${ASSET_VERSION}`);
+    DATA_CACHE.ko = mod;
+    return mod;
+  }
+  return DATA_CACHE.zh;
+}
 
 let doneMap = {};
 let customPrepItems = [];
 let currentRoomId = null;
 let currentSyncStatus = {
   state: "local",
-  label: "📱 本機模式",
-  detail: "資料目前僅儲存在這支手機。",
+  label: UI_STRINGS.zh.syncStatus.local.label,
+  detail: UI_STRINGS.zh.syncStatus.local.detail,
 };
 
+let activeTab = null;
 let prepFilterMode = "all"; // all | todo | priority
 let customOwnerFilter = "all"; // all | both | me | partner
 let newCustomOwner = "both";
 const prepOpenGroups = new Set(
   PREP_GROUPS.filter((g) => g.defaultOpen).map((g) => g.id),
 );
-let shopCategoryFilter = "全部";
-let shopDayFilter = "全區";
-let currentDirFilter = TRIP_META.directoryFilters[0] || "全部";
+let shopCategoryFilter = "0"; // "0".."N" index into TRIP_META.shopCategories | "saved"
+let shopDayFilterIdx = 0;
+let dirFilterIdx = 0;
 let currentDirQuery = "";
-let activePlace = null;
+let activePlaceId = null;
 
 function escapeHtml(str) {
   return String(str)
@@ -51,6 +95,11 @@ function badgeClass(type) {
   return "badge badge-food";
 }
 
+function getLocalizedSyncStatus() {
+  const dict = t().syncStatus;
+  return dict[currentSyncStatus.state] || dict.local;
+}
+
 // Toast
 const toastEl = document.getElementById("toast");
 let toastTimer = null;
@@ -63,7 +112,8 @@ function showToast(msg) {
   }, 2400);
 }
 
-async function copyText(text, successMsg = "已複製地址，可直接貼進 Uber！") {
+async function copyText(text, successMsg) {
+  const msg = successMsg || t().toastCopiedAddr;
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(text);
@@ -77,15 +127,55 @@ async function copyText(text, successMsg = "已複製地址，可直接貼進 Ub
       document.execCommand("copy");
       ta.remove();
     }
-    showToast(successMsg);
+    showToast(msg);
   } catch {
-    showToast("請長按文字手動複製");
+    showToast(t().toastCopyFallback);
   }
+}
+
+function applyStaticChrome() {
+  const ui = t();
+  const langMeta =
+    SUPPORTED_LANGS.find((l) => l.id === currentLang) || SUPPORTED_LANGS[0];
+  document.documentElement.lang = langMeta.htmlLang;
+  document.title = TRIP_META.pageTitle;
+
+  const langSwitchEl = document.getElementById("lang-switch");
+  if (langSwitchEl) {
+    langSwitchEl.setAttribute("aria-label", ui.langSwitchAria);
+  }
+  document.querySelectorAll("[data-lang]").forEach((btn) => {
+    const active = btn.dataset.lang === currentLang;
+    btn.setAttribute("aria-pressed", String(active));
+  });
+
+  const syncPill = document.getElementById("sync-pill");
+  if (syncPill) syncPill.setAttribute("aria-label", ui.syncPillAria);
+
+  const navBar = document.getElementById("nav-bar");
+  if (navBar) navBar.setAttribute("aria-label", ui.navAria);
+
+  const navAddrLabel = document.getElementById("nav-dialog-addr-label");
+  if (navAddrLabel) navAddrLabel.textContent = ui.navDialogAddrLabel;
+  const navClose = document.getElementById("nav-dialog-close");
+  if (navClose) navClose.setAttribute("aria-label", ui.navDialogCloseAria);
+  const navGmapsEl = document.getElementById("nav-gmaps");
+  if (navGmapsEl) navGmapsEl.textContent = ui.navDialogGmaps;
+  const navCopyEl = document.getElementById("nav-copy");
+  if (navCopyEl) navCopyEl.textContent = ui.navDialogCopy;
+  const navUberEl = document.getElementById("nav-uber");
+  if (navUberEl) navUberEl.textContent = ui.navDialogUber;
+
+  const syncDialogTitle = document.getElementById("sync-dialog-title");
+  if (syncDialogTitle) syncDialogTitle.textContent = ui.syncDialogTitle;
+  const syncClose = document.getElementById("sync-dialog-close");
+  if (syncClose) syncClose.setAttribute("aria-label", ui.syncDialogCloseAria);
 }
 
 // Build static shell dynamically from TRIP_META & DAYS (100% reusable across trips)
 function buildAppShell() {
-  document.title = TRIP_META.pageTitle;
+  const ui = t();
+  applyStaticChrome();
   document.getElementById("hero-title").textContent = TRIP_META.title;
   document.getElementById("hero-sub").textContent = TRIP_META.subtitle;
 
@@ -108,35 +198,35 @@ function buildAppShell() {
   const mainEl = document.getElementById("main-panels");
 
   const tabDefs = [
-    { id: "overview", label: "總覽", sub: "航班＆車資" },
+    { id: "overview", label: ui.tabOverview, sub: ui.tabOverviewSub },
     { id: "prep", label: TRIP_META.prepTabLabel, sub: TRIP_META.prepTabSub },
     ...DAYS.map((d) => ({ id: d.id, label: d.tabLabel, sub: d.tabSub })),
     ...(SHOPPING_GUIDE.length
       ? [
           {
             id: "shop",
-            label: TRIP_META.shopTabLabel || "逛街",
-            sub: TRIP_META.shopTabSub || "選品＆品牌",
+            label: TRIP_META.shopTabLabel || "Shop",
+            sub: TRIP_META.shopTabSub || "",
           },
         ]
       : []),
-    { id: "directory", label: "總表", sub: "全部地圖" },
+    { id: "directory", label: ui.tabDirectory, sub: ui.tabDirectorySub },
   ];
 
   tabsEl.innerHTML = tabDefs
     .map(
-      (t) => `
+      (tab) => `
       <button
         type="button"
         class="tab-btn"
         role="tab"
-        id="tab-${t.id}"
-        aria-controls="panel-${t.id}"
+        id="tab-${tab.id}"
+        aria-controls="panel-${tab.id}"
         aria-selected="false"
-        data-tab="${t.id}"
+        data-tab="${tab.id}"
       >
-        <span>${escapeHtml(t.label)}</span>
-        <span class="tab-sub">${escapeHtml(t.sub)}</span>
+        <span>${escapeHtml(tab.label)}</span>
+        <span class="tab-sub">${escapeHtml(tab.sub)}</span>
       </button>
     `,
     )
@@ -144,12 +234,12 @@ function buildAppShell() {
 
   mainEl.innerHTML = tabDefs
     .map(
-      (t) => `
+      (tab) => `
       <section
-        id="panel-${t.id}"
+        id="panel-${tab.id}"
         class="view-panel"
         role="tabpanel"
-        aria-labelledby="tab-${t.id}"
+        aria-labelledby="tab-${tab.id}"
         hidden
       ></section>
     `,
@@ -160,13 +250,15 @@ function buildAppShell() {
 function renderSyncPill() {
   const pill = document.getElementById("sync-pill");
   if (!pill) return;
-  pill.textContent = currentSyncStatus.label;
+  const status = getLocalizedSyncStatus();
+  pill.textContent = status.label;
   pill.classList.toggle("is-synced", currentSyncStatus.state === "synced");
   pill.classList.toggle("is-offline", currentSyncStatus.state === "offline");
 }
 
 function renderPlaceButtons(placeIds) {
   if (!placeIds || placeIds.length === 0) return "";
+  const ui = t();
   const multi = placeIds.length > 1;
   return `
     <div class="place-actions">
@@ -184,14 +276,14 @@ function renderPlaceButtons(placeIds) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  🗺️ Google Maps 導航
+                  ${escapeHtml(ui.btnGmapsNav)}
                 </a>
                 <button
                   type="button"
                   class="btn"
                   data-nav-place="${p.id}"
                 >
-                  更多 / 地址
+                  ${escapeHtml(ui.btnMoreAddr)}
                 </button>
               </div>
               ${
@@ -202,7 +294,7 @@ function renderPlaceButtons(placeIds) {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      ${escapeHtml(p.bookingLabel || "📅 線上訂位 ↗")}
+                      ${escapeHtml(p.bookingLabel || ui.btnBookDefault)}
                     </a>`
                   : ""
               }
@@ -217,6 +309,7 @@ function renderPlaceButtons(placeIds) {
 function renderDay(day) {
   const panel = document.getElementById(`panel-${day.id}`);
   if (!panel) return;
+  const ui = t();
   const total = day.stops.length;
   const doneCount = day.stops.filter((s) => doneMap[s.id]).length;
   const pct = total ? Math.round((doneCount / total) * 100) : 0;
@@ -225,7 +318,7 @@ function renderDay(day) {
     <div class="day-header">
       <div class="day-kicker">
         <span>${escapeHtml(day.kicker)}</span>
-        <span>${doneCount} / ${total} 完成</span>
+        <span>${escapeHtml(ui.doneCount(doneCount, total))}</span>
       </div>
       <h2 class="day-title">${escapeHtml(day.title)}</h2>
       ${
@@ -258,7 +351,7 @@ function renderDay(day) {
                     data-day-id="${day.id}"
                     ${isDone ? "checked" : ""}
                   />
-                  <span>已完成</span>
+                  <span>${escapeHtml(ui.done)}</span>
                 </label>
               </div>
               <h3 class="stop-title">${escapeHtml(stop.title)}</h3>
@@ -297,6 +390,7 @@ function getPrepStats() {
 }
 
 function getCountdownInfo() {
+  const ui = t();
   const now = new Date();
   const todayMidnight = new Date(
     now.getFullYear(),
@@ -315,12 +409,12 @@ function getCountdownInfo() {
     const showUrgent =
       TRIP_META.countdownAlertDays && diffDays <= TRIP_META.countdownAlertDays;
     return {
-      label: `距離出發還有 ${diffDays} 天`,
+      label: ui.countdownDays(diffDays),
       alert: showUrgent ? TRIP_META.countdownAlertText : "",
     };
   }
   if (todayMidnight <= returnDate) {
-    return { label: "✈️ 旅程進行中", alert: "" };
+    return { label: ui.countdownActive, alert: "" };
   }
   return { label: TRIP_META.title, alert: "" };
 }
@@ -328,6 +422,7 @@ function getCountdownInfo() {
 function renderPrep() {
   const panel = document.getElementById("panel-prep");
   if (!panel) return;
+  const ui = t();
   const stats = getPrepStats();
   const countdown = getCountdownInfo();
 
@@ -349,7 +444,7 @@ function renderPrep() {
           <span class="prep-summary-text">${escapeHtml(group.title)}</span>
           <span class="prep-group-meta">
             <span class="prep-timing">${escapeHtml(group.timing)}</span>
-            <span class="prep-count ${allDone ? "all-done" : ""}">${allDone ? "✓ 完成" : `${groupDone}/${groupTotal}`}</span>
+            <span class="prep-count ${allDone ? "all-done" : ""}">${allDone ? escapeHtml(ui.prepAllDone) : `${groupDone}/${groupTotal}`}</span>
           </span>
         </summary>
         <div class="accordion-body">
@@ -378,7 +473,7 @@ function renderPrep() {
                                 .map((act) =>
                                   act.type === "link"
                                     ? `<a class="mini-btn ${act.primary ? "primary" : ""}" href="${act.href}" target="_blank" rel="noopener noreferrer">${escapeHtml(act.label)}</a>`
-                                    : `<button type="button" class="mini-btn" data-copy-text="${escapeHtml(act.value)}" data-copy-toast="${escapeHtml(act.toast || "已複製！")}">${escapeHtml(act.label)}</button>`,
+                                    : `<button type="button" class="mini-btn" data-copy-text="${escapeHtml(act.value)}" data-copy-toast="${escapeHtml(act.toast || ui.toastCopiedDefault)}">${escapeHtml(act.label)}</button>`,
                                 )
                                 .join("")}
                             </div>`
@@ -405,14 +500,13 @@ function renderPrep() {
 
   // Preserve custom input draft if user was typing while partner synced an item!
   const prevDraft = document.getElementById("custom-prep-input")?.value || "";
-  const wasFocused =
-    document.activeElement?.id === "custom-prep-input";
+  const wasFocused = document.activeElement?.id === "custom-prep-input";
 
   panel.innerHTML = `
     <div class="day-header">
       <div class="day-kicker">
         <span>${escapeHtml(countdown.label)}</span>
-        <span>${stats.done} / ${stats.total} 完成（${stats.pct}%）</span>
+        <span>${escapeHtml(ui.doneCountPct(stats.done, stats.total, stats.pct))}</span>
       </div>
       <h2 class="day-title">${escapeHtml(TRIP_META.prepPageTitle)}</h2>
       <div class="day-meta-row">
@@ -443,8 +537,8 @@ function renderPrep() {
       <ul class="weather-tips">
         ${WEATHER_DATA.tips
           .map(
-            (t) =>
-              `<li><strong>${escapeHtml(t.strong)}</strong>：${escapeHtml(t.text)}</li>`,
+            (tip) =>
+              `<li><strong>${escapeHtml(tip.strong)}</strong>${ui.colon}${escapeHtml(tip.text)}</li>`,
           )
           .join("")}
       </ul>
@@ -460,42 +554,39 @@ function renderPrep() {
     </article>
 
     <div class="prep-toolbar">
-      <div class="filter-chips" role="group" aria-label="篩選檢核項目">
+      <div class="filter-chips" role="group" aria-label="${escapeHtml(ui.prepFilterAria)}">
         <button type="button" class="filter-chip" data-prep-filter="all" aria-pressed="${prepFilterMode === "all"}">
-          全部（${stats.total}）
+          ${escapeHtml(ui.prepFilterAll(stats.total))}
         </button>
         <button type="button" class="filter-chip" data-prep-filter="todo" aria-pressed="${prepFilterMode === "todo"}">
-          未完成（${stats.total - stats.done}）
+          ${escapeHtml(ui.prepFilterTodo(stats.total - stats.done))}
         </button>
         <button type="button" class="filter-chip" data-prep-filter="priority" aria-pressed="${prepFilterMode === "priority"}">
-          ★ 必辦／嚴查
+          ${escapeHtml(ui.prepFilterPriority)}
         </button>
       </div>
     </div>
 
-    <section class="accordion" aria-label="行前準備分類清單">
-      ${
-        groupsHtml ||
-        `<div class="empty-state">🎉 這個篩選條件下的項目都已經完成！</div>`
-      }
+    <section class="accordion" aria-label="${escapeHtml(ui.prepListAria)}">
+      ${groupsHtml || `<div class="empty-state">${escapeHtml(ui.prepEmpty)}</div>`}
     </section>
 
     <article class="card" style="margin-top: 12px">
-      <h2>📝 雙人自訂補充清單</h2>
+      <h2>${escapeHtml(ui.customCardTitle)}</h2>
       <p class="stop-desc" style="margin-bottom: 10px">
-        點右側負責人標籤可快速切換「共用 / 我 / 旅伴」避免重複攜帶。${currentRoomId ? "已即時同步至雲端共編房間。" : "開啟右上角共編即可與旅伴即時同步。"}
+        ${escapeHtml(currentRoomId ? ui.customCardDescSynced : ui.customCardDescLocal)}
       </p>
 
-      <div class="filter-chips" role="group" aria-label="依負責人篩選自訂清單" style="margin-bottom: 10px">
+      <div class="filter-chips" role="group" aria-label="${escapeHtml(ui.customOwnerFilterAria)}" style="margin-bottom: 10px">
         <button type="button" class="filter-chip" data-owner-filter="all" aria-pressed="${customOwnerFilter === "all"}">
-          全部（${customPrepItems.length}）
+          ${escapeHtml(ui.customOwnerAll(customPrepItems.length))}
         </button>
         ${TRIP_META.owners
           .map((o) => {
             const count = customPrepItems.filter((i) => i.owner === o.id).length;
             return `
               <button type="button" class="filter-chip" data-owner-filter="${o.id}" aria-pressed="${customOwnerFilter === o.id}">
-                ${escapeHtml(o.label)}（${count}）
+                ${escapeHtml(ui.customOwnerOption(o.label, count))}
               </button>
             `;
           })
@@ -524,8 +615,8 @@ function renderPrep() {
                           type="button"
                           class="owner-pill ${ownerMeta.className}"
                           data-cycle-owner="${item.id}"
-                          title="點擊切換負責人"
-                          aria-label="負責人：${escapeHtml(ownerMeta.label)}，點擊切換"
+                          title="${escapeHtml(ui.customCycleTitle)}"
+                          aria-label="${escapeHtml(ui.customCycleAria(ownerMeta.label))}"
                         >
                           ${escapeHtml(ownerMeta.label)}
                         </button>
@@ -533,7 +624,7 @@ function renderPrep() {
                           type="button"
                           class="custom-del-btn"
                           data-del-custom="${item.id}"
-                          aria-label="刪除自訂項目"
+                          aria-label="${escapeHtml(ui.customDelAria)}"
                         >
                           ✕
                         </button>
@@ -543,11 +634,11 @@ function renderPrep() {
                 })
                 .join("")}
             </ul>`
-          : `<p class="stop-desc" style="margin-bottom: 10px">${customPrepItems.length === 0 ? "目前還沒有自訂項目，在下方新增一筆試試！" : "此負責人篩選下沒有符合的項目。"}</p>`
+          : `<p class="stop-desc" style="margin-bottom: 10px">${escapeHtml(customPrepItems.length === 0 ? ui.customEmptyNone : ui.customEmptyFilter)}</p>`
       }
 
-      <div class="owner-selector" role="group" aria-label="選擇新增項目的負責人">
-        <span class="owner-selector-label">誰帶：</span>
+      <div class="owner-selector" role="group" aria-label="${escapeHtml(ui.customWhoBringsAria)}">
+        <span class="owner-selector-label">${escapeHtml(ui.customWhoBrings)}</span>
         ${TRIP_META.owners
           .map(
             (o) => `
@@ -569,18 +660,18 @@ function renderPrep() {
           type="text"
           id="custom-prep-input"
           class="search-input"
-          placeholder="新增自訂項目（例：隱形眼鏡、暖暖包 10 片）"
-          aria-label="新增自訂行前項目"
+          placeholder="${escapeHtml(ui.customPlaceholder)}"
+          aria-label="${escapeHtml(ui.customInputAria)}"
           maxlength="100"
           value="${escapeHtml(prevDraft)}"
         />
-        <button type="submit" class="btn btn-primary">＋ 新增</button>
+        <button type="submit" class="btn btn-primary">${escapeHtml(ui.customAddBtn)}</button>
       </form>
     </article>
 
     <div class="reset-row">
       <button type="button" class="reset-btn" id="reset-prep-btn">
-        清除行前清單打勾進度
+        ${escapeHtml(ui.resetPrepBtn)}
       </button>
     </div>
   `;
@@ -597,20 +688,21 @@ function renderPrep() {
 function renderOverview() {
   const panel = document.getElementById("panel-overview");
   if (!panel) return;
+  const ui = t();
   const prepStats = getPrepStats();
   const hotelPlace = PLACES[OVERVIEW_DATA.hotelPlaceId];
 
   panel.innerHTML = `
     <div class="info-grid">
       <article class="card">
-        <h2>✅ 出發前準備進度（雙人共編同步）</h2>
+        <h2>${escapeHtml(ui.overviewPrepTitle)}</h2>
         <p class="stop-desc">
-          含電子入境卡（72hr 黃金期）、2026 行動電源新規、12 月釜山防風穿搭、220V 轉接頭、門票 Pass 與雙人分工自訂清單。
+          ${escapeHtml(ui.overviewPrepDesc)}
         </p>
         <div class="progress-wrap">
           <div class="progress-label">
-            <span>行前檢核完成度</span>
-            <span>${prepStats.done} / ${prepStats.total}（${prepStats.pct}%）</span>
+            <span>${escapeHtml(ui.overviewPrepLabel)}</span>
+            <span>${escapeHtml(ui.doneCountPct(prepStats.done, prepStats.total, prepStats.pct))}</span>
           </div>
           <div class="progress-track">
             <div class="progress-fill" style="width: ${prepStats.pct}%"></div>
@@ -621,12 +713,12 @@ function renderOverview() {
           class="btn btn-primary prep-overview-link"
           data-jump-tab="prep"
         >
-          開啟完整行前檢核清單 ➔
+          ${escapeHtml(ui.overviewPrepBtn)}
         </button>
       </article>
 
       <article class="card">
-        <h2>✈️ 航班與住宿核心資訊</h2>
+        <h2>${escapeHtml(ui.overviewFlightTitle)}</h2>
         <div class="kv-list">
           ${OVERVIEW_DATA.coreInfo
             .map(
@@ -641,12 +733,12 @@ function renderOverview() {
           ${
             hotelPlace
               ? `<div class="kv-item">
-                  <div class="kv-label">四晚連住飯店</div>
+                  <div class="kv-label">${escapeHtml(ui.overviewHotelLabel)}</div>
                   <div class="kv-value">${escapeHtml(OVERVIEW_DATA.hotelTitle)}</div>
                   <div class="stop-hours">${escapeHtml(OVERVIEW_DATA.hotelNote)}</div>
                   <div class="btn-row" style="margin-top: 10px">
-                    <a class="btn btn-primary" href="${hotelPlace.gmaps}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps 導航</a>
-                    <button type="button" class="btn" data-nav-place="${hotelPlace.id}">更多 / 地址</button>
+                    <a class="btn btn-primary" href="${hotelPlace.gmaps}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui.btnGmapsNav)}</a>
+                    <button type="button" class="btn" data-nav-place="${hotelPlace.id}">${escapeHtml(ui.btnMoreAddr)}</button>
                   </div>
                 </div>`
               : ""
@@ -671,7 +763,7 @@ function renderOverview() {
       </article>
     </div>
 
-    <section class="accordion" aria-label="機場入出境、交通策略與導航小抄">
+    <section class="accordion" aria-label="${escapeHtml(ui.overviewAccordionAria)}">
       ${
         OVERVIEW_DATA.airportGuide
           ? `<details open>
@@ -685,9 +777,9 @@ function renderOverview() {
                       type="button"
                       class="mini-btn primary"
                       data-copy-text="${escapeHtml(OVERVIEW_DATA.airportGuide.taxiCardKo)}"
-                      data-copy-toast="已複製韓文上車暗號，可直接傳給司機！"
+                      data-copy-toast="${escapeHtml(ui.airportCopyToast)}"
                     >
-                      📋 複製給司機看
+                      ${escapeHtml(ui.airportCopyBtn)}
                     </button>
                     <a
                       class="mini-btn"
@@ -695,25 +787,25 @@ function renderOverview() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      📖 原攻略圖文版 ↗
+                      ${escapeHtml(ui.airportGuideLink)}
                     </a>
                   </div>
                 </div>
-                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">🛬 抵達金海機場（Day 1 20:00）</p>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(ui.airportArrivalHeading)}</p>
                 <ul style="margin: 0 0 12px; padding-left: 18px">
                   ${OVERVIEW_DATA.airportGuide.arrival
                     .map(
                       (item) =>
-                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>：${escapeHtml(item.text)}</li>`,
+                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>${ui.colon}${escapeHtml(item.text)}</li>`,
                     )
                     .join("")}
                 </ul>
-                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">🛫 離開金海機場（Day 5 18:05 到／20:50 起飛）</p>
+                <p style="margin: 8px 0 6px; font-weight: 800; color: var(--text)">${escapeHtml(ui.airportDepartureHeading)}</p>
                 <ul style="margin: 0; padding-left: 18px">
                   ${OVERVIEW_DATA.airportGuide.departure
                     .map(
                       (item) =>
-                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>：${escapeHtml(item.text)}</li>`,
+                        `<li style="margin-bottom: 4px"><strong>${escapeHtml(item.strong)}</strong>${ui.colon}${escapeHtml(item.text)}</li>`,
                     )
                     .join("")}
                 </ul>
@@ -729,9 +821,9 @@ function renderOverview() {
           <table class="budget-table">
             <thead>
               <tr>
-                <th>天數</th>
-                <th>主要搭乘路段</th>
-                <th>預估車資</th>
+                <th>${escapeHtml(ui.tableDay)}</th>
+                <th>${escapeHtml(ui.tableRoute)}</th>
+                <th>${escapeHtml(ui.tableCost)}</th>
               </tr>
             </thead>
             <tbody>
@@ -759,13 +851,13 @@ function renderOverview() {
         <summary>${escapeHtml(OVERVIEW_DATA.navTipsTitle)}</summary>
         <div class="accordion-body">
           <p style="margin-top: 0">
-            點任一景點的「<strong>更多 / 地址</strong>」即可開啟快速導航選單：
+            ${ui.navTipsLeadHtml}
           </p>
           <ul style="margin: 0; padding-left: 18px">
             ${OVERVIEW_DATA.navTips
               .map(
-                (t) =>
-                  `<li><strong>${escapeHtml(t.strong)}</strong>：${escapeHtml(t.text)}</li>`,
+                (tip) =>
+                  `<li><strong>${escapeHtml(tip.strong)}</strong>${ui.colon}${escapeHtml(tip.text)}</li>`,
               )
               .join("")}
           </ul>
@@ -775,7 +867,7 @@ function renderOverview() {
 
     <div class="reset-row">
       <button type="button" class="reset-btn" id="reset-progress-btn">
-        清除所有行程與檢核打勾進度
+        ${escapeHtml(ui.resetAllBtn)}
       </button>
     </div>
   `;
@@ -784,25 +876,30 @@ function renderOverview() {
 function renderDirectoryShell() {
   const panel = document.getElementById("panel-directory");
   if (!panel) return;
+  const ui = t();
   const totalPlaces = Object.keys(PLACES).length;
+  const filters = TRIP_META.directoryFilters;
+  if (dirFilterIdx >= filters.length) dirFilterIdx = 0;
+
   panel.innerHTML = `
     <div class="search-box">
       <input
         type="search"
         id="dir-search"
         class="search-input"
-        placeholder="搜尋景點、餐廳、韓文或地址（共 ${totalPlaces} 處）..."
-        aria-label="搜尋景點或地址"
+        placeholder="${escapeHtml(ui.dirSearchPlaceholder(totalPlaces))}"
+        aria-label="${escapeHtml(ui.dirSearchAria)}"
+        value="${escapeHtml(currentDirQuery)}"
       />
-      <div class="filter-chips" role="group" aria-label="依天數篩選">
-        ${TRIP_META.directoryFilters
+      <div class="filter-chips" role="group" aria-label="${escapeHtml(ui.dirFilterAria)}">
+        ${filters
           .map(
-            (f) => `
+            (f, idx) => `
           <button
             type="button"
             class="filter-chip"
-            data-dir-filter="${escapeHtml(f)}"
-            aria-pressed="${currentDirFilter === f}"
+            data-dir-filter-idx="${idx}"
+            aria-pressed="${dirFilterIdx === idx}"
           >
             ${escapeHtml(f)}
           </button>
@@ -819,19 +916,22 @@ function renderDirectoryShell() {
 function renderDirectoryList() {
   const listEl = document.getElementById("dir-list");
   if (!listEl) return;
+  const ui = t();
+  const filters = TRIP_META.directoryFilters;
+  const activeFilterLabel = filters[dirFilterIdx] || filters[0];
 
-  document.querySelectorAll("[data-dir-filter]").forEach((btn) => {
+  document.querySelectorAll("[data-dir-filter-idx]").forEach((btn) => {
     btn.setAttribute(
       "aria-pressed",
-      String(btn.dataset.dirFilter === currentDirFilter),
+      String(Number(btn.dataset.dirFilterIdx) === dirFilterIdx),
     );
   });
 
-  const dayNumMatch = currentDirFilter.match(/^Day (\d+)$/);
+  const dayNumMatch = activeFilterLabel.match(/^Day (\d+)$/);
   const list = Object.values(PLACES).filter((p) => {
     const matchDay =
-      currentDirFilter === "全部" ||
-      p.dayTag === currentDirFilter ||
+      dirFilterIdx === 0 ||
+      p.dayTag === activeFilterLabel ||
       (dayNumMatch &&
         p.dayTag.startsWith("Day ") &&
         new RegExp(`\\b${dayNumMatch[1]}\\b`).test(p.dayTag));
@@ -847,7 +947,7 @@ function renderDirectoryList() {
 
   listEl.innerHTML =
     list.length === 0
-      ? `<div class="empty-state">找不到符合「${escapeHtml(currentDirQuery)}」的地點</div>`
+      ? `<div class="empty-state">${escapeHtml(ui.dirEmpty(currentDirQuery))}</div>`
       : list
           .map(
             (p) => `
@@ -865,14 +965,14 @@ function renderDirectoryList() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                🗺️ Google Maps
+                ${escapeHtml(ui.btnGmapsShort)}
               </a>
               <button
                 type="button"
                 class="btn"
                 data-nav-place="${p.id}"
               >
-                更多導航 / 複製
+                ${escapeHtml(ui.btnMoreCopy)}
               </button>
               ${
                 p.bookingUrl
@@ -882,7 +982,7 @@ function renderDirectoryList() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      ${escapeHtml(p.bookingLabel || "📅 線上訂位 ↗")}
+                      ${escapeHtml(p.bookingLabel || ui.btnBookDefault)}
                     </a>`
                   : ""
               }
@@ -896,33 +996,40 @@ function renderDirectoryList() {
 function renderShop() {
   const panel = document.getElementById("panel-shop");
   if (!panel || SHOPPING_GUIDE.length === 0) return;
+  const ui = t();
 
   const savedCount = SHOPPING_GUIDE.filter((s) => doneMap[s.id]).length;
-  const categories = [...(TRIP_META.shopCategories || ["全部"]), "❤️ 想逛清單"];
-  const dayFilters = TRIP_META.shopDayFilters || ["全區"];
+  const categories = TRIP_META.shopCategories || ["All"];
+  const dayFilters = TRIP_META.shopDayFilters || ["All"];
+  if (shopDayFilterIdx >= dayFilters.length) shopDayFilterIdx = 0;
+
+  const activeCategoryLabel =
+    shopCategoryFilter === "saved"
+      ? null
+      : categories[Number(shopCategoryFilter)] || categories[0];
+  const activeDayLabel = dayFilters[shopDayFilterIdx] || dayFilters[0];
 
   const filtered = SHOPPING_GUIDE.filter((s) => {
     const matchCat =
-      shopCategoryFilter === "全部" ||
-      (shopCategoryFilter === "❤️ 想逛清單"
+      shopCategoryFilter === "0" ||
+      (shopCategoryFilter === "saved"
         ? Boolean(doneMap[s.id])
-        : s.category === shopCategoryFilter);
-    const matchDay =
-      shopDayFilter === "全區" || s.dayGroup === shopDayFilter;
+        : s.category === activeCategoryLabel);
+    const matchDay = shopDayFilterIdx === 0 || s.dayGroup === activeDayLabel;
     return matchCat && matchDay;
   });
 
   panel.innerHTML = `
     <div class="day-header">
       <div class="day-kicker">
-        <span>✨ 順路逛街、在地美食、咖啡與換錢口袋名單</span>
-        <span>❤️ 想去 ${savedCount} / ${SHOPPING_GUIDE.length} 處</span>
+        <span>${escapeHtml(ui.shopKicker)}</span>
+        <span>${escapeHtml(ui.shopSavedCount(savedCount, SHOPPING_GUIDE.length))}</span>
       </div>
-      <h2 class="day-title">不塞進正式行程，有空順路挑著去</h2>
+      <h2 class="day-title">${escapeHtml(ui.shopTitle)}</h2>
       <div class="day-meta-row">
-        <span>🛍️ 含 EMIS／選品店</span>
-        <span>🍜 金導遊精選美食＆咖啡</span>
-        <span>🔄 勾「想去」雙人同步</span>
+        <span>${escapeHtml(ui.shopMeta1)}</span>
+        <span>${escapeHtml(ui.shopMeta2)}</span>
+        <span>${escapeHtml(ui.shopMeta3)}</span>
       </div>
       ${
         TRIP_META.externalMapUrl
@@ -941,31 +1048,39 @@ function renderShop() {
     </div>
 
     <div class="search-box">
-      <div class="filter-chips" role="group" aria-label="依風格篩選店家">
+      <div class="filter-chips" role="group" aria-label="${escapeHtml(ui.shopCatAria)}">
         ${categories
           .map(
-            (cat) => `
+            (cat, idx) => `
           <button
             type="button"
             class="filter-chip"
-            data-shop-cat="${escapeHtml(cat)}"
-            aria-pressed="${shopCategoryFilter === cat}"
+            data-shop-cat="${idx}"
+            aria-pressed="${shopCategoryFilter === String(idx)}"
           >
-            ${escapeHtml(cat)}${cat === "❤️ 想逛清單" ? `（${savedCount}）` : ""}
+            ${escapeHtml(cat)}
           </button>
         `,
           )
           .join("")}
+        <button
+          type="button"
+          class="filter-chip"
+          data-shop-cat="saved"
+          aria-pressed="${shopCategoryFilter === "saved"}"
+        >
+          ${escapeHtml(ui.shopSavedTabCount(savedCount))}
+        </button>
       </div>
-      <div class="filter-chips" role="group" aria-label="依順路區域篩選">
+      <div class="filter-chips" role="group" aria-label="${escapeHtml(ui.shopDayAria)}">
         ${dayFilters
           .map(
-            (df) => `
+            (df, idx) => `
           <button
             type="button"
             class="filter-chip"
-            data-shop-day="${escapeHtml(df)}"
-            aria-pressed="${shopDayFilter === df}"
+            data-shop-day-idx="${idx}"
+            aria-pressed="${shopDayFilterIdx === idx}"
           >
             ${escapeHtml(df)}
           </button>
@@ -978,7 +1093,7 @@ function renderShop() {
     <div class="timeline">
       ${
         filtered.length === 0
-          ? `<div class="empty-state">這個條件下沒有符合的店家，試著切換上方分類或區域！</div>`
+          ? `<div class="empty-state">${escapeHtml(ui.shopEmpty)}</div>`
           : filtered
               .map((shop) => {
                 const isSaved = Boolean(doneMap[shop.id]);
@@ -995,7 +1110,7 @@ function renderShop() {
                           data-done-id="${shop.id}"
                           ${isSaved ? "checked" : ""}
                         />
-                        <span>${isSaved ? "❤️ 想逛" : "想逛"}</span>
+                        <span>${escapeHtml(isSaved ? ui.shopWanted : ui.shopWant)}</span>
                       </label>
                     </div>
                     <h3 class="stop-title">${escapeHtml(shop.name)}</h3>
@@ -1014,14 +1129,14 @@ function renderShop() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          🗺️ Google Maps 導航
+                          ${escapeHtml(ui.btnGmapsNav)}
                         </a>
                         <button
                           type="button"
                           class="btn"
                           data-nav-place="${shop.id}"
                         >
-                          更多 / 地址
+                          ${escapeHtml(ui.btnMoreAddr)}
                         </button>
                       </div>
                       ${
@@ -1032,7 +1147,7 @@ function renderShop() {
                               target="_blank"
                               rel="noopener noreferrer"
                             >
-                              ${escapeHtml(shop.bookingLabel || "📅 線上訂位 ↗")}
+                              ${escapeHtml(shop.bookingLabel || ui.btnBookDefault)}
                             </a>`
                           : ""
                       }
@@ -1060,12 +1175,13 @@ function switchTab(tabId, { scrollTop = true } = {}) {
   const tabs = document.querySelectorAll(".tab-btn");
   const panels = document.querySelectorAll(".view-panel");
 
+  activeTab = tabId;
   tabs.forEach((btn) => {
     const active = btn.dataset.tab === tabId;
     btn.setAttribute("aria-selected", String(active));
     if (active) {
       btn.scrollIntoView({
-        behavior: "smooth",
+        behavior: scrollTop ? "smooth" : "auto",
         inline: "center",
         block: "nearest",
       });
@@ -1084,6 +1200,38 @@ function switchTab(tabId, { scrollTop = true } = {}) {
 
   if (scrollTop) {
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+// Language switching
+async function setLanguage(lang, { notify = true } = {}) {
+  if (!VALID_LANGS.has(lang)) return;
+  const token = ++langSwitchToken;
+  const mod = await loadTripData(lang);
+  if (token !== langSwitchToken) return;
+
+  currentLang = lang;
+  try {
+    localStorage.setItem(STORAGE_LANG_KEY, lang);
+  } catch {
+    // ignore
+  }
+
+  const prevTab = activeTab || getInitialTab();
+  applyTripData(mod);
+  buildAppShell();
+  renderDirectoryShell();
+  renderDynamicPanels();
+  switchTab(
+    document.getElementById(`panel-${prevTab}`) ? prevTab : getInitialTab(),
+    { scrollTop: false },
+  );
+
+  if (navDialog?.open && activePlaceId) {
+    populateNavDialog(activePlaceId);
+  }
+  if (notify) {
+    showToast(t().toastLangSwitched);
   }
 }
 
@@ -1128,10 +1276,10 @@ const navCopy = document.getElementById("nav-copy");
 
 wireDialogLightDismiss(navDialog);
 
-function openNavDialog(placeId) {
+function populateNavDialog(placeId) {
   const p = PLACES[placeId] || SHOP_MAP[placeId];
-  if (!p) return;
-  activePlace = p;
+  if (!p) return false;
+  activePlaceId = placeId;
   navTitle.textContent = p.name;
   navAddr.textContent = p.address;
   navNote.textContent = p.hours;
@@ -1144,11 +1292,17 @@ function openNavDialog(placeId) {
   navNaver.href = `https://map.naver.com/p/search/${encodeURIComponent(query)}`;
   navKakao.href = `https://map.kakao.com/link/search/${encodeURIComponent(query)}`;
   navUber.href = `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[formatted_address]=${encodeURIComponent(p.address)}`;
+  return true;
+}
+
+function openNavDialog(placeId) {
+  if (!populateNavDialog(placeId)) return;
   navDialog.showModal();
 }
 
 navCopy.addEventListener("click", () => {
-  if (activePlace) copyText(activePlace.address);
+  const p = activePlaceId && (PLACES[activePlaceId] || SHOP_MAP[activePlaceId]);
+  if (p) copyText(p.address);
 });
 
 // Sync / Room Dialog
@@ -1157,12 +1311,14 @@ const syncDialogBody = document.getElementById("sync-dialog-body");
 wireDialogLightDismiss(syncDialog);
 
 function renderSyncDialogContent() {
+  const ui = t();
+  const status = getLocalizedSyncStatus();
   if (!store.isConfigured()) {
     syncDialogBody.innerHTML = `
       <div class="dialog-info">
-        <div class="kv-label">尚未綁定雲端資料庫</div>
+        <div class="kv-label">${escapeHtml(ui.syncNotConfiguredTitle)}</div>
         <p class="dialog-note" style="margin-top: 6px">
-          請在 <code>js/firebase-config.js</code> 填入 Firebase Web 設定即可啟用雙人即時同步。目前所有進度皆安全儲存在本機。
+          ${escapeHtml(ui.syncNotConfiguredDesc)}
         </p>
       </div>
     `;
@@ -1173,41 +1329,41 @@ function renderSyncDialogContent() {
     const shareUrl = store.getShareUrl();
     syncDialogBody.innerHTML = `
       <div class="dialog-info">
-        <div class="kv-label">目前狀態：${escapeHtml(currentSyncStatus.label)}</div>
-        <p class="dialog-note" style="margin-top: 4px">${escapeHtml(currentSyncStatus.detail)}</p>
-        <div class="kv-label" style="margin-top: 10px">專屬共編連結（請私下傳 LINE 給旅伴，勿公開張貼）</div>
+        <div class="kv-label">${escapeHtml(ui.syncCurrentStatus(status.label))}</div>
+        <p class="dialog-note" style="margin-top: 4px">${escapeHtml(status.detail)}</p>
+        <div class="kv-label" style="margin-top: 10px">${escapeHtml(ui.syncShareLabel)}</div>
         <p class="dialog-addr-big room-code">${escapeHtml(shareUrl)}</p>
       </div>
       <div class="sync-stack">
         <button type="button" class="btn btn-primary" id="btn-copy-room-url">
-          📋 複製共編邀請連結（傳給旅伴）
+          ${escapeHtml(ui.syncCopyBtn)}
         </button>
         <button type="button" class="btn btn-danger" id="btn-leave-room">
-          🚪 退出共編（切回本機模式）
+          ${escapeHtml(ui.syncLeaveBtn)}
         </button>
       </div>
     `;
   } else {
     syncDialogBody.innerHTML = `
       <div class="dialog-info">
-        <div class="kv-label">目前狀態：📱 本機模式</div>
+        <div class="kv-label">${escapeHtml(ui.syncCurrentStatus(ui.syncStatus.local.label))}</div>
         <p class="dialog-note" style="margin-top: 6px">
-          建立專屬 128-bit 秘密共編房間後，會自動把你目前的打勾與自訂項目搬到雲端，並產生一條專屬連結；旅伴點開連結即可與你即時同步「行前檢核＋自訂清單＋每日行程」。
+          ${escapeHtml(ui.syncLocalIntro)}
         </p>
       </div>
       <div class="sync-stack">
         <button type="button" class="btn btn-primary" id="btn-create-room">
-          ✨ 建立新的雙人共編房間
+          ${escapeHtml(ui.syncCreateBtn)}
         </button>
         <form id="join-room-form" class="custom-add-form" style="margin-top: 4px">
           <input
             type="text"
             id="join-room-input"
             class="search-input"
-            placeholder="或貼上旅伴的共編連結／房間碼"
-            aria-label="貼上共編連結或房間碼"
+            placeholder="${escapeHtml(ui.syncJoinPlaceholder)}"
+            aria-label="${escapeHtml(ui.syncJoinAria)}"
           />
-          <button type="submit" class="btn">加入</button>
+          <button type="submit" class="btn">${escapeHtml(ui.syncJoinBtn)}</button>
         </form>
       </div>
     `;
@@ -1216,7 +1372,7 @@ function renderSyncDialogContent() {
 
 // Create Sync Store
 const store = createSyncStore({
-  storagePrefix: TRIP_META.storagePrefix,
+  storagePrefix: STORAGE_PREFIX,
   onUpdate: (state) => {
     doneMap = state.doneMap;
     customPrepItems = state.customItems;
@@ -1250,6 +1406,15 @@ document.addEventListener(
 
 // Global Click Delegation
 document.addEventListener("click", async (e) => {
+  const langBtn = e.target.closest("[data-lang]");
+  if (langBtn) {
+    const nextLang = langBtn.dataset.lang;
+    if (nextLang && nextLang !== currentLang) {
+      await setLanguage(nextLang, { notify: true });
+    }
+    return;
+  }
+
   if (e.target.closest("#sync-pill")) {
     renderSyncDialogContent();
     syncDialog.showModal();
@@ -1257,32 +1422,34 @@ document.addEventListener("click", async (e) => {
   }
 
   if (e.target.closest("#btn-create-room")) {
+    const ui = t();
     const btn = e.target.closest("#btn-create-room");
     btn.disabled = true;
-    btn.textContent = "建立房間中...";
+    btn.textContent = ui.syncCreatingBtn;
     try {
       await store.createNewRoom();
       renderSyncDialogContent();
-      showToast("已建立雙人共編房間！點上方按鈕複製連結給旅伴");
+      showToast(ui.toastRoomCreated);
     } catch {
       btn.disabled = false;
-      btn.textContent = "✨ 建立新的雙人共編房間";
-      showToast("建立房間失敗，請檢查網路連線");
+      btn.textContent = ui.syncCreateBtn;
+      showToast(ui.toastRoomCreateErr);
     }
     return;
   }
 
   if (e.target.closest("#btn-copy-room-url")) {
     const url = store.getShareUrl();
-    if (url) copyText(url, "已複製共編連結，直接貼到 LINE 給旅伴！");
+    if (url) copyText(url, t().toastRoomCopied);
     return;
   }
 
   if (e.target.closest("#btn-leave-room")) {
-    if (confirm("確定退出雲端共編並切回純本機模式嗎？（雲端資料不會被刪除）")) {
+    const ui = t();
+    if (confirm(ui.confirmLeaveRoom)) {
       store.disconnectRoom();
       renderSyncDialogContent();
-      showToast("已切回本機模式");
+      showToast(ui.toastRoomLeft);
     }
     return;
   }
@@ -1329,7 +1496,10 @@ document.addEventListener("click", async (e) => {
   if (newOwnerBtn) {
     newCustomOwner = newOwnerBtn.dataset.newOwner;
     document.querySelectorAll("[data-new-owner]").forEach((b) => {
-      b.setAttribute("aria-pressed", String(b.dataset.newOwner === newCustomOwner));
+      b.setAttribute(
+        "aria-pressed",
+        String(b.dataset.newOwner === newCustomOwner),
+      );
     });
     return;
   }
@@ -1342,20 +1512,20 @@ document.addEventListener("click", async (e) => {
     const nextOwner =
       OWNER_CYCLE[(OWNER_CYCLE.indexOf(item.owner) + 1) % OWNER_CYCLE.length];
     await store.updateCustomItem(cid, { owner: nextOwner });
-    showToast(`已切換為「${OWNER_MAP[nextOwner].label}」`);
+    showToast(t().toastOwnerSwitched(OWNER_MAP[nextOwner].label));
     return;
   }
 
   const delCustomBtn = e.target.closest("[data-del-custom]");
   if (delCustomBtn) {
     await store.deleteCustomItem(delCustomBtn.dataset.delCustom);
-    showToast("已刪除自訂項目");
+    showToast(t().toastCustomDeleted);
     return;
   }
 
-  const filterBtn = e.target.closest("[data-dir-filter]");
+  const filterBtn = e.target.closest("[data-dir-filter-idx]");
   if (filterBtn) {
-    currentDirFilter = filterBtn.dataset.dirFilter;
+    dirFilterIdx = Number(filterBtn.dataset.dirFilterIdx) || 0;
     renderDirectoryList();
     return;
   }
@@ -1367,30 +1537,32 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  const shopDayBtn = e.target.closest("[data-shop-day]");
+  const shopDayBtn = e.target.closest("[data-shop-day-idx]");
   if (shopDayBtn) {
-    shopDayFilter = shopDayBtn.dataset.shopDay;
+    shopDayFilterIdx = Number(shopDayBtn.dataset.shopDayIdx) || 0;
     renderShop();
     return;
   }
 
   if (e.target.closest("#reset-prep-btn")) {
-    if (confirm("確定要清除行前清單的打勾進度嗎？（不影響每日行程進度）")) {
+    const ui = t();
+    if (confirm(ui.confirmResetPrep)) {
       const prepIds = PREP_GROUPS.flatMap((g) => g.items.map((i) => i.id));
       await store.resetChecks(prepIds, { includeCustomDone: true });
-      showToast("已清除行前打勾進度");
+      showToast(ui.toastPrepReset);
     }
     return;
   }
 
   if (e.target.closest("#reset-progress-btn")) {
-    if (confirm("確定要清除所有行程與檢核表的打勾進度嗎？")) {
+    const ui = t();
+    if (confirm(ui.confirmResetAll)) {
       const allIds = [
         ...PREP_GROUPS.flatMap((g) => g.items.map((i) => i.id)),
         ...DAYS.flatMap((d) => d.stops.map((s) => s.id)),
       ];
       await store.resetChecks(allIds, { includeCustomDone: true });
-      showToast("已重設全部進度");
+      showToast(ui.toastAllReset);
     }
   }
 });
@@ -1404,24 +1576,25 @@ document.addEventListener("submit", async (e) => {
     if (!val) return;
     input.value = "";
     await store.addCustomItem(val, newCustomOwner);
-    showToast(`已新增（${OWNER_MAP[newCustomOwner].label}）`);
+    showToast(t().toastCustomAdded(OWNER_MAP[newCustomOwner].label));
     return;
   }
 
   if (e.target.id === "join-room-form") {
     e.preventDefault();
+    const ui = t();
     const input = document.getElementById("join-room-input");
     const roomId = extractRoomId(input?.value || "");
     if (!roomId) {
-      showToast("找不到有效的共編房間碼，請貼上完整連結");
+      showToast(ui.toastRoomInvalid);
       return;
     }
     try {
       await store.joinRoom(roomId);
       renderSyncDialogContent();
-      showToast("已加入雙人共編房間！");
+      showToast(ui.toastRoomJoined);
     } catch {
-      showToast("加入房間失敗，請確認網路連線");
+      showToast(ui.toastRoomJoinErr);
     }
   }
 });
@@ -1467,6 +1640,20 @@ function getInitialTab() {
   return DAYS[0]?.id || "overview";
 }
 
+function getInitialLang() {
+  try {
+    const urlLang = new URLSearchParams(window.location.search)
+      .get("lang")
+      ?.toLowerCase();
+    if (urlLang && VALID_LANGS.has(urlLang)) return urlLang;
+    const saved = localStorage.getItem(STORAGE_LANG_KEY);
+    if (saved && VALID_LANGS.has(saved)) return saved;
+  } catch {
+    // ignore
+  }
+  return "zh";
+}
+
 // Bootstrap
 buildAppShell();
 renderDirectoryShell();
@@ -1478,3 +1665,8 @@ currentSyncStatus = initial.status;
 renderDynamicPanels();
 switchTab(getInitialTab(), { scrollTop: false });
 store.init();
+
+const initialLang = getInitialLang();
+if (initialLang !== "zh") {
+  setLanguage(initialLang, { notify: false });
+}
