@@ -6,8 +6,8 @@ import {
   DAYS,
   PREP_GROUPS,
   SHOPPING_GUIDE,
-} from "../data/trip.js?v=20261201a";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261201a";
+} from "../data/trip.js?v=20261201b";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261201b";
 
 const STORAGE_TAB_KEY = `${TRIP_META.storagePrefix}_tab_v1`;
 const OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
