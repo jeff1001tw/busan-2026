@@ -45,7 +45,7 @@ export const TRIP_META = {
     { icon: "🏨", label: "回飯店導航", type: "place", target: "hotel", primary: true },
     { icon: "✈️", label: "金海機場", type: "place", target: "airport" },
     { icon: "✅", label: "行前清單", type: "tab", target: "prep" },
-    { icon: "📍", label: "31 處快速導航", type: "tab", target: "directory" },
+    { icon: "📍", label: "32 處快速導航", type: "tab", target: "directory" },
   ],
   owners: [
     { id: "both", label: "共用", className: "owner-both" },
@@ -316,6 +316,19 @@ export const PLACES = {
     hours: "09:00–22:00",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJCXner12NaDURvTHbPe3S9tU",
+  },
+  pungcheonman: {
+    id: "pungcheonman",
+    dayTag: "Day 3",
+    name: "風川灣淡水鰻魚 海雲台中洞總店（풍천만민물장어）",
+    shortName: "風川灣淡水鰻魚（午餐備選）",
+    naverQuery: "풍천만민물장어 해운대중동본점",
+    address: "22 Dalmaji-gil, Haeundae-gu, Busan (1F)",
+    hours:
+      "平日 11:00–15:00、17:00–22:00（午休 15–17）／週末 11:00–22:00（L.O. 21:00）｜午間 2 人定食 ₩59,000（平日 14:30 截止）｜電話 +82-10-4239-9293",
+    gmaps: "https://maps.app.goo.gl/kX6zm4C6iRA1ZAjX8",
+    bookingUrl: "https://www.catchtable.net/shop/pungcheonman_haeundae",
+    bookingLabel: "📅 CatchTable 線上訂位 ↗",
   },
   gwangalli: {
     id: "gwangalli",
@@ -699,10 +712,13 @@ export const DAYS = [
       {
         id: "d3-5",
         time: "12:00",
-        title: "海雲臺 傳統市場",
-        badges: [{ type: "food", text: "🍢 午餐｜09:00–22:00" }],
-        desc: "市場小吃巡禮：逛熱鬧的海雲台市場，品嚐魚板串、人氣海鮮蔥煎餅「奉子家實費屋」與「海雲台名品糖餅」。",
-        places: ["haeundaeMarket"],
+        title: "海雲臺 傳統市場（或備選：風川灣淡水鰻魚）",
+        badges: [
+          { type: "food", text: "🍢 市場小吃｜09:00–22:00" },
+          { type: "pass-purple", text: "🐟 備選：風川灣鰻魚午間 2 人餐 ₩59,000" },
+        ],
+        desc: "選項 A（市場小吃巡禮）：逛熱鬧的海雲台市場，品嚐魚板串、人氣海鮮蔥煎餅「奉子家實費屋」與「海雲台名品糖餅」。選項 B（坐著吃炭烤鰻魚）：剛下尾浦站步行約 5–8 分鐘即達「風川灣淡水鰻魚」，週五平日 14:30 前可點超划算午間 2 人烤鰻魚定食（₩59,000，附釜飯、湯品與智慧農場生菜吧，全程咖啡樹炭火專人代烤）；想提前訂位可直接用 CatchTable Global 線上預約（建議至少提前 1 天）。",
+        places: ["haeundaeMarket", "pungcheonman"],
       },
       {
         id: "d3-6",
@@ -1044,7 +1060,7 @@ export const PREP_GROUPS = [
         id: "chk-apps",
         priority: true,
         title: "手機裝齊 App：Uber、Naver Map、Papago、CatchTable",
-        sub: "Uber 務必先在台灣綁好信用卡驗證；Naver Map 查韓國步行公車；Papago 拍照翻譯韓文菜單；CatchTable Global 供 Day 5 倫敦貝果線上取號。",
+        sub: "Uber 務必先在台灣綁好信用卡驗證；Naver Map 查韓國步行公車；Papago 拍照翻譯韓文菜單；CatchTable Global 供 Day 3 風川灣淡水鰻魚線上訂位（備選）與 Day 5 倫敦貝果線上取號。",
       },
     ],
   },
@@ -1434,6 +1450,22 @@ export const SHOPPING_GUIDE = [
     naverQuery: "기장끝집",
     gmaps:
       "https://www.google.com/maps/search/?api=1&query=Gijang+Kkeutjip+895+Gijanghaean-ro+Busan",
+  },
+  {
+    id: "rec-pungcheonman",
+    name: "風川灣淡水鰻魚 海雲台中洞總店（풍천만민물장어）",
+    category: "🍜 在地美食",
+    dayGroup: "Day 3 廣安里",
+    highlight: "尾浦站步行 5–8 分｜週五午間 2 人烤鰻魚定食 ₩59,000（可 CatchTable 訂位）",
+    badgeType: "pass-purple",
+    desc: "Day 3 搭完天空膠囊列車在尾浦站下車最順路的午餐備選！主打 HACCP 認證韓國國產淡水鰻，由店員以低油煙咖啡樹炭火全程代烤，附店內水耕智慧農場現採生菜自助吧。週五平日 14:30 前供應超值「午間 2 人烤鰻魚定食 ₩59,000」（附釜飯＋大醬湯或鰻魚湯）。訂位方式：海外旅客直接用 CatchTable Global 線上預約（免韓國手機號，建議最晚提前 1 天訂；當日訂位或包廂需致電 +82-10-4239-9293），店內逾 110 席平日中午現場候位也常有位。",
+    address: "22 Dalmaji-gil, Haeundae-gu, Busan (1F)",
+    hours:
+      "平日 11:00–15:00、17:00–22:00（午休 15:00–17:00）／週末 11:00–22:00｜L.O. 21:00",
+    naverQuery: "풍천만민물장어 해운대중동본점",
+    gmaps: "https://maps.app.goo.gl/kX6zm4C6iRA1ZAjX8",
+    bookingUrl: "https://www.catchtable.net/shop/pungcheonman_haeundae",
+    bookingLabel: "📅 CatchTable 線上訂位 ↗",
   },
   {
     id: "rec-noran",

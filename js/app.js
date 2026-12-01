@@ -6,8 +6,8 @@ import {
   DAYS,
   PREP_GROUPS,
   SHOPPING_GUIDE,
-} from "../data/trip.js?v=20261130e";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261130e";
+} from "../data/trip.js?v=20261201a";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261201a";
 
 const STORAGE_TAB_KEY = `${TRIP_META.storagePrefix}_tab_v1`;
 const OWNER_MAP = Object.fromEntries(TRIP_META.owners.map((o) => [o.id, o]));
@@ -194,6 +194,18 @@ function renderPlaceButtons(placeIds) {
                   更多 / 地址
                 </button>
               </div>
+              ${
+                p.bookingUrl
+                  ? `<a
+                      class="btn"
+                      href="${p.bookingUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      ${escapeHtml(p.bookingLabel || "📅 線上訂位 ↗")}
+                    </a>`
+                  : ""
+              }
             </div>
           `;
         })
@@ -862,6 +874,18 @@ function renderDirectoryList() {
               >
                 更多導航 / 複製
               </button>
+              ${
+                p.bookingUrl
+                  ? `<a
+                      class="btn span-2"
+                      href="${p.bookingUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      ${escapeHtml(p.bookingLabel || "📅 線上訂位 ↗")}
+                    </a>`
+                  : ""
+              }
             </div>
           </article>
         `,
@@ -1000,6 +1024,18 @@ function renderShop() {
                           更多 / 地址
                         </button>
                       </div>
+                      ${
+                        shop.bookingUrl
+                          ? `<a
+                              class="btn"
+                              href="${shop.bookingUrl}"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              ${escapeHtml(shop.bookingLabel || "📅 線上訂位 ↗")}
+                            </a>`
+                          : ""
+                      }
                     </div>
                   </article>
                 `;

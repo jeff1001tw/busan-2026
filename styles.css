@@ -1217,6 +1217,7 @@ dialog::backdrop {
   gap: 8px;
 }
 
+.dir-actions .span-2,
 .dialog-grid .span-2 {
   grid-column: 1 / -1;
 }
