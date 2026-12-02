@@ -54,7 +54,7 @@ export default {
       "Back to Hotel",
       "Gimhae Airport",
       "Prep Checklist",
-      "32 Quick Pins"
+      "36 Quick Pins"
     ],
     "owners": {
       "both": "Shared",
@@ -247,6 +247,30 @@ export default {
       "name": "Kyochon Chicken Seomyeon",
       "shortName": "Kyochon Chicken Seomyeon (Delivery)",
       "hours": "12:00–24:00"
+    },
+    "composeBeomnaegol": {
+      "dayTag": "Day 2",
+      "name": "Compose Coffee Beomnaegol (컴포즈커피 범내골점)",
+      "shortName": "Compose Coffee Beomnaegol (Closest to Hotel)",
+      "hours": "07:00–22:00 | Closest Compose Coffee to the hotel (4–5 min walk); Busan-born value coffee chain, Americano from ₩1,500"
+    },
+    "megaBeomcheon": {
+      "dayTag": "Day 2",
+      "name": "Mega MGC Coffee Beomcheon (메가MGC커피 범천점)",
+      "shortName": "Mega Coffee Beomcheon (1 Min Next Door)",
+      "hours": "Opens ~08:00 | Literally next door to the hotel (No. 19 ➔ No. 23, 1 min walk); check if the front desk gives free drink coupons at check-in"
+    },
+    "blushaakBeomcheon": {
+      "dayTag": "Day 2",
+      "name": "Blu Shaak Coffee Beomcheon (블루샥 범천점)",
+      "shortName": "Blu Shaak Beomcheon (Busan Cream Latte)",
+      "hours": "Opens ~08:00 weekdays | 4 min walk from hotel (40 m from Compose); Busan-born hit famous for rich Shaak Latte; TenPercent Coffee is right beside it"
+    },
+    "composeGijang": {
+      "dayTag": "Day 2",
+      "name": "Compose Coffee Gijang Market (컴포즈커피 기장시장점)",
+      "shortName": "Compose Coffee Gijang Market (Market Entrance)",
+      "hours": "Morning–24:00 | Right at Gijang Market entrance (2–3 min walk to Gijang Premium Crab); grab here after Uber if you prefer not to carry coffee in the car"
     },
     "crab": {
       "dayTag": "Day 2",
@@ -471,9 +495,17 @@ export default {
       "tabLabel": "Day 2",
       "tabSub": "12/3 Thu",
       "kicker": "DAY 2 · 12/3 (Thu · Weekday)",
-      "title": "Gijang Steamed Crab ➔ Skyline Luge ➔ Yonggungsa Temple ➔ Lotte Outlet ➔ Gaemijip",
+      "title": "Morning Coffee ➔ Gijang Steamed Crab ➔ Skyline Luge ➔ Yonggungsa Temple ➔ Lotte Outlet ➔ Gaemijip",
       "uberSummary": "Est. Daily Uber: ₩60,600–72,600",
       "stops": {
+        "d2-0": {
+          "title": "Morning Coffee Run (Compose Coffee / Next-Door Mega / Busan Blu Shaak)",
+          "badges": [
+            "☕ Open 07:00–08:00 | Grab coffee before heading out",
+            "🎟️ Check front desk for free Mega Coffee coupon"
+          ],
+          "desc": "Fuel up before Gijang Market! ① Easiest & closest: \"Mega Coffee Beomcheon\" literally next door (hotel No. 19 ➔ store No. 23, 1 min walk — guests often get free drink coupons at check-in). ② Compose Coffee run: 4–5 min walk across the road to \"Compose Coffee Beomnaegol\" (opens 07:00, Busan-born value coffee chain). ③ Local specialty upgrade: \"Blu Shaak Beomcheon\" (4 min walk, famous for rich cream Shaak Latte; Busan's TenPercent Coffee is right in the same block). 💡 Tip: Don't want to hold coffee during the 40-min Uber? Grab one right after drop-off at \"Compose Coffee Gijang Market\" by the market entrance (2 min walk to the crab spot)!"
+        },
         "d2-1": {
           "title": "Seomyeon Hotel ➔ Gijang (Uber)",
           "badges": [

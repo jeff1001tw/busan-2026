@@ -69,7 +69,7 @@ export const TRIP_META = {
     { icon: "🏨", label: "回飯店導航", type: "place", target: "hotel", primary: true },
     { icon: "✈️", label: "金海機場", type: "place", target: "airport" },
     { icon: "✅", label: "行前清單", type: "tab", target: "prep" },
-    { icon: "📍", label: "32 處快速導航", type: "tab", target: "directory" },
+    { icon: "📍", label: "36 處快速導航", type: "tab", target: "directory" },
   ],
   owners: [
     { id: "both", label: "共用", className: "owner-both" },
@@ -234,6 +234,50 @@ export const PLACES = {
     hours: "12:00–24:00",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA-dkTW_raDUR0YFQ1gI-zZc",
+  },
+  composeBeomnaegol: {
+    id: "composeBeomnaegol",
+    dayTag: "Day 2",
+    name: "Compose Coffee 凡內谷店（컴포즈커피 범내골점）",
+    shortName: "Compose Coffee 凡內谷店（距飯店最近）",
+    naverQuery: "컴포즈커피 범내골점",
+    address: "9 Sincheon-daero 65beon-gil, Busanjin District, Busan (Dain Royal Palace 1F)",
+    hours: "07:00–22:00｜離飯店最近的 Compose（步行 4–5 分鐘），釜山起家國民咖啡、美式 ₩1,500 起",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Compose+Coffee+9+Sincheon-daero+65beon-gil+Busanjin-gu+Busan",
+  },
+  megaBeomcheon: {
+    id: "megaBeomcheon",
+    dayTag: "Day 2",
+    name: "Mega MGC Coffee 凡川店（메가MGC커피 범천점）",
+    shortName: "Mega Coffee 凡川店（飯店隔壁 1 分鐘）",
+    naverQuery: "메가MGC커피 범천점",
+    address: "23 Hwangnyeong-daero, Busanjin District, Busan (1F 102)",
+    hours: "約 08:00 開門｜就在飯店隔壁（飯店 19 號 ➔ 門市 23 號，步行 1 分鐘）！入住可留意櫃檯有無贈送免費兌換券",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Mega+MGC+Coffee+23+Hwangnyeong-daero+Busanjin-gu+Busan",
+  },
+  blushaakBeomcheon: {
+    id: "blushaakBeomcheon",
+    dayTag: "Day 2",
+    name: "Blu Shaak Coffee 凡川店（블루샥 범천점）",
+    shortName: "Blu Shaak 凡川店（釜山必喝鮮奶油拿鐵）",
+    naverQuery: "블루샥 범천점",
+    address: "14 Jungang-daero 635beon-gil, Busanjin District, Busan",
+    hours: "平日早間 08:00 前後開門｜距飯店步行 4 分鐘（Compose 旁 40m），釜山名店必喝招牌 Shaak Latte；同區還有 TenPercent Coffee",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Blu+Shaak+14+Jungang-daero+635beon-gil+Busanjin-gu+Busan",
+  },
+  composeGijang: {
+    id: "composeGijang",
+    dayTag: "Day 2",
+    name: "Compose Coffee 機張市場店（컴포즈커피 기장시장점）",
+    shortName: "Compose Coffee 機張市場店（市場入口）",
+    naverQuery: "컴포즈커피 기장시장점",
+    address: "106 Eumnae-ro, Gijang-eup, Gijang-gun, Busan (1F)",
+    hours: "早間至 24:00｜就在機張市場入口旁（離機張名品螃蟹步行 2–3 分鐘），不想端咖啡搭 40 分鐘 Uber 可下車再買",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Compose+Coffee+106+Eumnae-ro+Gijang-eup+Gijang-gun+Busan",
   },
   crab: {
     id: "crab",
@@ -622,9 +666,20 @@ export const DAYS = [
     tabSub: "12/3 四",
     dateISO: "2026-12-03",
     kicker: "DAY 2 · 12/3（週四・平日）",
-    title: "機張現蒸螃蟹 ➔ 斜坡滑車 ➔ 海東龍宮寺 ➔ 樂天 Outlet ➔ 西面螞蟻家",
+    title: "晨間買咖啡 ➔ 機張現蒸螃蟹 ➔ 斜坡滑車 ➔ 海東龍宮寺 ➔ 樂天 Outlet ➔ 西面螞蟻家",
     uberSummary: "當日 Uber 預估：₩60,600～72,600",
     stops: [
+      {
+        id: "d2-0",
+        time: "08:45",
+        title: "晨間買咖啡（Compose Coffee／飯店隔壁 Mega／釜山 Blu Shaak）",
+        badges: [
+          { type: "food", text: "☕ 07:00–08:00 營業｜出發前先來一杯" },
+          { type: "pass-blue", text: "🎟️ 留意入住有無送隔壁 Mega Coffee 券" },
+        ],
+        desc: "去市場吃螃蟹前先提神！① 最省腳力：飯店隔壁 1 分鐘「Mega Coffee 凡川店」（飯店 19 號 ➔ 門市 23 號，住客常收到櫃檯贈送的免費兌換券）；② 專程喝 Compose Coffee：過馬路步行 4–5 分鐘到「Compose Coffee 凡內谷店」（07:00 開門，釜山起家國民咖啡）；③ 質感升級推薦：同一轉角步行 4 分鐘的釜山名店「Blu Shaak 凡川店」（必喝招牌鮮奶油拿鐵 Shaak Latte，旁 40m 同棟還有釜山精品平價品牌 TenPercent Coffee）。💡 小提醒：不想端著咖啡坐 40 分鐘 Uber，也可直接搭車到機張市場入口的「Compose Coffee 機張市場店」下車買完再走 2 分鐘去吃螃蟹！",
+        places: ["composeBeomnaegol", "megaBeomcheon", "blushaakBeomcheon", "composeGijang"],
+      },
       {
         id: "d2-1",
         time: "09:15",
