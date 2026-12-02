@@ -1214,6 +1214,272 @@ export default {
       "highlight": "Right Next to Lotte Outlet East Busan! Indoor Backup + Swedish Bistro",
       "desc": "Located right inside Osiria Tourism Complex next to Day 2's Lotte Premium Outlets and Skyline Luge — a great warm indoor backup if December coastal winds get chilly, with Korea-exclusive seasonal items and a 3F Swedish restaurant.",
       "hours": "Mon–Thu 11:00–20:00 / Fri 11:00–21:00 / Sat–Sun 10:00–21:00"
+    },
+    "rec-baohaus": {
+      "name": "BAOHAUS (바오하우스) Michelin Taiwanese Bao",
+      "highlight": "2024–2026 Michelin Guide Busan | Signature Classic Bao & Fried Eggplant",
+      "desc": "Three-year Michelin Guide favorite in Jeonpo serving refined Taiwanese braised pork belly bao, crispy sweet-spicy eggplant, lu rou fan, and sesame noodles. Supports CatchTable Global waitlist.",
+      "hours": "Mon–Fri 11:00–15:00, 17:00–20:00 / Sat–Sun 11:20–20:00",
+      "bookingLabel": "📅 CatchTable Waitlist ↗"
+    },
+    "rec-chicken-burger-club": {
+      "name": "Chicken Burger Club (치킨버거클럽) Jeonpo",
+      "highlight": "Busan's #1 Nashville Hot Chicken Burger | Juicy Thigh Patties & Spice Levels",
+      "desc": "Cult burger spot near Jeonpo Stn. Exit 4 famous for ultra-crispy, juicy Nashville-style chicken thigh burgers like the Dirty White with customizable heat levels. Arrive near opening to beat the line.",
+      "hours": "11:40–21:30"
+    },
+    "rec-banpin": {
+      "name": "BAN PIN (반핀) Jeonpo Chashu Rice & Mapo Tofu",
+      "highlight": "5 Min from Seomyeon Stn. | Charred Chashu Don, Mapo Tofu & Dandan Noodles",
+      "desc": "Highly rated casual Asian bistro in Jeonpo loved by locals for smoky chashu rice bowls, silky spicy mapo tofu, and rich dandan noodles — very solo-diner friendly.",
+      "hours": "11:30–15:00, 17:00–21:00 (Tue closed — check Naver)"
+    },
+    "rec-jipsin": {
+      "name": "Jipsin Braised Spicy Short Ribs Seomyeon (짚신매운갈비찜)",
+      "highlight": "Seomyeon Spicy Pork Ribs | Custom 10–100% Heat + Steamed Egg",
+      "desc": "Popular Korean spicy braised pork rib spot — fall-off-the-bone ribs simmered with bean sprouts and glass noodles at your chosen spice level (10%–100%). Order fluffy steamed egg to cool the heat.",
+      "hours": "11:30–23:00 (subject to change)"
+    },
+    "rec-manbae-arirang": {
+      "name": "Manbae Arirang Bossam Seomyeon (만배아리랑보쌈)",
+      "highlight": "Generous Bossam Near Bujeon Market | Winter Oyster Bossam & Noodle Sets",
+      "desc": "Hearty Korean boiled pork wraps (bossam) near Bujeon Market. December is peak Korean oyster season — pair tender pork slices with fresh oysters, kimchi, and seafood kalguksu.",
+      "hours": "12:00–22:00"
+    },
+    "rec-60yr-halmae": {
+      "name": "60-Year Traditional Halmae Gukbap (60년전통할매국밥)",
+      "highlight": "Super Close to Our Hotel! 60-Year Clear-Broth Pork Soup Legend",
+      "desc": "Unlike milky pork soups, this 60-year Beomil-dong institution is famous for its clean, light, deeply savory clear broth with generous lean pork slices — super close to Cozy Tree Hotel (Sun closed).",
+      "hours": "10:00–19:00 (Sun closed)"
+    },
+    "rec-new-reoumengwanjeu": {
+      "name": "New Reoumengwanjeu Seomyeon (뉴러우멘관즈 서면점)",
+      "highlight": "Branch of Michelin-Listed Beef Noodle Shop | Braised Beef & Sesame Noodles",
+      "desc": "Convenient Seomyeon branch of the Michelin-listed Suyeong Taiwanese beef noodle shop — rich spiced braised beef noodle soup with tender shank and cold sesame noodles.",
+      "hours": "11:00–21:00 (Mon–Fri 15:00–17:00 break)"
+    },
+    "rec-teomsae-ramen": {
+      "name": "Teomsae Ramen Seomyeon (틈새라면 부산서면점)",
+      "highlight": "Korea's Original Fiery Ramen Shop | Spicy Cheese Tteok Ramen & Rice Balls",
+      "desc": "Dine-in branch of Korea's iconic spicy ramen brand — customizable fiery broth with cheese, rice cakes, and bean sprouts plus handmade tuna rice balls for a fast, warming winter meal.",
+      "hours": "11:00–21:00 (subject to change)"
+    },
+    "rec-naengsutang": {
+      "name": "Naengsutang Garden (냉수탕가든) Gaya Duck Bulgogi",
+      "highlight": "Busan Local Favorite | Valley-Side Seasoned Duck Bulgogi + Fried Rice",
+      "desc": "Sprawling local institution tucked beside Gaya Park valley, famous for tender seasoned duck bulgogi cooked at your table — finish with sizzling fried rice in the pan.",
+      "hours": "11:00–21:00"
+    },
+    "rec-gukje-milmyeon": {
+      "name": "Gukje Milmyeon Main (국제밀면 본점) Busan Top 3 Milmyeon",
+      "highlight": "10+ Years Blue Ribbon | Crisp Beef-Bone Slush Broth & Chewy Wheat Noodles",
+      "desc": "One of Busan's Big 3 wheat cold noodle (milmyeon) legends near Busan Nat'l Univ. of Education Stn. Clear beef-bone icy broth with subtle spicy seasoning and springy noodles.",
+      "hours": "10:00–20:00 (Last order 19:30)"
+    },
+    "rec-odduk-24h": {
+      "name": "Odduk 24-Hour Tteokbokki (오떡 24시) Yeonsan-dong",
+      "highlight": "Open 24 Hours! Hidden Tteokbokki Counter Inside a CU Convenience Store",
+      "desc": "Quirky 24/7 tteokbokki stall built right inside a CU store 2 min from Yeonsan Stn. Rice cakes and fish cakes are cooked separately and coated in thick rich sauce so they stay perfectly chewy.",
+      "hours": "Open 24 hours"
+    },
+    "rec-83haechi-gwangan": {
+      "name": "83 Haechi Gwangalli (83해치 광안점) Staff-Grilled Aged Pork",
+      "highlight": "Gwangalli Branch of Cult K-BBQ | Great After Day 3 Beach Walk",
+      "desc": "Gwangalli branch of Busan's hottest aged-pork BBQ! Staff grill 1+ grade thick pork belly and neck tableside, paired with icy shredded radish salad. Supports CatchTable Global waitlist.",
+      "hours": "16:00–00:30",
+      "bookingLabel": "📅 CatchTable Waitlist ↗"
+    },
+    "rec-geodae-gomtang": {
+      "name": "Geodae Gomtang Main & Centum City (거대곰탕)",
+      "highlight": "Haeundae Premium Hanwoo Beef Soup | Milky Rich vs. Clear Broth",
+      "desc": "Sister restaurant to prestigious Geodae Galbi, serving deeply comforting slow-simmered Hanwoo beef bone soup (rich milky or clear) from 7 AM — also has a branch inside Shinsegae Centum City.",
+      "hours": "Main 07:00–21:00 (Centum branch follows dept. store hours)"
+    },
+    "rec-pungwonjang": {
+      "name": "Pungwonjang Cockle & Seafood Set (풍원장 꼬막정찬)",
+      "highlight": "Marine City Popular Korean Set Meal | Loaded Cockle Bibimbap & Marinated Seafood",
+      "desc": "Beloved upscale Korean homestyle restaurant in Haeundae Marine City specializing in generous seasoned cockle bibimbap sets, soy-marinated seafood platters, and a full spread of banchan.",
+      "hours": "11:00–21:00"
+    },
+    "rec-twins-porksoup": {
+      "name": "Twin Pork Soup Main (쌍둥이돼지국밥 본점) Daeyeon-dong",
+      "highlight": "Busan's Most Famous Pork Soup | Creamy Broth + Tender Pork Jowl Suyuk",
+      "desc": "Legendary Daeyeon-dong pork soup near Line 2 Daeyeon Stn. Exit 3, famous for including tender, nutty pork jowl (hangjeongsal) in its boiled pork set meal with zero porky odor.",
+      "hours": "09:00–22:00"
+    },
+    "rec-dongdong-gukbap": {
+      "name": "Dongdong Gukbap Centum City (동동국밥 부산센텀점)",
+      "highlight": "Modern Centum City Twist | Udon Pork Soup & Suyuk Platters",
+      "desc": "Trendy modern pork-soup diner in Centum City pairing bouncy udon noodles with rich pork or sundae broth, spicy bowls, and neatly plated boiled pork slices.",
+      "hours": "11:00–21:00"
+    },
+    "rec-gwangan-gimbap": {
+      "name": "Gwangan Market Dried Gourd Gimbap (광안시장 박고지김밥)",
+      "highlight": "TV-Featured Takeout Legend | Fragrant ₩3,000 Braised Gourd Gimbap",
+      "desc": "Bustling takeout-only gimbap stall in Gwangan Market, prized for savory soy-braised gourd strips, burdock, fried tofu, and toasted-rice egg ribbons drenched in fragrant sesame oil (Sun closed).",
+      "hours": "08:30–15:00 (Sun closed, sells out early)"
+    },
+    "rec-changnyeong-gukbap": {
+      "name": "Changnyeongjip Sundae Pork Soup (창녕집) Gwangan-dong",
+      "highlight": "Hidden Neighborhood Local Gem | Hearty Handmade Sundae & Pork Soup",
+      "desc": "No-frills neighborhood sundae-gukbap diner tucked in Gwangan-dong with almost all local regulars — generous, steaming bowls at down-to-earth prices.",
+      "hours": "Check Naver Map for daily hours"
+    },
+    "rec-bornga-jeilmyeonga": {
+      "name": "Bornga Jeilmyeonga (본가제일면가) Namcheon-dong Milmyeon",
+      "highlight": "30-Year Namcheon-dong Classic | Herbal-Hint Milmyeon & Giant Dumplings",
+      "desc": "Over 30 years serving refreshing wheat cold noodles (formerly Bornga Milmyeon) near Gwangalli/Namcheon, paired with plump steamed king dumplings.",
+      "hours": "10:30–20:20"
+    },
+    "rec-sabuk-kalguksu": {
+      "name": "Sabuk Kalguksu (사북칼국수) Haeundae Spicy Gochujang Noodles",
+      "highlight": "Old-School Gem Near Haeundae Market | Thick Gangwon-Style Spicy Kalguksu",
+      "desc": "Beloved retro noodle house near Haeundae Traditional Market serving hearty, thick gochujang-based jang-kalguksu — deeply warming on a cold December day (Wed closed).",
+      "hours": "10:00–21:00 (Wed closed)"
+    },
+    "rec-sabbia": {
+      "name": "Sabbia (사비아) Haeundae Dalmaji Italian Bistro",
+      "highlight": "Dalmaji-gil Date-Night Bistro | Striploin Steak, Scallop Pasta & Wine",
+      "desc": "Warm, stylish Italian dining bistro on Haeundae's Dalmaji Hill serving seared striploin steaks, seafood tomato pasta, scallops, and wine — a great change of pace for dinner.",
+      "hours": "11:30–21:30 (afternoon break — check Naver)"
+    },
+    "rec-dalthai": {
+      "name": "Dal Thai (달타이) Haeundae Dalmaji Thai Kitchen",
+      "highlight": "Popular Dalmaji-gil Thai Spot | Yellow Curry Crab, Pad Thai & Tom Yum",
+      "desc": "Cozy Thai restaurant right near Sabbia on Dalmaji-gil, loved for rich poo phat phong curry, tangy papaya salad, and wok-fired pad thai.",
+      "hours": "11:30–21:30 (subject to change)"
+    },
+    "rec-aroi-bbingbbing": {
+      "name": "Aroi BbingBbing (아로이삥삥) Millak-dong Thai",
+      "highlight": "Casual Millak-dong Thai Diner | Pad Thai, Morning Glory & Green Curry",
+      "desc": "Lively neighborhood Thai eatery near Gwangalli/Millak serving bright, well-balanced Thai classics like pad thai, stir-fried morning glory, and green curry.",
+      "hours": "11:30–21:00 (15:30–17:00 break, LO 20:30)"
+    },
+    "rec-fuan": {
+      "name": "Fuan (푸안) Millak-dong Chinese Dining Pub",
+      "highlight": "Gwangalli Evening Chinese Bistro | Numbing Mala Hotpot & Cream Shrimp",
+      "desc": "Atmospheric modern Chinese dining pub in Millak-dong serving fiery mala hotpots, wide noodles, sweet-and-sour pork, and drinks — great for a cozy winter evening.",
+      "hours": "17:00–00:00 (check Naver)"
+    },
+    "rec-yangsanking": {
+      "name": "Yangsanking Pork Soup (양산왕돼지국밥) Haeundae 24H",
+      "highlight": "Open 24 Hours! Clean Chilled-Pork Broth Ranked Among Haeundae's Best",
+      "desc": "Featured by Busan Ilbo as a top 24/7 pork soup house in Jaesong-dong. Simmered exclusively from front-leg bones with fresh chilled pork for a deep, clean, odor-free broth any hour.",
+      "hours": "Open 24 hours"
+    },
+    "rec-the-jjamppong": {
+      "name": "The Jjamppong (더짬뽕) Haeundae Jaesong-dong",
+      "highlight": "Local Jaesong-dong Favorite | Wok-Fired Seafood Jjamppong Topped with Chives",
+      "desc": "Neighborhood Korean-Chinese favorite in Jaesong-dong prized for smoky, spicy seafood jjamppong piled high with crisp chives and bean sprouts.",
+      "hours": "11:00–20:30 (subject to change)"
+    },
+    "rec-jeonnam-chinsundae": {
+      "name": "Jeonnam Chinsundae Main (전남친순대 본점) Haeundae",
+      "highlight": "Viral Korean SNS Hit! Artisanal Handmade Sundae & Soup",
+      "desc": "Famous across Korean social media for its playful name ('Ex-Boyfriend Sundae' — unforgettable taste!). Offers handmade classic, kimchi, and spicy sundae at its Banyeo-dong flagship.",
+      "hours": "Check Naver Map (closes early when sold out)"
+    },
+    "rec-shinbalwon": {
+      "name": "Sinbalwon (신발원) 70-Year Chinatown Dumplings",
+      "highlight": "Busan Station 70-Year Legend | Crispy Pan-Fried Dumplings & Juicy Bao",
+      "desc": "Iconic 70-year Chinatown dumpling house across from Busan Station! Famous for golden pan-fried mandu, juicy pork buns, and shrimp dumplings (Tue closed; grab pastries/takeout next door at Sinbalwon Oijeon).",
+      "hours": "11:00–20:45 (Tue closed)"
+    },
+    "rec-heejamae": {
+      "name": "Heejamae Grilled Clams (희자매) Songdo Amnam Park",
+      "highlight": "Right by Day 4 Songdo Suspension Bridge! Charcoal Clams, Abalone & Prawns",
+      "desc": "Located right at the Amnam Park seafood strip beside Day 4's Songdo Cable Car & Suspension Bridge — enjoy bubbling cheese scallops, fresh abalone, grilled shrimp, and seafood ramen (Mon closed).",
+      "hours": "10:30–24:00 (Mon closed)"
+    },
+    "rec-jaegi-gukbap": {
+      "name": "Jaegi Pork Rice Soup (재기돼지국밥) Yeongdo Namhang Market",
+      "highlight": "55-Year Yeongdo Market Classic | Clear Ladled-Rice Pork Soup Just Across Bridge",
+      "desc": "55-year local institution inside Yeongdo's Namhang Market right across the bridge from Nampo-dong. Traditional ladled-broth (toryeom) style topped with fresh chives and tender pork (Mon closed).",
+      "hours": "08:00–20:00 (Sun until 19:30, Mon closed)"
+    },
+    "rec-naeho-naengmyeon": {
+      "name": "Naeho Naengmyeon (내호냉면) Birthplace of Busan Milmyeon",
+      "highlight": "100-Year Certified Heritage Shop | Original Inventor of Busan Wheat Noodles",
+      "desc": "Recognized as the birthplace of Busan's iconic milmyeon and decorated with over a decade of Blue Ribbon awards. Deep Hanwoo beef broth with nostalgic handmade noodles.",
+      "hours": "10:30–18:30"
+    },
+    "rec-yuwon": {
+      "name": "Yuwon (유원) Jungang-dong Old-School Chinese",
+      "highlight": "Hidden Gem Next to Nampo | Wok-Fired Ganjjajang & Crispy Fried Pork",
+      "desc": "Tucked in a Jungang-dong basement and run by an ethnic-Chinese chef — celebrated by locals for smoky ganjjajang topped with a fried egg, crispy pork tempura, and Cantonese noodles.",
+      "hours": "11:00–20:30 (15:00–17:00 break)"
+    },
+    "rec-hwabok-banjeom": {
+      "name": "Hwabokbanjeom (화복반점) Yeongdo Harbor-View Chinese",
+      "highlight": "Yeongdo Local Pick | Bright Hilltop Dining + Rich Seafood Jjamppong",
+      "desc": "Clean, bright hilltop Chinese eatery in Yeongdo's Cheonghak-dong with harbor glimpses, beloved by locals for rich seafood jjamppong, jjajangmyeon, and crisp tangsuyuk.",
+      "hours": "11:30–21:30 (irregular days off — check Naver)"
+    },
+    "rec-chosun-kalguksu": {
+      "name": "Chosun Kalguksu Dong-A Univ. (조선칼국수 동아대점)",
+      "highlight": "Hadan Campus Classic | Hearty Hand-Cut Noodles + Pajeon & Makgeolli",
+      "desc": "Beloved budget-friendly campus institution in Hadan (on the way to Dadaepo) serving big bowls of hand-cut kalguksu alongside crispy seafood pancakes and kettles of makgeolli.",
+      "hours": "10:00–Late night (subject to change)"
+    },
+    "rec-donga-snack": {
+      "name": "Donga Snack (동아분식) Hadan Retro Korean Diner",
+      "highlight": "Budget Campus Favorite | Ramen Rice Soup, Tuna Fried Rice & Dumplings",
+      "desc": "Nostalgic neighborhood snack bar near Dong-A University serving comforting, super-affordable ramen soup with rice, tuna fried rice, and mandu.",
+      "hours": "10:00–20:00 (subject to change)"
+    },
+    "rec-chilam-manjang": {
+      "name": "Chilam Manjang (칠암만장) Gijang Charcoal Eel & Pot Rice",
+      "highlight": "Stylish White Gijang Villa | Bamboo-Charcoal Freshwater Eel + Stone-Pot Rice",
+      "desc": "Refined coastal restaurant in Gijang Ilgwang grilling antibiotic-free freshwater eel over bamboo charcoal in soy and gochujang glazes, served with freshly cooked stone-pot rice and banchan.",
+      "hours": "11:00–20:00 (Mon–Fri 15:30–17:00 break)"
+    },
+    "rec-eochon-bapsang": {
+      "name": "Eochon Bapsang (어촌밥상) Gijang Grilled Fish Set",
+      "highlight": "No-Frills Gijang Specialist | Two-Item Menu of Crispy Charcoal-Grilled Fish",
+      "desc": "Focused local favorite in Gijang Ilgwang serving just two dishes: Assorted Grilled Fish Set and Grilled Mackerel Set — crisp skin, juicy flaky flesh, soybean stew, and seaweed sides.",
+      "hours": "11:00–21:00 (subject to change)"
+    },
+    "rec-millstone-kalguksu": {
+      "name": "Millstone Handmade Noodles (맷돌손칼국수) Songjeong",
+      "highlight": "TV-Featured Value Pick | Songjeong Hand-Cut Perilla & Seafood Kalguksu",
+      "desc": "Popular local noodle spot in Songjeong between Gijang and Haeundae, featured on Busan TV for great value, bouncy hand-cut noodles, and rich warming perilla-seed broth.",
+      "hours": "11:00–20:00 (irregular days off — check Naver)"
+    },
+    "rec-songbujang-galbi": {
+      "name": "Songbujang Grilled Spareribs (송부장돼지갈비) Seo-dong",
+      "highlight": "Geumjeong-gu Local Classic | Sweet-Savory Charcoal Marinated Pork Ribs",
+      "desc": "Well-loved neighborhood charcoal grill in Seo-dong serving juicy, fruit-marinated pork galbi at friendly local prices.",
+      "hours": "16:00–22:30 (subject to change)"
+    },
+    "rec-hapcheon-illyu": {
+      "name": "Hapcheon Illyu Pork Soup (합천일류돼지국밥) Sasang 24H",
+      "highlight": "10 Min from Airport + 24H! Legendary Garlic-Loaded Pork Soup & Udon",
+      "desc": "Iconic 24-hour Sasang powerhouse crowned with a generous mound of minced garlic and chili paste — try the pork-soup udon too! Ideal after Day 1 arrival or before Day 5 departure.",
+      "hours": "Open 24 hours"
+    },
+    "rec-choeppyeodagu": {
+      "name": "Choeppyeodagu Hangover Soup (최뼈다구해장국) Sasang",
+      "highlight": "Sasang Value Icon | Three Meaty Pork Backbones & Soft Greens for ₩10,000",
+      "desc": "5 min walk from Gwaebeop Renecite Light Rail Stn. Hearty earthenware pots packed with tender pork neck bones, potatoes, and melt-in-your-mouth dried cabbage greens.",
+      "hours": "09:30–21:30 (subject to branch)"
+    },
+    "rec-manho-galmi": {
+      "name": "Manho Galmi Shabu-Shabu (만호갈미샤브샤브) Myeongji",
+      "highlight": "Busan Nakdong Estuary Specialty | Sweet Crisp Surf-Clam Shabu-Shabu",
+      "desc": "Regional delicacy unique to Busan's Myeongji estuary! Swish sweet, crunchy galmi surf clams in clear seafood broth and eat with thinly sliced pork belly, then finish with noodles or porridge.",
+      "hours": "11:00–21:30 (Last order 20:30)"
+    },
+    "rec-banco-pizza": {
+      "name": "BANCO (방코) Myeongji Wood-Fired Brick-Oven Pizza",
+      "highlight": "Gallery-Like Curved Red-Brick Architecture | Neapolitan Pizza & Truffle Pasta",
+      "desc": "Architectural red-brick wood-fired pizzeria in Myeongji near the airport — airy glass courtyard, chewy Neapolitan margherita & Bismarck pizzas, and truffle mushroom pasta (No Kids Zone).",
+      "hours": "11:30–20:30 (14:30–17:00 break)"
+    },
+    "rec-geumhwaru": {
+      "name": "Geumhwaru (금화루) Deokcheon 30-Year Chinese Diner",
+      "highlight": "YouTube-Featured 30-Year Alley Gem | Chili Jjamppong, Sichuan Jjajang & Tangsuyuk",
+      "desc": "Hidden 30-year neighborhood Chinese restaurant in Deokcheon-dong praised by Korean food YouTubers for spicy chili jjamppong, clean non-greasy Sichuan jjajang, and crisp pork tangsuyuk.",
+      "hours": "11:00–20:00 (subject to change)"
     }
   }
 };
