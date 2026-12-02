@@ -18,16 +18,18 @@ export default {
     "shopTabLabel": "Picks",
     "shopTabSub": "Shop & Dine",
     "shopHeader": {
-      "kicker": "✨ Curated Shopping, Local Eats, Cafes & Money Exchange",
+      "kicker": "✨ Curated Scenic Spots, Shopping, Local Eats, Cafes & Money Exchange",
       "title": "Optional Picks Along Your Route",
       "badges": [
-        "🛍️ EMIS & Select Shops",
+        "🌿 Scenic Spots",
+        "🛍️ Brands & Select Shops",
         "🍜 Curated Food & Cafes",
         "🔄 Synced Wishlist"
       ]
     },
     "shopCategories": [
       "All",
+      "🌿 Scenic Spots",
       "⭐ Must-Visit Brands",
       "🛍️ Select Shops",
       "🎁 Lifestyle & Gifts",
@@ -1134,6 +1136,84 @@ export default {
       "highlight": "Top High-Rate Exchange Booths in Nampo-dong",
       "desc": "Need extra cash while exploring Bupyeong Market and Gwangbok-ro on Day 4? Youngjin (영진환전소), Woori (우리환전소), and Money Box Nampo Main near Nampo Station all offer strong rates.",
       "hours": "09:00–21:00"
+    },
+    "spot-ahopsan": {
+      "name": "Ahopsan Forest (아홉산숲)",
+      "highlight": "400-Year-Old Private Bamboo Forest | K-Drama Filming Location",
+      "desc": "A serene private bamboo and cypress forest tended by one family for nearly 400 years in Gijang, famous from 'The King: Eternal Monarch' and 'Kingdom'. Easy, peaceful winter forest walk. Admission: Adult ₩8,000 / Senior ₩7,000 / Youth ₩5,000. Easy Uber add-on on Day 2.",
+      "hours": "Dec–Feb 09:00–17:00 (Last entry 16:00) / Mar–Nov 09:00–18:00"
+    },
+    "spot-dongbaekseom": {
+      "name": "Dongbaekseom Island (동백섬)",
+      "highlight": "30-Min Scenic Coastal Boardwalk | Gwangan Bridge Night View & APEC House",
+      "desc": "Lush coastal headland right next to Haeundae Beach with an easy seaside boardwalk, the Mermaid Statue, and Nurimaru APEC House. Great at sunset for illuminated Gwangan Bridge views and early December camellia blooms.",
+      "hours": "Trails open 24h free (APEC House 09:00–17:00, Mon closed)"
+    },
+    "spot-dadaepo": {
+      "name": "Dadaepo Beach (다대포해수욕장)",
+      "highlight": "Busan's Best Sunset Beach | Wide Sandy Shore at Nakdong Estuary",
+      "desc": "Directly accessible at the end of Metro Line 1 in western Busan, far quieter than Haeundae and celebrated as Busan's #1 sunset spot. Note: The Sunset Fountain of Dream runs Apr–Oct (off in December), but winter sunsets and plaza lights are still gorgeous.",
+      "hours": "Beach open 24h free (Musical fountain closed in Dec)"
+    },
+    "spot-samnak": {
+      "name": "Samnak Ecological Park (삼락생태공원)",
+      "highlight": "Huge Riverside Wetland Near Gimhae Airport | Winter Reeds & Migratory Birds",
+      "desc": "Sprawling Nakdong River ecological park right beside Gwaebeop Renecite Light Rail Station and minutes from Gimhae Airport. Famous for spring cherry blossoms and peaceful winter reed beds and birdwatching.",
+      "hours": "Open 24h free"
+    },
+    "rec-eunssom": {
+      "name": "Eunssom (은쏨) Haeridan-gil Tarts & Bakery",
+      "highlight": "Haeridan-gil Artisan Bakery | Portuguese Egg Tarts, Pecan Tarts & Pumpkin Cake",
+      "desc": "Cozy artisan dessert shop tucked in Haeundae's Haeridan-gil, loved for flaky caramelized egg tarts, rich chocolate pecan tarts, and dense pumpkin cheesecake. Check Naver Map before visiting as off-days vary.",
+      "hours": "12:00–19:00 (Irregular days off — check Naver)"
+    },
+    "rec-maru-patbingsu": {
+      "name": "Maru Patbingsu & Red Bean Porridge Main (마루팥빙수단팥죽 본점)",
+      "highlight": "50-Year Red Bean Legend | Warm Winter Red Bean Porridge & Buns",
+      "desc": "Beloved 50-year traditional red bean dessert spot near Busan Station (Choryang), featured on Korean TV. Alongside classic old-school shaved ice, its warm, gently sweet red bean porridge (danpatjuk) and freshly baked red bean buns are perfect for chilly December weather.",
+      "hours": "11:00–21:30 (Last order 21:20)"
+    },
+    "rec-rawandsweet": {
+      "name": "Raw & Sweet (로우앤스윗) Haeridan-gil Bakery",
+      "highlight": "4.9★ White European-Style Bakery | Crisp Canelés & Financiers from 8 AM",
+      "desc": "Right next to Eunssom in Haeridan-gil! Opens early at 8 AM with crisp-outside, custardy canelés, buttery financiers, croissants, and scones — super convenient before or after Day 3's Sky Capsule ride.",
+      "hours": "08:00–19:00"
+    },
+    "rec-heideun": {
+      "name": "Heideun (헤이든) Gijang 3-Story Ocean-View Cafe",
+      "highlight": "Iconic Gijang Ilgwang Glass-Wall Ocean Cafe | Signature Einspänner & Salt Bread",
+      "desc": "Landmark 3-story architectural bakery cafe in Gijang Ilgwang with floor-to-ceiling ocean windows and terraced seaside seating. Known for its signature Heideun Einspänner, Cinnamon Cream Latte, coconut bread, and salt bread.",
+      "hours": "11:00–20:00"
+    },
+    "shop-bracket-table": {
+      "name": "BRACKET TABLE (브라켓테이블) Jeonpo Tableware Shop",
+      "highlight": "Iconic Cream-White Jeonpo Showroom | Ceramic Plates, Mugs & Kitchen Goods",
+      "desc": "One of Jeonpo's most popular lifestyle & kitchenware showrooms, styled like a European home magazine. Packed with curated plates, mugs, cutlery, and table accents at very approachable prices.",
+      "hours": "12:00–20:00"
+    },
+    "shop-nous-select": {
+      "name": "NOUS SELECT (누셀렉) Jeonpo Bags & Select Shop",
+      "highlight": "Trendy Jeonpo Curated Boutique | Shoulder Bags, Scarves, Woodware & Scents",
+      "desc": "Tucked at the entrance to Jeonpo Cafe Street (7 min walk from Jeonpo Stn. Exit 8), curating stylish everyday shoulder bags (₩20,000–30,000 range), scarves, wooden tableware, home scents, and decor.",
+      "hours": "12:00–19:00"
+    },
+    "shop-breeze-archive": {
+      "name": "Breeze Archive (브리즈아카이브) Gwangalli Select Shop",
+      "highlight": "Open Daily in Gwangalli | Indie Apparel, Tableware, Holiday Gifts & Lockers",
+      "desc": "Warm, minimalist 2F select shop in Gwangalli curating Korean indie apparel, practical homeware, fragrances, and December Christmas cards/gifts — with handy small storage lockers by the entrance.",
+      "hours": "11:00–19:00"
+    },
+    "shop-cosymosy": {
+      "name": "Cosymosy (코지모지) Gwangalli Lifestyle Goods",
+      "highlight": "Viral Korean Gift & Goods Brand | Coasters, Cutlery, Calendars & Cards",
+      "desc": "Busan branch of the wildly popular Korean gift & stationery brand, filled with witty greeting cards, illustrated coasters, cute cutlery, desk calendars, keychains, and holiday gifts. Easy to pair with Breeze Archive in Gwangalli.",
+      "hours": "11:00–19:00"
+    },
+    "shop-ikea-dongbusan": {
+      "name": "IKEA Dongbusan (이케아 동부산점)",
+      "highlight": "Right Next to Lotte Outlet East Busan! Indoor Backup + Swedish Bistro",
+      "desc": "Located right inside Osiria Tourism Complex next to Day 2's Lotte Premium Outlets and Skyline Luge — a great warm indoor backup if December coastal winds get chilly, with Korea-exclusive seasonal items and a 3F Swedish restaurant.",
+      "hours": "Mon–Thu 11:00–20:00 / Fri 11:00–21:00 / Sat–Sun 10:00–21:00"
     }
   }
 };
