@@ -43,7 +43,10 @@ export default {
       "Day 4 남포동",
       "Day 5 서면/전포"
     ],
-    "externalMapLabel": "🗺️ 김 가이드 부산 전체 지도 열기 (142곳) ↗",
+    "externalMaps": {
+      "guide-kim": "🗺️ 김 가이드 부산 전체 지도 열기 (142곳) ↗",
+      "naver-busan": "📍 네이버 지도 부산 저장 리스트 열기 (부산) ↗"
+    },
     "countdownAlertText": "🔔 도착 72시간 전 골든타임 진입! 지금(11/29 저녁~12/1) 공식 사이트에서 대한민국 전자입국신고서(e-Arrival Card)를 무료로 작성할 수 있습니다.",
     "heroShortcuts": [
       "숙소로 길찾기",

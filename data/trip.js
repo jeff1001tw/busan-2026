@@ -43,9 +43,19 @@ export const TRIP_META = {
     "Day 4 南浦洞",
     "Day 5 西面/田浦",
   ],
-  externalMapLabel: "🗺️ 開啟金導遊完整釜山地圖（142 處）↗",
-  externalMapUrl:
-    "https://www.google.com/maps/d/viewer?mid=1aIjjjtz50K5-8f58za_CSx7P4T4a1rY&hl=zh-TW",
+  externalMaps: [
+    {
+      id: "guide-kim",
+      label: "🗺️ 開啟金導遊完整釜山地圖（142 處）↗",
+      url: "https://www.google.com/maps/d/viewer?mid=1aIjjjtz50K5-8f58za_CSx7P4T4a1rY&hl=zh-TW",
+      primary: true,
+    },
+    {
+      id: "naver-busan",
+      label: "📍 開啟 Naver Map 釜山收藏夾（부산）↗",
+      url: "https://naver.me/xKycriLq",
+    },
+  ],
   countdownAlertDays: 3,
   countdownAlertText:
     "🔔 進入抵達前 72 小時黃金期！現在（11/29 晚間～12/1）可至官網免費填寫韓國電子入境卡（e-Arrival Card）。",

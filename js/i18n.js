@@ -486,6 +486,15 @@ export function mergeTripLocale(baseTrip, overlay) {
     countdownAlertDays: baseMeta.countdownAlertDays,
     mapProviders: baseMeta.mapProviders,
     externalMapUrl: baseMeta.externalMapUrl,
+    externalMaps: Array.isArray(baseMeta.externalMaps)
+      ? baseMeta.externalMaps.map((m, idx) => ({
+          ...m,
+          label:
+            ovMeta.externalMaps?.[m.id] ??
+            ovMeta.externalMaps?.[idx] ??
+            m.label,
+        }))
+      : baseMeta.externalMaps,
     shopCategories,
     shopDayFilters,
     shopHeader: baseMeta.shopHeader

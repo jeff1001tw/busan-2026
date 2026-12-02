@@ -43,7 +43,10 @@ export default {
       "Day 4 Nampo-dong",
       "Day 5 Seomyeon/Jeonpo"
     ],
-    "externalMapLabel": "🗺️ Open Guide Kim's Full Busan Map (142 Spots) ↗",
+    "externalMaps": {
+      "guide-kim": "🗺️ Open Guide Kim's Full Busan Map (142 Spots) ↗",
+      "naver-busan": "📍 Open Naver Map Busan Saved List (부산) ↗"
+    },
     "countdownAlertText": "🔔 72-hour pre-arrival window is open! Fill out the free Korea e-Arrival Card on the official website now (Nov 29 evening – Dec 1).",
     "heroShortcuts": [
       "Back to Hotel",

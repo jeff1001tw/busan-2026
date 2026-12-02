@@ -1,8 +1,8 @@
-import * as BASE_TRIP from "../data/trip.js?v=20261201d";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261201d";
-import { getUiStrings, mergeTripLocale } from "./i18n.js?v=20261201d";
+import * as BASE_TRIP from "../data/trip.js?v=20261201e";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261201e";
+import { getUiStrings, mergeTripLocale } from "./i18n.js?v=20261201e";
 
-const ASSET_VERSION = "20261201d";
+const ASSET_VERSION = "20261201e";
 const STORAGE_PREFIX = BASE_TRIP.TRIP_META.storagePrefix;
 const STORAGE_TAB_KEY = `${STORAGE_PREFIX}_tab_v1`;
 const STORAGE_LANG_KEY = `${STORAGE_PREFIX}_lang_v1`;
@@ -1040,6 +1040,18 @@ function renderShop() {
 
   const shopHeader = TRIP_META.shopHeader || {};
   const shopBadges = shopHeader.badges || [];
+  const externalMaps =
+    Array.isArray(TRIP_META.externalMaps) && TRIP_META.externalMaps.length
+      ? TRIP_META.externalMaps
+      : TRIP_META.externalMapUrl
+        ? [
+            {
+              label: TRIP_META.externalMapLabel,
+              url: TRIP_META.externalMapUrl,
+              primary: true,
+            },
+          ]
+        : [];
 
   panel.innerHTML = `
     <div class="day-header">
@@ -1056,16 +1068,21 @@ function renderShop() {
           : ""
       }
       ${
-        TRIP_META.externalMapUrl
+        externalMaps.length
           ? `<div class="chk-actions" style="margin-top: 10px">
+              ${externalMaps
+                .map(
+                  (m) => `
               <a
-                class="mini-btn primary"
-                href="${TRIP_META.externalMapUrl}"
+                class="mini-btn${m.primary ? " primary" : ""}"
+                href="${escapeHtml(m.url)}"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                ${escapeHtml(TRIP_META.externalMapLabel)}
-              </a>
+                ${escapeHtml(m.label)}
+              </a>`,
+                )
+                .join("")}
             </div>`
           : ""
       }
