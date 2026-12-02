@@ -235,20 +235,9 @@ export const PLACES = {
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJA-dkTW_raDUR0YFQ1gI-zZc",
   },
-  composeBeomnaegol: {
-    id: "composeBeomnaegol",
-    dayTag: "Day 2",
-    name: "Compose Coffee 凡內谷店（컴포즈커피 범내골점）",
-    shortName: "Compose Coffee 凡內谷店（距飯店最近）",
-    naverQuery: "컴포즈커피 범내골점",
-    address: "9 Sincheon-daero 65beon-gil, Busanjin District, Busan (Dain Royal Palace 1F)",
-    hours: "07:00–22:00｜離飯店最近的 Compose（步行 4–5 分鐘），釜山起家國民咖啡、美式 ₩1,500 起",
-    gmaps:
-      "https://www.google.com/maps/search/?api=1&query=Compose+Coffee+9+Sincheon-daero+65beon-gil+Busanjin-gu+Busan",
-  },
   megaBeomcheon: {
     id: "megaBeomcheon",
-    dayTag: "Day 2",
+    dayTag: "全程住宿",
     name: "Mega MGC Coffee 凡川店（메가MGC커피 범천점）",
     shortName: "Mega Coffee 凡川店（飯店隔壁 1 分鐘）",
     naverQuery: "메가MGC커피 범천점",
@@ -257,17 +246,6 @@ export const PLACES = {
     gmaps:
       "https://www.google.com/maps/search/?api=1&query=Mega+MGC+Coffee+23+Hwangnyeong-daero+Busanjin-gu+Busan",
   },
-  blushaakBeomcheon: {
-    id: "blushaakBeomcheon",
-    dayTag: "Day 2",
-    name: "Blu Shaak Coffee 凡川店（블루샥 범천점）",
-    shortName: "Blu Shaak 凡川店（釜山必喝鮮奶油拿鐵）",
-    naverQuery: "블루샥 범천점",
-    address: "14 Jungang-daero 635beon-gil, Busanjin District, Busan",
-    hours: "平日早間 08:00 前後開門｜距飯店步行 4 分鐘（Compose 旁 40m），釜山名店必喝招牌 Shaak Latte；同區還有 TenPercent Coffee",
-    gmaps:
-      "https://www.google.com/maps/search/?api=1&query=Blu+Shaak+14+Jungang-daero+635beon-gil+Busanjin-gu+Busan",
-  },
   composeGijang: {
     id: "composeGijang",
     dayTag: "Day 2",
@@ -275,9 +253,31 @@ export const PLACES = {
     shortName: "Compose Coffee 機張市場店（市場入口）",
     naverQuery: "컴포즈커피 기장시장점",
     address: "106 Eumnae-ro, Gijang-eup, Gijang-gun, Busan (1F)",
-    hours: "早間至 24:00｜就在機張市場入口旁（離機張名品螃蟹步行 2–3 分鐘），不想端咖啡搭 40 分鐘 Uber 可下車再買",
+    hours: "早間至 24:00｜就在機張市場入口旁（離機張名品螃蟹步行 2–3 分鐘），釜山起家國民咖啡、美式 ₩1,500 起",
     gmaps:
       "https://www.google.com/maps/search/?api=1&query=Compose+Coffee+106+Eumnae-ro+Gijang-eup+Gijang-gun+Busan",
+  },
+  tenpercentGijang: {
+    id: "tenpercentGijang",
+    dayTag: "Day 2",
+    name: "TenPercent Coffee 機張市場店（텐퍼센트커피 기장시장점）",
+    shortName: "TenPercent Coffee 機張市場店（Compose 隔壁）",
+    naverQuery: "텐퍼센트커피 기장시장점",
+    address: "108-1 Eumnae-ro, Gijang-eup, Gijang-gun, Busan (102)",
+    hours: "早間至 18:30｜就在 Compose 隔壁 10 公尺、店內寬敞！釜山精品平價品牌，必喝維也納鮮奶油咖啡＆深焙拿鐵",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=TenPercent+Coffee+108-1+Eumnae-ro+Gijang-eup+Gijang-gun+Busan",
+  },
+  adenGijang: {
+    id: "adenGijang",
+    dayTag: "Day 2",
+    name: "Aden Boulangerie 機張市場店（아덴블랑제리 기장시장점）",
+    shortName: "Aden 烘焙咖啡 機張市場店（可坐著喝）",
+    naverQuery: "아덴블랑제리 기장시장점",
+    address: "95 Eumnae-ro, Gijang-eup, Gijang-gun, Busan",
+    hours: "機張市場入口斜對面（距 Compose 僅 50 公尺）｜慶州／釜山人氣烘焙咖啡館，想內用歇腳配可頌麵包首選",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=Aden+Boulangerie+95+Eumnae-ro+Gijang-eup+Gijang-gun+Busan",
   },
   crab: {
     id: "crab",
@@ -666,32 +666,32 @@ export const DAYS = [
     tabSub: "12/3 四",
     dateISO: "2026-12-03",
     kicker: "DAY 2 · 12/3（週四・平日）",
-    title: "晨間買咖啡 ➔ 機張現蒸螃蟹 ➔ 斜坡滑車 ➔ 海東龍宮寺 ➔ 樂天 Outlet ➔ 西面螞蟻家",
+    title: "機張市場咖啡 ➔ 現蒸螃蟹 ➔ 斜坡滑車 ➔ 海東龍宮寺 ➔ 樂天 Outlet ➔ 西面螞蟻家",
     uberSummary: "當日 Uber 預估：₩60,600～72,600",
     stops: [
       {
-        id: "d2-0",
-        time: "08:45",
-        title: "晨間買咖啡（Compose Coffee／飯店隔壁 Mega／釜山 Blu Shaak）",
-        badges: [
-          { type: "food", text: "☕ 07:00–08:00 營業｜出發前先來一杯" },
-          { type: "pass-blue", text: "🎟️ 留意入住有無送隔壁 Mega Coffee 券" },
-        ],
-        desc: "去市場吃螃蟹前先提神！① 最省腳力：飯店隔壁 1 分鐘「Mega Coffee 凡川店」（飯店 19 號 ➔ 門市 23 號，住客常收到櫃檯贈送的免費兌換券）；② 專程喝 Compose Coffee：過馬路步行 4–5 分鐘到「Compose Coffee 凡內谷店」（07:00 開門，釜山起家國民咖啡）；③ 質感升級推薦：同一轉角步行 4 分鐘的釜山名店「Blu Shaak 凡川店」（必喝招牌鮮奶油拿鐵 Shaak Latte，旁 40m 同棟還有釜山精品平價品牌 TenPercent Coffee）。💡 小提醒：不想端著咖啡坐 40 分鐘 Uber，也可直接搭車到機張市場入口的「Compose Coffee 機張市場店」下車買完再走 2 分鐘去吃螃蟹！",
-        places: ["composeBeomnaegol", "megaBeomcheon", "blushaakBeomcheon", "composeGijang"],
-      },
-      {
         id: "d2-1",
-        time: "09:15",
-        title: "西面飯店 ➔ 機張（Uber）",
+        time: "09:05",
+        title: "西面飯店 ➔ 機張市場（Uber）",
         isTransit: true,
         badges: [{ type: "uber", text: "🚕 Uber 約 40 分｜₩22,000–27,000" }],
-        desc: "從飯店出發搭 Uber 直奔東釜山機張（比搭地鐵轉東海線再轉車省下約 50 分鐘）。",
-        places: ["crab"],
+        desc: "從飯店出發搭 Uber 直奔東釜山機張市場入口（比搭地鐵轉東海線再轉車省下約 50 分鐘），下車先買杯咖啡暖身再進市場吃螃蟹。",
+        places: ["composeGijang", "crab"],
+      },
+      {
+        id: "d2-0",
+        time: "09:45",
+        title: "機張市場晨間咖啡（Compose Coffee／TenPercent／Aden 烘焙咖啡）",
+        badges: [
+          { type: "food", text: "☕ 市場入口 50 公尺內 3 選｜走去吃螃蟹僅 2–3 分" },
+          { type: "pass-blue", text: "✨ 下車現買免拎咖啡搭 Uber" },
+        ],
+        desc: "抵達機張市場入口「邑內路」50 公尺內就聚集 3 間高人氣咖啡店：① Compose Coffee 機張市場店（읍내로 106）：釜山起家國民平價咖啡，快速外帶美式 ₩1,500 起最方便；② TenPercent Coffee 機張市場店（읍내로 108-1，就在 Compose 隔壁 10m）：主打前 10% 精品豆、店內寬敞，必喝維也納鮮奶油咖啡＆深焙拿鐵；③ Aden Boulangerie 機張市場店（읍내로 95，斜對面）：慶州／釜山超人氣烘焙咖啡館，想先坐著喝杯熱拿鐵配可頌麵包可選這間。",
+        places: ["composeGijang", "tenpercentGijang", "adenGijang"],
       },
       {
         id: "d2-2",
-        time: "10:00",
+        time: "10:10",
         title: "機張名品螃蟹 Premium Crab Busan",
         badges: [{ type: "food", text: "🦀 早午餐｜09:30–21:00" }],
         desc: "現蒸松葉蟹＆蟹膏炒飯：09:30 開門即前往，完美避開正午排隊人潮。現場挑選活蟹現秤清蒸，肉質鮮甜飽滿，最後必加點濃郁「蟹膏炒飯」。",
