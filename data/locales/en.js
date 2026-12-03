@@ -154,7 +154,7 @@ export default {
       "title": "✈️ Gimhae Airport Arrival & Departure Tips (2026 Field-Tested)",
       "taxiCardZh": "Show to Uber/taxi driver: \"I'm in front of Domestic Gate 1\"",
       "arrivalTitle": "🛬 Arriving at Gimhae Airport (Day 1 · 20:00)",
-      "departureTitle": "🛫 Departing Gimhae Airport (Day 5 · 18:05 / 20:50 flight)",
+      "departureTitle": "🛫 Departing Gimhae Airport (Day 5 · 17:45 / 20:50 flight)",
       "arrival": [
         {
           "strong": "① Pick up Visit Busan Pass (Gate 4 Kiosk)",
@@ -175,20 +175,24 @@ export default {
       ],
       "departure": [
         {
-          "strong": "① Weigh Bags Before Lining Up for Check-In",
-          "text": "Use the airport scales first to verify carry-on (Tigerair limit: 2 bags, 10 kg total) and checked luggage weights so you don't have to repack at the counter. (Note: morning flights before 10:00 need 3 hours early; for our 20:50 flight, arriving at 18:05 is just right.)"
+          "strong": "① Scan Tax Refund BEFORE Bag Drop! 2F Gate 4 Right Kiosks (Global Blue & NICE Tax Free)",
+          "text": "Do NOT check bags first! Bring your passport + all paper tax refund slips (skip slips marked 즉시/Immediate) to the 5 kiosks on the right side of 2F Gate 4. If the screen shows ⭕, proceed to check-in; if it shows ❌ (usually single refund ≥ ₩75,000 or unreadable Global Blue barcode), bring the unopened goods + slip to the adjacent Gate 4 Customs desk (06:30–21:00) for a stamp and snap a photo of stamped Global Blue slips."
         },
         {
-          "strong": "② Eat on 3F Before Security",
+          "strong": "② Weigh Bags Before Lining Up for Check-In",
+          "text": "Use the airport scales first to verify carry-on (Tigerair limit: 2 bags, 10 kg total) and checked luggage weights so you don't have to repack at the counter. Arriving at 17:45 for the 20:50 flight leaves comfortable buffer for tax refund queues."
+        },
+        {
+          "strong": "③ Eat on 3F Before Security",
           "text": "Try \"명가의 뜰 Korean Dining\" on 3F. Past security, the airside area is tiny, cafes fill up fast, and gate seating isn't comfortable."
         },
         {
-          "strong": "③ Last-Minute Souvenir Restock",
-          "text": "After passport control, the airside convenience store is handy for picking up last snacks and drinks."
+          "strong": "④ After Security, Turn Right Immediately to Gate 4 Tax Refund Counter (06:30–21:00)",
+          "text": "Gimhae airside has only ONE manned refund desk opposite Gate 4 (no cash kiosk; brief shift break possible around 17:20–18:20) — go here BEFORE the lounge! Present your passport + all NICE Tax Free and Global Blue slips. Request KRW cash for both (easy to spend at airside stores); if Global Blue requires card refund, fill in your card number and drop the stamped slip into the Global Blue mailbox (2–4 weeks)."
         },
         {
-          "strong": "④ Sky Hub Lounge (06:30–21:30, last entry 21:00)",
-          "text": "Walk-in is USD$45 (~NT$1,400+), or ~40% off (~NT$898) pre-booked online. Up to 3 hours with hot spicy pork, tteokbokki, instant noodles, coffee, and free draft beer. One pass accesses both wings: ① East Wing near Gates 2–3 (top pick! Opened 2025, spacious seats, pho & massage chairs); ② West Wing near Gates 9–10 (runway-view window bar for beer). If you have under 1 hour left after security, just eat on 3F and skip the lounge."
+          "strong": "⑤ Sky Hub Lounge (06:30–21:30, last entry 21:00) & Airside Convenience Store",
+          "text": "After collecting your refund, pick up last snacks at the airside convenience store or relax at Sky Hub Lounge (walk-in USD$45, ~NT$898 online, up to 3 hrs with hot food & draft beer). One pass accesses both wings: ① East Wing Gates 2–3 (top pick, opened 2025, spacious with pho & massage chairs); ② West Wing Gates 9–10 (runway-view bar). Skip if under 1 hour remains."
         }
       ]
     }
@@ -702,7 +706,7 @@ export default {
       "tabLabel": "Day 5",
       "tabSub": "12/6 Sun",
       "kicker": "DAY 5 · 12/6 (Sun)",
-      "title": "London Bagel (Optional) ➔ Jeonpo Cafe Street & Seomyeon ➔ 20:50 Flight Home",
+      "title": "London Bagel (Optional) ➔ Jeonpo & Seomyeon ➔ Airport Tax Refunds ➔ 20:50 Flight",
       "uberSummary": "Est. Daily Uber: ₩18,000–26,800",
       "stops": {
         "d5-1": {
@@ -725,24 +729,34 @@ export default {
           "badges": [
             "🛍️ 10:00–22:00 | Final Shopping Run",
             "👜 Lotte Seomyeon 2F Matin Kim / 5F TNF / 7F Marithé",
-            "🧴 Pack Liquids >100ml in Checked Bags at Hotel"
+            "🧾 Print Lotte Dept. Tax Slip on 1F | Liquids >100ml in Checked Bag"
           ],
-          "desc": "Browse affordable fashion and accessories in the heated Seomyeon Underground Mall, then make a final restock run at Olive Young Seomyeon Town Flagship, Daiso, and Lotte Dept. Store Seomyeon (B1 Samjin Eomuk ambient gift sets, 2F Matin Kim, 5F The North Face White Label, 7F Marithé François Girbaud). Remember to pack any toners, serums, or cleansing oils over 100ml into your checked suitcase when picking up luggage at 17:15."
+          "desc": "Browse affordable fashion and accessories in the heated Seomyeon Underground Mall, then make a final restock run at Olive Young Seomyeon Town Flagship (instant tax refund ≥₩15,000), Daiso, and Lotte Dept. Store Seomyeon (B1 Samjin Eomuk, 2F Matin Kim, 5F The North Face White Label, 7F Marithé). For Lotte Dept. purchases, print your paper tax refund slip at the 1F Tax Refund kiosk first; pack any liquids over 100ml into your checked bag when returning to the hotel at 17:00."
         },
         "d5-4": {
-          "title": "Pick Up Luggage at Hotel ➔ Gimhae Int'l Airport",
+          "title": "Hotel Luggage Pickup & Sort Tax Slips ➔ 17:15 Uber to Gimhae Airport",
           "badges": [
-            "🚕 17:30 Uber 25–35 min | ₩18,000–22,000"
+            "🚕 17:15 Uber 25–35 min | ₩18,000–22,000",
+            "🧾 Fill Blank Global Blue / NICE Slips & Count Total"
           ],
-          "desc": "Return to the hotel to collect your stored bags and call an Uber promptly at 17:30 for Gimhae International Airport."
+          "desc": "Return 15 min early to collect luggage and organize tax slips: ① Set aside slips marked 즉시/Immediate (already refunded at checkout — skip at airport); ② Put all Global Blue and NICE Tax Free paper slips into one envelope, count the total, and fill in any blank English name, passport number, nationality & signature fields; ③ Keep any unopened item with a single-slip refund ≥₩75,000 (~₩1M+ spend) easy to reach for customs. Call Uber at 17:15 sharp."
+        },
+        "d5-tax": {
+          "title": "Gimhae Airport 2F Gate 4 Tax Refund Validation (Global Blue & NICE Tax Free)",
+          "badges": [
+            "🚨 Scan BEFORE Checking Bags! 2F Gate 4 Right Side",
+            "🧾 Both Brands at Same Kiosks | ⭕ Check In · ❌ Customs Stamp"
+          ],
+          "desc": "DO THIS BEFORE BAG DROP! Head to the right side of 2F Departures Gate 4 (near the convenience store / C–D zone; 5 multi-language kiosks). Scan your passport, then scan every NICE Tax Free and Global Blue slip: ① ⭕ means electronically approved — go ahead and check your bags; ② ❌ (common for single refund ≥₩75,000 or unreadable Global Blue barcodes) means you must bring your passport + slip + unopened goods to the adjacent Gate 4 Customs desk (06:30–21:00) for a stamp; ③ NICE scans smoothly here; for stamped Global Blue slips, snap a photo and keep your credit card number handy in case mailbox refund is needed."
         },
         "d5-5": {
-          "title": "Gimhae Int'l Airport (Weigh Bags ➔ 3F Dinner or Sky Hub Lounge)",
+          "title": "Check-In & Bag Drop ➔ Airside Gate 4 Cash Refund ➔ 3F Dinner / Lounge",
           "badges": [
             "✈️ 20:50 Tigerair IT607 Departs",
-            "🛋️ Recommended: East Wing Gates 2–3 Sky Hub Lounge (Opened 2025)"
+            "💵 After Security Turn Right to Gate 4 Counter (06:30–21:00)",
+            "🛋️ Collect Cash BEFORE East Wing Gates 2–3 Sky Hub Lounge"
           ],
-          "desc": "Weigh bags on airport scales before queuing for check-in → get tax-refund customs stamps & drop luggage. Airside is small with limited seating: ① Eat beforehand on 3F at \"명가의 뜰 Korean Dining\"; or ② Head through security to Sky Hub Lounge (open until 21:30, last entry 21:00; East Wing near Gates 2–3 opened in 2025 with spacious seats, massage chairs & draft beer). Airside convenience store handles last-minute snack restocks."
+          "desc": "① Weigh bags first (Tigerair carry-on: 2 bags, 10 kg) ➔ check in & drop bags ➔ optionally eat on 3F at \"명가의 뜰 Korean Dining\" before security. ② Immediately after passport control, turn right to the single manned Tax Refund desk opposite Gate 4 (06:30–21:00; possible shift break ~17:20–18:20; NO cash kiosk airside — do NOT visit the lounge first!): present passport + all NICE Tax Free and Global Blue slips and request KRW cash for both (easy to spend at airside shops). If Global Blue requires card refund, write your card number and drop the stamped slip into the Global Blue mailbox (2–4 weeks). ③ After collecting cash, head to Sky Hub Lounge (last entry 21:00) or the convenience store!"
         }
       }
     }
