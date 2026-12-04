@@ -1,8 +1,8 @@
-import * as BASE_TRIP from "../data/trip.js?v=20261203a";
-import { createSyncStore, extractRoomId } from "./sync.js?v=20261203a";
-import { getUiStrings, mergeTripLocale } from "./i18n.js?v=20261203a";
+import * as BASE_TRIP from "../data/trip.js?v=20261204a";
+import { createSyncStore, extractRoomId } from "./sync.js?v=20261204a";
+import { getUiStrings, mergeTripLocale } from "./i18n.js?v=20261204a";
 
-const ASSET_VERSION = "20261203a";
+const ASSET_VERSION = "20261204a";
 const STORAGE_PREFIX = BASE_TRIP.TRIP_META.storagePrefix;
 const STORAGE_TAB_KEY = `${STORAGE_PREFIX}_tab_v1`;
 const STORAGE_LANG_KEY = `${STORAGE_PREFIX}_lang_v1`;

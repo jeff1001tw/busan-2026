@@ -551,6 +551,17 @@ export const PLACES = {
     gmaps:
       "https://www.google.com/maps/search/?api=1&query=Olive+Young+Gwangbok+Town+36+BIFF+gwangjang-ro+Busan",
   },
+  daisoNampo: {
+    id: "daisoNampo",
+    dayTag: "Day 4",
+    name: "大創 DAISO 釜山南浦店（다이소 부산남포점）",
+    shortName: "大創 DAISO 釜山南浦店（多層樓）",
+    naverQuery: "다이소 부산남포점",
+    address: "46 Gudeok-ro, Jung-gu, Busan",
+    hours: "10:00–22:00｜南浦站 1 號出口＆BIFF 廣場旁步行 1–2 分，多層樓大型店（滿 ₩15,000 帶護照可退稅）",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=DAISO+Busan+Nampo+46+Gudeok-ro+Jung-gu+Busan",
+  },
   leejaemo: {
     id: "leejaemo",
     dayTag: "Day 4",
@@ -610,6 +621,17 @@ export const PLACES = {
     hours: "10:00–22:00",
     gmaps:
       "https://www.google.com/maps/place//data=!4m2!3m1!19sChIJS2MRDG_raDUR0VNDeM8rmC0",
+  },
+  daisoSeomyeon: {
+    id: "daisoSeomyeon",
+    dayTag: "Day 5",
+    name: "大創 DAISO 釜山西面 2 號店（다이소 부산서면2호점・1F–4F）",
+    shortName: "大創 DAISO 西面 2 號店（4 層樓）",
+    naverQuery: "다이소 부산서면2호점",
+    address: "693 Jungang-daero, Busanjin District, Busan (1F–4F)",
+    hours: "10:00–22:00｜整棟 4 層樓大型門市，就在 Olive Young 西面 Town 斜對面（滿 ₩15,000 帶護照可退稅）",
+    gmaps:
+      "https://www.google.com/maps/search/?api=1&query=DAISO+Busan+Seomyeon+2+693+Jungang-daero+Busanjin-gu+Busan",
   },
 };
 
@@ -895,14 +917,15 @@ export const DAYS = [
       {
         id: "d4-5",
         time: "13:25",
-        title: "富平罐頭市場、BIFF、光復路 ＆ TNF／Olive Young 旗艦店",
+        title: "富平罐頭市場、BIFF、大創南浦店、光復路 ＆ TNF／Olive Young 旗艦店",
         badges: [
           { type: "food", text: "🍡 午餐＆下午茶｜老城區散步逛街" },
+          { type: "pass-blue", text: "🛒 大創釜山南浦店（BIFF 旁 1 分・滿 ₩15,000 退稅）" },
           { type: "pass-purple", text: "🧥 TNF 光復旗艦店（1F 白標／2F Kids）" },
-          { type: "pass-blue", text: "💄 Olive Young 光復 Town 補缺貨" },
+          { type: "warn", text: "💄 Olive Young 光復 Town（12/5 冬季大促最後一天！）" },
         ],
-        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」。廣場與光復路交界即為「Olive Young 光復 Town 旗艦店」（滿 ₩15,000 現場退稅，適合補齊西面缺貨熱門款），沿光復路必逛獨棟 3 層「The North Face 光復直營旗艦店」（1F 韓國限定白標、2F 專屬 Kids 童裝區，退稅帶護照正本），逛完步行約 5 分鐘即達李在模披薩。",
-        places: ["bupyeong", "biff", "gwangbok", "tnfGwangbok", "oyGwangbok"],
+        desc: "先在富平罐頭市場吃現炸魚板、粗條辣炒年糕與買現烤海苔，再步行至 BIFF 廣場吃「元祖堅果黑糖餅」。廣場旁步行 1–2 分即達「Olive Young 光復 Town 旗艦店」（12/5 剛好是冬季大促最後一天，滿 ₩15,000 現場即時退稅，美妝建議今天買齊！）與多層樓「大創 DAISO 釜山南浦店」（46 Gudeok-ro，必看韓國限定 ₩1,000–5,000 平價美妝／VT 微針精華／刷具粉撲＆角色小物；滿 ₩15,000 帶護照可退稅，重物可留 Day 5 西面大創再買）。接著沿光復路逛獨棟 3 層「The North Face 光復直營旗艦店」（1F 白標／2F Kids），逛完步行約 5 分即達李在模披薩。",
+        places: ["bupyeong", "biff", "daisoNampo", "gwangbok", "tnfGwangbok", "oyGwangbok"],
       },
       {
         id: "d4-6",
@@ -937,7 +960,7 @@ export const DAYS = [
     tabSub: "12/6 日",
     dateISO: "2026-12-06",
     kicker: "DAY 5 · 12/6（週日）",
-    title: "倫敦貝果（可選）➔ 田浦＆西面逛街 ➔ 機場雙退稅 ➔ 20:50 返台",
+    title: "倫敦貝果（可選）➔ 田浦＆西面大創逛街 ➔ 機場雙退稅 ➔ 20:50 返台",
     uberSummary: "當日 Uber 預估：₩18,000～26,800",
     stops: [
       {
@@ -962,14 +985,15 @@ export const DAYS = [
       {
         id: "d5-3",
         time: "14:30",
-        title: "西面地下街 ＆ 西面樂天百貨（Olive Young／Matin Kim／Marithé）",
+        title: "西面地下街、大創西面 2 號店 ＆ 西面樂天百貨（Olive Young／Matin Kim／Marithé）",
         badges: [
           { type: "pass-blue", text: "🛍️ 10:00–22:00｜最後補貨" },
+          { type: "food", text: "🛒 大創西面 2 號店（1F–4F 整棟・OY 斜對面）" },
           { type: "pass-purple", text: "👜 西面樂天 2F Matin Kim／5F TNF／7F Marithé" },
-          { type: "warn", text: "🧾 樂天百貨 1F 退稅機先印退稅單｜液體 >100ml 放託運" },
+          { type: "warn", text: "🧾 樂天／大創紙本退稅單集中收好｜液體 >100ml 放託運" },
         ],
-        desc: "逛有暖氣的西面地下街平價服飾與配件，並到「Olive Young 西面 Town 旗艦店」（滿 ₩15,000 現場即時退稅）、大創、西面樂天百貨（B1 三進魚板、2F Matin Kim、5F The North Face 白標、7F Marithé）做最後補貨。若在樂天百貨消費，記得先到 1F 自助退稅機刷護照＋收據印出紙本退稅單；買完超過 100ml 液體 17:00 回飯店時一併塞進託運行李箱。",
-        places: ["seomyeonMall", "oySeomyeon"],
+        desc: "逛有暖氣的西面地下街平價服飾與配件，並到「大創 DAISO 釜山西面 2 號店」（整棟 1F–4F 超好逛，就在 Olive Young 西面 Town 斜對面；Day 4 沒買齊或怕太重的收納袋、保鮮盒、旅行雜貨與大創平價美妝全留這天在飯店旁掃貨，滿 ₩15,000 帶護照可退稅）、「Olive Young 西面 Town 旗艦店」（滿 ₩15,000 即時退稅）與西面樂天百貨（B1 三進魚板、2F Matin Kim、5F The North Face 白標、7F Marithé）做最後補貨。若在樂天百貨消費，記得先到 1F 自助退稅機刷護照＋收據印出紙本退稅單（大創開單退稅也一併收好）；買完超過 100ml 液體 17:00 回飯店時一起塞進託運行李箱。",
+        places: ["seomyeonMall", "daisoSeomyeon", "oySeomyeon"],
       },
       {
         id: "d5-4",
@@ -1480,17 +1504,17 @@ export const SHOPPING_GUIDE = [
   },
   {
     id: "shop-daiso-nampo",
-    name: "大創 Daiso 南浦洞獨棟店（＆ 西面店）",
+    name: "大創 DAISO 釜山南浦店（＆ 西面 2 號店 1F–4F）",
     category: "🎁 文創小物",
     dayGroup: "Day 4 南浦洞",
-    highlight: "多層樓獨棟大創｜平價彩妝＆旅行小物",
+    highlight: "多層樓大型大創｜平價美妝＆旅行小物（滿 ₩15,000 退稅）",
     badgeType: "food",
-    desc: "韓國大創限定平價彩妝、聯名文具與超便宜生活小物（西面大創地址：`703 Jungang-daero`，就在 Olive Young 西面 Town 斜對面！）。",
-    address: "82 Gudeok-ro, Jung-gu, Busan",
-    hours: "10:00–22:00",
+    desc: "韓國大創限定 ₩1,000–5,000 平價美妝（VT 微針精華、綠番茄精華、刷具粉撲）、角色聯名文具與超便宜生活小物（Day 5 西面請逛「釜山西面 2 號店」`693 Jungang-daero` 1F–4F 整棟，就在 Olive Young 西面 Town 斜對面！）。",
+    address: "46 Gudeok-ro, Jung-gu, Busan",
+    hours: "10:00–22:00（南浦站 1 號出口＆BIFF 旁 1 分｜滿 ₩15,000 可退稅）",
     naverQuery: "다이소 부산남포점",
     gmaps:
-      "https://www.google.com/maps/search/?api=1&query=Daiso+Nampo+82+Gudeok-ro+Busan",
+      "https://www.google.com/maps/search/?api=1&query=DAISO+Busan+Nampo+46+Gudeok-ro+Jung-gu+Busan",
   },
 
   // === 精選自「金導遊的釜山地圖」順路在地美食備案 ===

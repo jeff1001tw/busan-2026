@@ -422,6 +422,12 @@ export default {
       "shortName": "Olive Young Gwangbok Town",
       "hours": "10:30–22:30 | Flagship at BIFF Square & Gwangbok-ro; instant tax refund over ₩15,000 with passport"
     },
+    "daisoNampo": {
+      "dayTag": "Day 4",
+      "name": "DAISO Busan Nampo Branch (다이소 부산남포점)",
+      "shortName": "DAISO Busan Nampo (Multi-Story)",
+      "hours": "10:00–22:00 | 1–2 min walk from Nampo Stn. Exit 1 & BIFF Square; multi-story store (Tax Refund ≥₩15,000 with passport)"
+    },
     "leejaemo": {
       "dayTag": "Day 4",
       "name": "Lee Jae Mo Pizza Main Branch",
@@ -453,6 +459,12 @@ export default {
       "name": "Seomyeon Underground Shopping Center",
       "shortName": "Seomyeon Underground Mall",
       "hours": "10:00–22:00"
+    },
+    "daisoSeomyeon": {
+      "dayTag": "Day 5",
+      "name": "DAISO Busan Seomyeon Branch 2 (다이소 부산서면2호점 · 1F–4F)",
+      "shortName": "DAISO Seomyeon Branch 2 (4 Floors)",
+      "hours": "10:00–22:00 | 4-story flagship diagonally across from Olive Young Seomyeon Town (Tax Refund ≥₩15,000 with passport)"
     }
   },
   "DAYS": {
@@ -673,13 +685,14 @@ export default {
           "desc": "Ride the cable car back to Songdo Bay Station (round-trip is included in your Pass, and taxis are scarce on the hillside Amnam Park side), then grab an Uber outside Bay Station straight to Bupyeong Kkangtong Market."
         },
         "d4-5": {
-          "title": "Bupyeong Market, BIFF, Gwangbok-ro & TNF / Olive Young Flagships",
+          "title": "Bupyeong Market, BIFF, DAISO Nampo, Gwangbok-ro & TNF / Olive Young",
           "badges": [
             "🍡 Lunch & Snacks | Old Town Stroll",
+            "🛒 DAISO Busan Nampo (1 min from BIFF · Tax Refund ≥₩15,000)",
             "🧥 TNF Gwangbok Flagship (1F White Label / 2F Kids)",
-            "💄 Olive Young Gwangbok Town Restock"
+            "💄 Olive Young Gwangbok Town (Last Day of Dec Sale 12/5!)"
           ],
-          "desc": "Snack through Bupyeong Kkangtong Market on fresh-fried fishcakes, thick-cut tteokbokki, and roasted seaweed, then walk to BIFF Square for crispy seed-filled ssiat hotteok. Right at the corner of BIFF & Gwangbok-ro is Olive Young Gwangbok Town (instant tax refund over ₩15,000 — great for items sold out in Seomyeon). Continue down Gwangbok-ro to the 3-story The North Face Flagship (1F Korea-exclusive White Label, 2F dedicated Kids floor; bring passport for tax refund), then walk ~5 min to Lee Jae Mo Pizza."
+          "desc": "Snack through Bupyeong Kkangtong Market on fresh-fried fishcakes, thick-cut tteokbokki, and roasted seaweed, then walk to BIFF Square for crispy seed-filled ssiat hotteok. Within a 1–2 min walk are Olive Young Gwangbok Town (12/5 is the final day of the big December Olive Young Sale — instant tax refund ≥₩15,000, buy beauty items today!) and multi-story DAISO Busan Nampo (46 Gudeok-ro — browse Korea-exclusive ₩1,000–5,000 skincare/makeup like VT Reedle Shot, brushes/puffs & character goods; Tax Refund ≥₩15,000 with passport, save bulky items for Day 5 Seomyeon DAISO). Continue down Gwangbok-ro to the 3-story The North Face Flagship (1F White Label / 2F Kids), then walk ~5 min to Lee Jae Mo Pizza."
         },
         "d4-6": {
           "title": "Lee Jae Mo Pizza Main Branch",
@@ -706,7 +719,7 @@ export default {
       "tabLabel": "Day 5",
       "tabSub": "12/6 Sun",
       "kicker": "DAY 5 · 12/6 (Sun)",
-      "title": "London Bagel (Optional) ➔ Jeonpo & Seomyeon ➔ Airport Tax Refunds ➔ 20:50 Flight",
+      "title": "London Bagel (Optional) ➔ Jeonpo & Seomyeon DAISO ➔ Airport Tax Refunds ➔ 20:50 Flight",
       "uberSummary": "Est. Daily Uber: ₩18,000–26,800",
       "stops": {
         "d5-1": {
@@ -725,13 +738,14 @@ export default {
           "desc": "Check out and store your luggage at the hotel front desk, then walk ~10 min to Jeonpo Cafe Street (around Jeonpo Tool Street) for specialty coffee roasters, Korean brunch, indie stationery/lifestyle shops, fragrance boutiques, and photo booths."
         },
         "d5-3": {
-          "title": "Seomyeon Underground Mall & Lotte Dept. Store (Olive Young / Matin Kim / Marithé)",
+          "title": "Seomyeon Underground Mall, DAISO Seomyeon 2 & Lotte Dept. Store",
           "badges": [
             "🛍️ 10:00–22:00 | Final Shopping Run",
+            "🛒 DAISO Seomyeon Branch 2 (1F–4F · Across from OY)",
             "👜 Lotte Seomyeon 2F Matin Kim / 5F TNF / 7F Marithé",
-            "🧾 Print Lotte Dept. Tax Slip on 1F | Liquids >100ml in Checked Bag"
+            "🧾 Keep Lotte / DAISO Tax Slips Together | Liquids >100ml in Checked Bag"
           ],
-          "desc": "Browse affordable fashion and accessories in the heated Seomyeon Underground Mall, then make a final restock run at Olive Young Seomyeon Town Flagship (instant tax refund ≥₩15,000), Daiso, and Lotte Dept. Store Seomyeon (B1 Samjin Eomuk, 2F Matin Kim, 5F The North Face White Label, 7F Marithé). For Lotte Dept. purchases, print your paper tax refund slip at the 1F Tax Refund kiosk first; pack any liquids over 100ml into your checked bag when returning to the hotel at 17:00."
+          "desc": "Browse affordable fashion and accessories in the heated Seomyeon Underground Mall, then hit the 4-story DAISO Busan Seomyeon Branch 2 (1F–4F, diagonally across from Olive Young Seomyeon Town — ideal for bulky organizers, kitchenware, travel essentials & K-beauty finds right near your hotel; Tax Refund ≥₩15,000 with passport), Olive Young Seomyeon Town (instant tax refund ≥₩15,000), and Lotte Dept. Store Seomyeon (B1 Samjin Eomuk, 2F Matin Kim, 5F TNF White Label, 7F Marithé). Print Lotte Dept. tax refund slips at the 1F kiosk (keep any DAISO tax slips in the same envelope) and pack liquids >100ml into checked luggage when returning to the hotel at 17:00."
         },
         "d5-4": {
           "title": "Hotel Luggage Pickup & Sort Tax Slips ➔ 17:15 Uber to Gimhae Airport",
@@ -1035,10 +1049,10 @@ export default {
       "hours": "12:00–21:00"
     },
     "shop-daiso-nampo": {
-      "name": "Daiso Nampo-dong Flagship (& Seomyeon Branch)",
-      "highlight": "Multi-Story Standalone Daiso | Budget K-Beauty & Travel Finds",
-      "desc": "Korea-exclusive budget makeup, character collabs, and bargain daily goods (Seomyeon Daiso is at `703 Jungang-daero`, diagonally across from Olive Young Seomyeon Town!).",
-      "hours": "10:00–22:00"
+      "name": "DAISO Busan Nampo (& Seomyeon Branch 2, 1F–4F)",
+      "highlight": "Multi-Story DAISO | Budget K-Beauty & Travel Finds (Tax Refund ≥₩15,000)",
+      "desc": "Korea-exclusive ₩1,000–5,000 budget skincare/makeup (VT Reedle Shot, brushes & puffs), character collabs, and bargain daily goods (on Day 5 in Seomyeon, visit Seomyeon Branch 2 at `693 Jungang-daero` 1F–4F, diagonally across from Olive Young Seomyeon Town!).",
+      "hours": "10:00–22:00 (1 min from Nampo Stn. Exit 1 & BIFF | Tax Refund ≥₩15,000)"
     },
     "rec-83haechi": {
       "name": "83 Haechi (83해치) Seomyeon Tableside-Grilled BBQ",
