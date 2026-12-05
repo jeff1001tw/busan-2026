@@ -49,7 +49,8 @@ export default {
     ],
     "externalMaps": {
       "guide-kim": "🗺️ Open Guide Kim's Full Busan Map (142 Spots) ↗",
-      "naver-busan": "📍 Open Naver Map Busan Saved List (부산) ↗"
+      "naver-busan": "📍 Open Naver Map Busan Saved List (부산) ↗",
+      "jeonpo-walking-map": "🗺️ Jeonpo Cafe Street Walking Map (Select / Fragrance / Photo) ↗"
     },
     "countdownAlertText": "🔔 72-hour pre-arrival window is open! Fill out the free Korea e-Arrival Card on the official website now (Nov 29 evening – Dec 1).",
     "heroShortcuts": [
@@ -737,7 +738,11 @@ export default {
           "badges": [
             "☕ Check Out & Store Bags ➔ 10 Min Walk"
           ],
-          "desc": "Check out and store your luggage at the hotel front desk, then walk ~10 min to Jeonpo Cafe Street (around Jeonpo Tool Street) for specialty coffee roasters, Korean brunch, indie stationery/lifestyle shops, fragrance boutiques, and photo booths."
+          "desc": "Check out and store your luggage at the hotel front desk, then walk ~10 min to Jeonpo Cafe Street (around Jeonpo Tool Street) for specialty coffee roasters, Korean brunch, indie stationery/lifestyle shops, fragrance boutiques, and photo booths.",
+          "mapImage": {
+            "alt": "Jeonpo Cafe Street Walking Route Map (Select Shops / Fragrance / Photo Booths)",
+            "caption": "🗺️ Jeonpo Walking Route Map (①→⑪, tap to zoom full size ↗)"
+          }
         },
         "d5-3": {
           "title": "Seomyeon Underground Mall, DAISO Seomyeon 2 & Lotte Dept. Store",

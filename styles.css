@@ -564,6 +564,35 @@ main {
   color: var(--text-muted);
 }
 
+.stop-map-card {
+  margin: 10px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-muted);
+}
+
+.stop-map-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.stop-map-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stop-map-caption {
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--brand);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
 /* Navigation Action Buttons */
 .place-actions {
   display: flex;

@@ -390,6 +390,30 @@ function renderDay(day) {
                   ? `<p class="stop-hours">📍 ${escapeHtml(primaryPlace.address)}</p>`
                   : ""
               }
+              ${
+                stop.mapImage?.src
+                  ? `<figure class="stop-map-card">
+                      <a
+                        class="stop-map-link"
+                        href="${escapeHtml(stop.mapImage.src)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        <img
+                          class="stop-map-img"
+                          src="${escapeHtml(stop.mapImage.src)}"
+                          alt="${escapeHtml(stop.mapImage.alt || stop.title)}"
+                          loading="lazy"
+                        />
+                        ${
+                          stop.mapImage.caption
+                            ? `<figcaption class="stop-map-caption">${escapeHtml(stop.mapImage.caption)}</figcaption>`
+                            : ""
+                        }
+                      </a>
+                    </figure>`
+                  : ""
+              }
               ${renderPlaceButtons(stop.places)}
             </article>
           `;

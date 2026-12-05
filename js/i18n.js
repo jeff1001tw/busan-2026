@@ -607,6 +607,14 @@ export function mergeTripLocale(baseTrip, overlay) {
             ...b,
             text: ovStop.badges?.[idx] ?? b.text,
           })),
+          ...(baseStop.mapImage
+            ? {
+                mapImage: {
+                  ...baseStop.mapImage,
+                  ...(ovStop.mapImage || {}),
+                },
+              }
+            : {}),
         };
       }),
     };

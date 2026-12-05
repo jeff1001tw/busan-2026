@@ -58,6 +58,11 @@ export const TRIP_META = {
       label: "📍 開啟 Naver Map 釜山收藏夾（부산）↗",
       url: "https://naver.me/xKycriLq",
     },
+    {
+      id: "jeonpo-walking-map",
+      label: "🗺️ 田浦咖啡街散步地圖（選物／香氛／拍貼）↗",
+      url: "./assets/jeonpo-walking-map.png",
+    },
   ],
   countdownAlertDays: 3,
   countdownAlertText:
@@ -982,6 +987,11 @@ export const DAYS = [
         title: "田浦咖啡街",
         badges: [{ type: "pass-blue", text: "☕ 退房寄放行李 ➔ 步行 10 分" }],
         desc: "辦理退房並將行李寄放於飯店櫃檯後，步行約 10 分鐘前往田浦咖啡街（田浦工具街一帶），逛獨立烘焙咖啡廳、韓系早午餐、手繪文創選物店、香氛店與拍貼機。",
+        mapImage: {
+          src: "./assets/jeonpo-walking-map.png",
+          alt: "田浦咖啡街散步地圖（選物／香氛／拍貼）",
+          caption: "🗺️ 田浦咖啡街散步路線圖（①→⑪，點擊開啟大圖縮放 ↗）",
+        },
         places: ["jeonpo"],
       },
       {
