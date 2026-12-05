@@ -33,6 +33,8 @@ export default {
       "⭐ Must-Visit Brands",
       "🛍️ Select Shops",
       "🎁 Lifestyle & Gifts",
+      "🧴 Fragrance",
+      "📸 Photo Booths",
       "🍜 Local Food",
       "☕ Cafes & Sweets",
       "💱 Money Exchange"
@@ -1046,7 +1048,7 @@ export default {
       "name": "MADE BY Jeonpo (메이드바이 서면)",
       "highlight": "Korean Illustrator Stickers & Journaling Heaven",
       "desc": "A Jeonpo staple overflowing with Korean illustrator stickers, postcards, journaling supplies, and cute room decor — right within walking distance of OBJECT.",
-      "hours": "12:00–21:00"
+      "hours": "11:00–22:00"
     },
     "shop-daiso-nampo": {
       "name": "DAISO Busan Nampo (& Seomyeon Branch 2, 1F–4F)",
@@ -1256,6 +1258,72 @@ export default {
       "highlight": "Trendy Jeonpo Curated Boutique | Shoulder Bags, Scarves, Woodware & Scents",
       "desc": "Tucked at the entrance to Jeonpo Cafe Street (7 min walk from Jeonpo Stn. Exit 8), curating stylish everyday shoulder bags (₩20,000–30,000 range), scarves, wooden tableware, home scents, and decor.",
       "hours": "12:00–19:00"
+    },
+    "shop-avivere": {
+      "name": "AVIVERE Company (아비베르컴퍼니) Jeonpo Lifestyle Select Shop",
+      "highlight": "Spacious European-Style Select Shop | Apparel, Bags & Home Decor (Opens 11:00)",
+      "desc": "A spacious European-vibe lifestyle select shop on Dongcheon-ro selling apparel, bags, home accents, and cute indie finds — right across the street from the DON'T LXXK UP high-angle photo booth!",
+      "hours": "11:00–23:00"
+    },
+    "shop-paper-garden": {
+      "name": "PAPER GARDEN (페이퍼가든) Jeonpo Home & Textiles",
+      "highlight": "Cream-Toned Korean Homeware | Rugs, Planters, Tableware & Textiles",
+      "desc": "Warm, cream-toned 2F lifestyle boutique on Jeonpo-daero 210-beon-gil specializing in rugs, planters, ceramic mugs, and cozy textiles — right across the avenue from OBJECT and next to Photoism.",
+      "hours": "Thu–Mon 11:00–22:00 / Tue–Wed 11:00–20:00"
+    },
+    "shop-things-of-note": {
+      "name": "Things of note (띵스오브노트) Jeonpo Minimalist Stationery",
+      "highlight": "Jeonpo Tool Street Minimalist Goods | Stationery, Cards & Gifts",
+      "desc": "Minimalist stationery and lifestyle gift shop at the north end of Seojeon-ro 58-beon-gil. Great for tasteful souvenirs, and right before walking west along Seojeon-ro toward Seomyeon Underground Mall.",
+      "hours": "12:00–20:00"
+    },
+    "shop-scentica": {
+      "name": "SCENTICA Jeonpo Flagship (센티카 전포)",
+      "highlight": "Busan-Born Fragrance Brand | Jeonpo-Exclusive 'BRUTEA 12' Coffee & Tonka",
+      "desc": "Busan's signature fragrance flagship just 1 min from Jeonpo Station Exit 7! Offers perfumes, hair mists, hand creams, and home scents — don't miss the Jeonpo-exclusive 'BRUTEA 12' (roasted coffee & warm tonka bean).",
+      "hours": "11:00–21:00 (Open daily)"
+    },
+    "shop-youssoful": {
+      "name": "Youssoful Jeonpo (유쏘풀 전포점)",
+      "highlight": "High-Value Korean Niche Perfume (Tax Free) | Right Beside OBJECT!",
+      "desc": "Beloved Korean niche perfume house with sleek dark-glass wooden-cap bottles (50ml ~₩58,000, tax refund available!), plus diffusers and fabric mists. Located right between OBJECT and Photoism on Alley 209.",
+      "hours": "11:00–21:00 | Tax Free ≥₩15,000 with passport"
+    },
+    "shop-meulo": {
+      "name": "MEULO (믈로) Jeonpo Perfume Studio",
+      "highlight": "Indie Perfumer Studio | Signature 'Busan Sea' & 'Book Scent' (14:30 Break!)",
+      "desc": "Perfumer-founded indie fragrance boutique offering Eau de Parfum, fabric sprays, diffusers, and hand creams — famous for 'Busan Sea (부산의 바다)' and 'Book Scent (북향기)'. Note the 14:30–17:30 break; visit before 14:15 on Day 5!",
+      "hours": "12:00–20:00 (Break 14:30–17:30)"
+    },
+    "shop-dont-lxxk-up": {
+      "name": "DON'T LXXK UP Seomyeon / Jeonpo (돈룩업 서면)",
+      "highlight": "Viral High-Angle Photo Booth | Red/Blue/Silver Backdrops & Sunglasses Props",
+      "desc": "Directly across from AVIVERE on Dongcheon-ro! Famous for overhead high-angle self-photo booths with bold red, blue, and silver backdrops plus free sunglasses props — scan the QR right after printing.",
+      "hours": "Unmanned photo booth (check on-site)"
+    },
+    "shop-photoism-jeonpo": {
+      "name": "Photoism Box / Colored Jeonpo (포토이즘 전포)",
+      "highlight": "Most Idol & Character Collab Frames | Same Alley as OBJECT & Youssoful",
+      "desc": "Korea's #1 photo booth chain with the widest selection of K-pop idol and character collab frames. Located on Alley 209 right beside OBJECT & Youssoful, with a second Colored/Box branch across the street at 13 Jeonpo-daero 210beon-gil.",
+      "hours": "Unmanned photo booth (open daily)"
+    },
+    "shop-harufilm-jeonpo": {
+      "name": "Haru Film Jeonpo Cafe Street (하루필름 전포)",
+      "highlight": "Open 24 Hours | Signature Soft Blue-Tinted Bright Filter",
+      "desc": "24-hour self-photo booth studio on Alley 209 famous for its airy, low-saturation blue-toned soft filter that flatters skin naturally — super easy stop right along the OBJECT & Youssoful alley.",
+      "hours": "Open 24 hours"
+    },
+    "shop-creamfilter-jeonpo": {
+      "name": "Cream Filter Jeonpo (크림필터 전포점)",
+      "highlight": "Haru Film's Warm Creamy-Tone Booth | Right Next to MEULO Perfume",
+      "desc": "Haru Film's sister booth concept featuring warm, creamy soft-focus tones — located right next to MEULO perfume studio and BRACKET TABLE tableware shop.",
+      "hours": "Unmanned photo booth (open daily)"
+    },
+    "shop-life4cuts-jeonpo": {
+      "name": "Life4Cuts Jeonpo Alley Branch 2 (인생네컷 전포 사잇길 2호점)",
+      "highlight": "Classic Korean 4-Cut Photo Booth | Seasonal Christmas & Winter Frames",
+      "desc": "Korea's iconic original 4-cut photo booth brand halfway up Seojeon-ro 58-beon-gil (on the walk from MEULO north to Things of note) — December usually features festive holiday collab frames.",
+      "hours": "Unmanned photo booth (open daily)"
     },
     "shop-breeze-archive": {
       "name": "Breeze Archive (브리즈아카이브) Gwangalli Select Shop",
